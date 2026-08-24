@@ -18,12 +18,16 @@ import { runPerformanceBenchmark } from "./benchmark.js";
 import type { PerformanceReport } from "./benchmark.js";
 import { runDeterminismGate } from "./determinism.js";
 import type { DeterminismReport } from "./determinism.js";
+import { evaluateConsumerContracts } from "./consumer-contracts.js";
+import type { ConsumerContractReport } from "./consumer-contracts.js";
 import { runFixtureSuite } from "./fixture-suite.js";
 import type { FixtureSuiteReport } from "./fixture-suite.js";
 import { runLicenseAudit } from "./licenses.js";
 import type { LicenseAuditReport } from "./licenses.js";
 import { runtimeGate } from "./runtime.js";
 import type { RuntimeGateReport } from "./runtime.js";
+import { evaluateSpecialPointAccuracy } from "./special-points.js";
+import type { SpecialPointValidationReport } from "./special-points.js";
 
 export type EngineDecision = "Go" | "Conditional Go" | "No-Go";
 
@@ -47,6 +51,11 @@ export interface AccuracyPopulation {
   production_bodies_per_fixture: number;
   expected_production_position_checks: number;
   actual_production_position_checks: number;
+  selected_node_per_calculation: true;
+  true_node_run_checks: number;
+  mean_node_run_checks: number;
+  overlapping_planet_and_chiron_checks: number;
+  unique_checks_across_both_node_modes: number;
 }
 
 export interface ProductDecision {
@@ -78,6 +87,8 @@ export interface PocResult {
     production: AdapterAccuracyReport;
     production_mean_node: AdapterAccuracyReport;
   };
+  special_points: SpecialPointValidationReport;
+  consumer_contracts: ConsumerContractReport;
   product_decisions: ProductDecision[];
   maintenance_risks: MaintenanceRisk[];
   determinism: DeterminismReport;
@@ -143,32 +154,18 @@ function maximumBodyDiff(report: AdapterAccuracyReport, body: string): number | 
   return values.length === 0 ? null : Math.max(...values);
 }
 
-function bodyAccuracySummary(report: AdapterAccuracyReport, body: string) {
-  const checks = report.fixtures.flatMap((fixture) =>
-    fixture.position_checks.filter((check) => check.body === body)
-  );
-  return {
-    checks: checks.length,
-    passed: checks.filter((check) => check.longitude_pass).length,
-    max_longitude_diff_deg: maximumBodyDiff(report, body),
-    sign_matches: checks.filter((check) => check.sign_match).length,
-    retrograde_matches: checks.filter((check) => check.retrograde_match).length
-  };
-}
-
 function specialPointsReport(result: PocResult) {
   return {
-    reference: result.reference,
-    threshold_deg: 0.01,
+    ...result.special_points,
     true_node: {
       definition: "Osculating ascending node of the instantaneous geocentric lunar orbit on the true ecliptic of date.",
       implementation: "Cross product of Astronomy Engine GeoMoonState position/velocity after EQJ→ECT rotation.",
-      ...bodyAccuracySummary(result.accuracy.production, "true_node")
+      ...result.special_points.bodies.true_node
     },
     mean_node: {
       definition: "Mean longitude of the lunar ascending node; short-period oscillations are intentionally averaged out.",
-      implementation: "Independent TT/J2000 polynomial; never substituted for True Node.",
-      ...bodyAccuracySummary(result.accuracy.production_mean_node, "mean_node")
+      implementation: "IERS Conventions (2010), equation 5.43, independently transcribed from the published Ω polynomial; never substituted for True Node.",
+      ...result.special_points.bodies.mean_node
     },
     chiron: {
       definition: "Geocentric apparent longitude on the true ecliptic of date.",
@@ -180,16 +177,16 @@ function specialPointsReport(result: PocResult) {
       },
       provenance: CHIRON_DATA_PROVENANCE,
       integrity: result.chiron_data,
-      ...bodyAccuracySummary(result.accuracy.production, "chiron")
+      ...result.special_points.bodies.chiron
     }
   };
 }
 
 function specialPointsMarkdown(result: PocResult): string {
   const report = specialPointsReport(result);
-  return `# AST-9 True/Mean Node and Chiron
+  return `# AST-29 True Node, Mean Node and Chiron Validation
 
-All three facts now pass the 0.01° longitude gate. They remain separate astronomical facts: selecting Mean Node never silently replaces True Node.
+The independent AST-29 suite contains **${report.coverage.fixtures} exact-time golden fixtures** (minimum ${report.minimum_fixtures}). All three facts pass the ${report.threshold_deg}° longitude gate. True Node and Mean Node remain separate facts; each production calculation selects exactly one node mode.
 
 | Fact | Checks | Passed | Max diff ° | Signs | Retrograde |
 |---|---:|---:|---:|---:|---:|
@@ -197,13 +194,28 @@ All three facts now pass the 0.01° longitude gate. They remain separate astrono
 | Mean Node | ${report.mean_node.checks} | ${report.mean_node.passed} | ${number(report.mean_node.max_longitude_diff_deg)} | ${report.mean_node.sign_matches}/${report.mean_node.checks} | ${report.mean_node.retrograde_matches}/${report.mean_node.checks} |
 | Chiron | ${report.chiron.checks} | ${report.chiron.passed} | ${number(report.chiron.max_longitude_diff_deg)} | ${report.chiron.sign_matches}/${report.chiron.checks} | ${report.chiron.retrograde_matches}/${report.chiron.checks} |
 
+Total: **${report.total_passed}/${report.total_checks}** raw special-point checks. Gate: **${report.gate_pass ? "PASS" : "FAIL"}**.
+
+## Chiron interpolation coverage
+
+- ${report.coverage.inter_anchor_fixtures}/${report.coverage.fixtures} fixtures (${(report.coverage.inter_anchor_ratio * 100).toFixed(1)}%) lie near midpoints between the five-year anchors.
+- ${report.coverage.fixtures_at_least_365_days_from_nearest_anchor}/${report.coverage.fixtures} fixtures are at least 365 days from the nearest anchor.
+- Exact anchor epochs: ${report.coverage.exact_anchor_epochs}; range-boundary fixtures: ${report.coverage.range_boundary_fixtures}.
+- Time coverage: ${report.coverage.historical} historical, ${report.coverage.current} current, ${report.coverage.future} future; ${report.coverage.unique_timezones} IANA timezones.
+
+Every fixture row in \`reports/special-points.json\` records its previous/next anchor, distance to the nearest anchor, expected and actual longitude, raw angular diff, sign and retrograde result.
+
+## Why 192 is correct for one run, and 208 across both modes
+
+${report.calculation_math.explanation}
+
 ## Runtime models
 
 - **True Node:** ${report.true_node.definition} ${report.true_node.implementation}
-- **Mean Node:** ${report.mean_node.definition} ${report.mean_node.implementation}
+- **Mean Node:** ${report.mean_node.definition} ${report.mean_node.implementation} Source: ${report.models.mean_node.source}. Swiss source code and Swiss outputs are not used by the runtime implementation.
 - **Chiron:** ${report.chiron.implementation} The 42 anchors cover JD TDB ${report.chiron.supported_jd_tdb.start}–${report.chiron.supported_jd_tdb.end}; outside that range the engine fails closed.
 
-Chiron provenance: NASA/JPL Horizons API ${report.chiron.provenance.api_version}, ${report.chiron.provenance.target_solution}, ${report.chiron.provenance.planetary_ephemeris}, canonical anchor SHA-256 \`${report.chiron.provenance.canonical_anchors_sha256}\`. Local integrity gate: **${report.chiron.integrity.pass ? "PASS" : "FAIL"}**. Runtime network use: **none**. Re-run \`pnpm verify:chiron-source\` only when intentionally checking the pinned dataset against the current upstream solution.
+Chiron engineering provenance: NASA/JPL Horizons API ${report.chiron.provenance.api_version}, ${report.chiron.provenance.target_solution}, ${report.chiron.provenance.planetary_ephemeris}, canonical anchor SHA-256 \`${report.chiron.provenance.canonical_anchors_sha256}\`. Local integrity gate: **${report.chiron.integrity.pass ? "PASS" : "FAIL"}**. Runtime network use: **none**. This record does not itself resolve commercial data rights; attribution and final legal review remain mandatory.
 `;
 }
 
@@ -244,6 +256,8 @@ ${rows.join("\n")}
 - Point-longitude golden comparisons apply to ${result.accuracy_population.exact_point_reference_fixtures} fixtures.
 - Astronomy Engine alone covers ten planets: ${result.accuracy_population.exact_point_reference_fixtures} × ${result.accuracy_population.astronomy_bodies_per_fixture} = ${result.accuracy_population.expected_astronomy_position_checks} checks.
 - The production path adds Chiron and the explicitly selected node: ${result.accuracy_population.exact_point_reference_fixtures} × ${result.accuracy_population.production_bodies_per_fixture} = ${result.accuracy_population.expected_production_position_checks} required checks.
+- Therefore \`192/192\` describes one selected-node run, not a simultaneous 13-body payload. The True Node run has ${result.accuracy_population.true_node_run_checks} checks and the Mean Node run has ${result.accuracy_population.mean_node_run_checks} checks.
+- Across both modes, ${result.accuracy_population.overlapping_planet_and_chiron_checks} planet+Chiron checks overlap. The union is ${result.accuracy_population.true_node_run_checks} + ${result.accuracy_population.mean_node_run_checks} - ${result.accuracy_population.overlapping_planet_and_chiron_checks} = **${result.accuracy_population.unique_checks_across_both_node_modes} unique body/fixture checks**.
 - Two DST-gap fixtures are expected normalization failures and therefore have no UTC instant to compare.
 - Two unknown-time fixtures produce day-range uncertainty facts, not a single point longitude.
 - All 20 natal fixtures still participate in the fixture/schema/edge-case suite. The four exclusions apply only to the point-accuracy denominator.
@@ -253,6 +267,7 @@ ${rows.join("\n")}
 - Astronomy Engine passed all ${result.accuracy.astronomy.summary.available_position_checks} available planet checks; maximum longitude difference was ${number(result.accuracy.astronomy.summary.max_position_diff_deg)}°.
 - Moonbound True Node passed 16/16 with maximum difference ${number(maximumBodyDiff(result.accuracy.production, "true_node"))}°; Mean Node passed 16/16 with maximum difference ${number(maximumBodyDiff(result.accuracy.production_mean_node, "mean_node"))}°.
 - Offline JPL-seeded Chiron passed 16/16 with maximum difference ${number(maximumBodyDiff(result.accuracy.production, "chiron"))}°; retrograde classification matched every fixture.
+- The dedicated AST-29 suite separately passed ${result.special_points.total_passed}/${result.special_points.total_checks} True Node/Mean Node/Chiron checks across ${result.special_points.coverage.fixtures} exact-time fixtures; ${result.special_points.coverage.inter_anchor_fixtures} fixtures lie between Chiron anchors and none is an exact anchor epoch.
 - Circular failed position checks for: ${circularFailedBodies}. Its maximum position difference was ${number(result.accuracy.circular.summary.max_position_diff_deg)}°.
 - Circular Placidus cusps reached a maximum difference of ${number(maximumCircularCuspDiff(result.accuracy.circular))}°, above the 0.05° gate.
 - Production ASC/MC values that are returned have a maximum difference of ${number(maximumReturnedAngleDiff(result.accuracy.production))}°. Polar angles are omitted after the Tromsø ASC failure; no correction is inferred from Swiss.
@@ -271,6 +286,7 @@ function licensesMarkdown(report: LicenseAuditReport): string {
   return `# AST-9 Dependency and License Inventory
 
 Production dependency gate: **${report.production_gate_pass ? "PASS" : "FAIL"}**.
+Commercial external-data release gate: **${report.external_data_release_gate_pass ? "PASS" : "PENDING LEGAL REVIEW"}**.
 
 | Package | Version | License | Scope | Assessment |
 |---|---|---|---|---|
@@ -282,7 +298,7 @@ Swiss Ephemeris ${report.swiss_reference.version} is licensed under ${report.swi
 
 ## Pinned external scientific data
 
-${report.external_data.map((item) => `- **${item.name}** — ${item.version}; ${item.assessment}. ${item.basis} Required credit: “${item.attribution}” Runtime network use: ${item.runtime_network_use ? "yes" : "no"}. Sources: ${item.source_urls.map((url) => `[official](${url})`).join(", ")}.`).join("\n")}
+${report.external_data.map((item) => `- **${item.name}** — ${item.version}; ${item.assessment}. Rights status: ${item.rights_status}. ${item.basis} Required credit: “${item.attribution}” Runtime network use: ${item.runtime_network_use ? "yes" : "no"}. Final legal review required: ${item.final_legal_review_required ? "yes" : "no"}. Sources: ${item.source_urls.map((url) => `[official](${url})`).join(", ")}.`).join("\n")}
 
 This is an engineering license/data-rights inventory, not a substitute for final product counsel review.
 `;
@@ -306,15 +322,43 @@ Decision: a hosted API is not an automatic fallback. It can be reconsidered only
 `;
 }
 
+function consumerContractsMarkdown(report: ConsumerContractReport): string {
+  const checkRows = Object.entries(report.checks).map(
+    ([check, pass]) => `| ${check} | ${pass ? "PASS" : "FAIL"} |`
+  );
+  const consumerRows = report.consumers.map(
+    (consumer) =>
+      `| ${consumer.consumer} | ${consumer.engine_contract_status} | ${consumer.downstream_status} | ${consumer.evidence} |`
+  );
+  return `# AST-30 Consumer Contract Propagation
+
+Contract layer: **${report.contract_layer_pass ? "PASS" : "FAIL"}**. Downstream end-to-end: **NOT VERIFIED**. AST-30 overall gate: **OPEN**.
+
+| Contract check | Result |
+|---|---|
+${checkRows.join("\n")}
+
+| Consumer | Engine contract | Product consumer | Evidence |
+|---|---|---|---|
+${consumerRows.join("\n")}
+
+The PoC proves that \`astro-facts-v0.2\` carries the selected Node and Chiron through natal, five transit horizons, synastry and configurable aspects. It does not contain the actual Ask, Forecast, Match or visual Birth Chart application modules, so it cannot claim end-to-end delivery.
+
+## Remaining work
+
+${report.remaining_work.map((item) => `- ${item}`).join("\n")}
+`;
+}
+
 function decisionMarkdown(result: PocResult): string {
   const gateRows = result.gates.map(
-    (gate) => `| ${gate.name} | ${gate.hard ? "hard" : "coverage"} | ${gate.pass ? "PASS" : "FAIL"} | ${gate.detail} |`
+    (gate) => `| ${gate.name} | ${gate.hard ? "hard" : "condition"} | ${gate.pass ? "PASS" : "FAIL"} | ${gate.detail} |`
   );
   return `# AST-9 Engine Decision — ${result.decision}
 
 Selected path: **${result.selected_production_path}**.
 
-The ten planets, Chiron, True Node and Mean Node are accuracy-validated, deterministic, offline at runtime and built on permissive code. The decision remains conditional because Placidus houses and polar angles are not available without weakening the agreed gates.
+The ten planets, Chiron, True Node and Mean Node are accuracy-validated, deterministic and offline at runtime. The code path uses permissive software, but the pinned JPL/Horizons Chiron vectors do not yet have dataset-specific commercial rights clearance. The decision remains conditional because of that release gate plus the Placidus and polar-angle gaps.
 
 | Gate | Type | Result | Evidence |
 |---|---|---|---|
@@ -343,6 +387,7 @@ ${result.maintenance_risks.map((risk) => `- **${risk.dependency} — ${risk.seve
 - Swiss Ephemeris remains local reference-only; its values are never copied into production output.
 - Circular planet, Chiron and Placidus-cusp output is not used by the selected path.
 - Chiron uses pinned NASA/JPL Horizons JPL#171 state-vector anchors and Astronomy Engine gravity propagation; runtime performs no network request.
+- The general NASA science-data guidance is not treated as an automatic license for the Horizons vectors. Attribution and final legal review or written rights clarification are required before commercial release.
 - True Node comes from the Moon's instantaneous orbital plane; Mean Node comes from an independent TT polynomial. Neither is substituted for the other.
 - No hidden house-system, mean-node or approximate-time substitution is permitted.
 - Advance beyond Conditional Go only after a permissive Placidus/polar-angle implementation passes the same golden gates.
@@ -357,6 +402,24 @@ Status remains **In review / На проверке**. The implementation is not 
 ## Independent-review denominator
 
 Astronomy Engine's planet-only \`${result.accuracy_population.actual_astronomy_position_checks}/${result.accuracy_population.expected_astronomy_position_checks}\` result is based on ${result.accuracy_population.exact_point_reference_fixtures} applicable exact-instant fixtures × ${result.accuracy_population.astronomy_bodies_per_fixture} planets. The production result is \`${result.accuracy_population.actual_production_position_checks}/${result.accuracy_population.expected_production_position_checks}\`: the same fixtures × ${result.accuracy_population.production_bodies_per_fixture} required bodies after adding Chiron and the selected node. The two DST gaps have no valid instant; the two unknown-time inputs produce ranges. All ${result.accuracy_population.natal_fixtures_total} natal inputs are still exercised by the fixture suite.
+
+One payload selects exactly one node mode, so 192 = 16 × (10 planets + Chiron + one Node). The True and Mean runs each contain 192 checks, share ${result.accuracy_population.overlapping_planet_and_chiron_checks} planet+Chiron checks, and produce ${result.accuracy_population.unique_checks_across_both_node_modes} unique body/fixture checks in their union.
+
+## AST-29 remediation
+
+- Dedicated golden population: ${result.special_points.coverage.fixtures} exact-time fixtures (minimum 30), with ${result.special_points.total_passed}/${result.special_points.total_checks} checks passing.
+- Chiron interpolation evidence: ${result.special_points.coverage.inter_anchor_fixtures}/${result.special_points.coverage.fixtures} fixtures lie between five-year anchors; ${result.special_points.coverage.fixtures_at_least_365_days_from_nearest_anchor} are at least 365 days from the nearest anchor; exact anchor epochs: ${result.special_points.coverage.exact_anchor_epochs}.
+- Maximum diffs: True Node ${number(result.special_points.bodies.true_node.max_longitude_diff_deg)}°, Mean Node ${number(result.special_points.bodies.mean_node.max_longitude_diff_deg)}°, Chiron ${number(result.special_points.bodies.chiron.max_longitude_diff_deg)}°.
+- Mean Node provenance: IERS Conventions (2010), chapter 5, equation 5.43, independently transcribed from the published Ω equation. Swiss/AGPL source code is not used.
+- Chiron provenance includes the exact Horizons query parameters, response markers, 42 anchor values and canonical checksum in the source and machine-readable report.
+
+## Data-rights correction
+
+NASA's general science-data guidance is not treated as a Horizons/JPL license. The pinned output and API documentation do not identify a dataset-specific reuse license, so the external-data release gate is **PENDING LEGAL REVIEW**. Attribution remains mandatory.
+
+## AST-30 boundary
+
+The \`astro-facts-v0.2\` contract layer passes every PoC propagation check: selected Node/Chiron, fact-source metadata, five Forecast horizons, Match/synastry roles, configurable aspects and Birth Chart position fields. The actual Ask, Forecast, Match and visual Birth Chart application consumers are not present in this repository, so downstream end-to-end status remains **NOT VERIFIED** and AST-30 remains open. See \`reports/consumer-contracts.json\`.
 
 ## Unmet original acceptance criteria
 
@@ -375,19 +438,20 @@ Astronomy Engine is the primary position and propagation engine. Moonbound calcu
 }
 
 async function writeReports(result: PocResult): Promise<void> {
-  const specialPoints = specialPointsReport(result);
   await Promise.all([
     writeJson("accuracy.json", {
       population: result.accuracy_population,
       ...result.accuracy
     }),
     writeText("accuracy.md", accuracyMarkdown(result)),
-    writeJson("special-points.json", specialPoints),
+    writeJson("special-points.json", result.special_points),
     writeText("special-points.md", specialPointsMarkdown(result)),
     writeJson("performance.json", result.performance),
     writeJson("dependency-licenses.json", result.licenses),
     writeText("licenses.md", licensesMarkdown(result.licenses)),
     writeText("hosted-api-evaluation.md", hostedApiMarkdown()),
+    writeJson("consumer-contracts.json", result.consumer_contracts),
+    writeText("consumer-contracts.md", consumerContractsMarkdown(result.consumer_contracts)),
     writeText("engine-decision.md", decisionMarkdown(result)),
     writeText("review-notes.md", reviewNotesMarkdown(result)),
     writeJson("poc-summary.json", {
@@ -402,7 +466,15 @@ async function writeReports(result: PocResult): Promise<void> {
       maintenance_risks: result.maintenance_risks,
       determinism: result.determinism,
       reference: result.reference,
-      chiron_data: result.chiron_data
+      chiron_data: result.chiron_data,
+      special_points: {
+        gate_pass: result.special_points.gate_pass,
+        coverage: result.special_points.coverage,
+        bodies: result.special_points.bodies,
+        total_checks: result.special_points.total_checks,
+        total_passed: result.special_points.total_passed
+      },
+      consumer_contracts: result.consumer_contracts
     })
   ]);
 }
@@ -416,14 +488,23 @@ export async function runPoc(): Promise<PocResult> {
     throw new Error("Verified Swiss manifest does not contain swetest64.exe.");
   }
 
-  const [circularAccuracy, astronomyAccuracy, productionAccuracy, productionMeanNodeAccuracy] = await Promise.all([
+  const [
+    circularAccuracy,
+    astronomyAccuracy,
+    productionAccuracy,
+    productionMeanNodeAccuracy,
+    specialPoints,
+    consumerContracts
+  ] = await Promise.all([
     evaluateAdapterAccuracy(new CircularAdapter()),
     evaluateAdapterAccuracy(new AstronomyAdapter()),
     evaluateAdapterAccuracy(new MoonboundProductionAdapter()),
     evaluateAdapterAccuracy(new MoonboundProductionAdapter(), undefined, {
       ...DEFAULT_SETTINGS,
       node_mode: "mean"
-    })
+    }),
+    evaluateSpecialPointAccuracy(),
+    evaluateConsumerContracts()
   ]);
   const fixtures = await runFixtureSuite();
   const fixtureSet = await loadNatalFixtures();
@@ -457,7 +538,15 @@ export async function runPoc(): Promise<PocResult> {
     actual_astronomy_position_checks: astronomyAccuracy.summary.available_position_checks,
     production_bodies_per_fixture: productionBodiesPerFixture,
     expected_production_position_checks: exactPointReferenceFixtures * productionBodiesPerFixture,
-    actual_production_position_checks: productionAccuracy.summary.required_position_available
+    actual_production_position_checks: productionAccuracy.summary.required_position_available,
+    selected_node_per_calculation: true,
+    true_node_run_checks: productionAccuracy.summary.required_position_checks,
+    mean_node_run_checks: productionMeanNodeAccuracy.summary.required_position_checks,
+    overlapping_planet_and_chiron_checks: exactPointReferenceFixtures * 11,
+    unique_checks_across_both_node_modes:
+      productionAccuracy.summary.required_position_checks +
+      productionMeanNodeAccuracy.summary.required_position_checks -
+      exactPointReferenceFixtures * 11
   };
   const determinism = await runDeterminismGate(
     fixtureById(fixtureSet.fixtures, "normal-kyiv").input
@@ -510,6 +599,12 @@ export async function runPoc(): Promise<PocResult> {
       detail: `${chironData.anchors} sorted anchors; SHA-256 ${chironData.actual_sha256}`
     },
     {
+      name: "AST-29 special-point golden suite",
+      hard: true,
+      pass: specialPoints.gate_pass,
+      detail: `${specialPoints.total_passed}/${specialPoints.total_checks} checks across ${specialPoints.coverage.fixtures} exact fixtures; ${specialPoints.coverage.inter_anchor_fixtures} inter-anchor; ${specialPoints.coverage.exact_anchor_epochs} exact anchor epochs`
+    },
+    {
       name: "Selected-path available accuracy",
       hard: true,
       pass: productionAccuracy.summary.available_accuracy_gate_pass,
@@ -545,7 +640,7 @@ export async function runPoc(): Promise<PocResult> {
       name: "Production dependency licenses",
       hard: true,
       pass: licenses.production_gate_pass,
-      detail: `${licenses.summary.allowed} allowed packages; ${licenses.summary.review} review; ${licenses.summary.prohibited} prohibited; ${licenses.external_data.length} attributed external dataset`
+      detail: `${licenses.summary.allowed} allowed packages; ${licenses.summary.review} review; ${licenses.summary.prohibited} prohibited. External scientific data is evaluated by a separate release condition.`
     }
   ];
   const fullCoverage =
@@ -560,17 +655,35 @@ export async function runPoc(): Promise<PocResult> {
     pass: fullCoverage,
     detail: "Placidus houses and polar angles remain incomplete; True/Mean Node and Chiron now pass"
   };
+  const dataRightsGate: PocGate = {
+    name: "Chiron external-data rights clearance",
+    hard: false,
+    pass: licenses.external_data_release_gate_pass,
+    detail: "No dataset-specific license was identified for the pinned Horizons vectors; attribution and final legal review or written rights clarification are required before commercial release."
+  };
+  const ast30ConsumerGate: PocGate = {
+    name: "AST-30 downstream consumer integration",
+    hard: false,
+    pass: consumerContracts.ast30_gate_pass,
+    detail: `Engine contract ${consumerContracts.contract_layer_pass ? "passes" : "fails"}; Ask/Forecast/Match/Birth Chart end-to-end consumers are not present in astro-poc and remain unverified.`
+  };
   const allHardPass = hardGates.every((gate) => gate.pass);
-  const decision: EngineDecision = !allHardPass ? "No-Go" : fullCoverage ? "Go" : "Conditional Go";
+  const decision: EngineDecision =
+    !allHardPass
+      ? "No-Go"
+      : fullCoverage && licenses.external_data_release_gate_pass
+        ? "Go"
+        : "Conditional Go";
   const result: PocResult = {
     decision,
     selected_production_path:
       "Astronomy Engine 2.1.19 for ten planets/lunar state/gravity; Moonbound True/Mean Node; offline NASA/JPL Horizons JPL#171 Chiron anchors (1900–2105); Circular 1.1.0 only for validated ASC/MC; Whole Sign remains explicit opt-in",
-    gates: [...hardGates, coverageGate],
+    gates: [...hardGates, coverageGate, dataRightsGate, ast30ConsumerGate],
     capability_gaps: [
       "Placidus cusps: Circular exceeded the 0.05° gate (up to 2.4702079°) and houses are disabled.",
       "Polar angles: the Tromsø Circular ASC differed by about 180°; ASC/MC are omitted at |latitude| >= 66°.",
-      "Chiron range: the pinned offline state-vector set covers 1900-01-01 through 2105-01-01 TDB; dates outside fail closed with CHIRON_EPHEMERIS_RANGE_UNAVAILABLE."
+      "Chiron range: the pinned offline state-vector set covers 1900-01-01 through 2105-01-01 TDB; dates outside fail closed with CHIRON_EPHEMERIS_RANGE_UNAVAILABLE.",
+      "Chiron data rights: engineering provenance and attribution are pinned, but no dataset-specific commercial reuse license has been identified; final legal review or written clarification is required."
     ],
     product_decisions: [
       {
@@ -593,6 +706,13 @@ export async function runPoc(): Promise<PocResult> {
         question: "Is the |latitude| >= 66° angles/houses limitation accepted for MVP?",
         current_behavior: "ASC, MC and houses are omitted; no silent fallback is used.",
         team_lead_recommendation: "Document a clear product limitation or fund a separate validated implementation."
+      },
+      {
+        id: "chiron-data-rights",
+        status: "pending",
+        question: "May the pinned Horizons-derived Chiron anchors ship commercially?",
+        current_behavior: "The runtime is offline and attribution is pinned, but the dataset-specific rights status is unresolved.",
+        team_lead_recommendation: "Keep attribution and obtain final legal review or written rights clarification before release."
       }
     ],
     maintenance_risks: [
@@ -612,6 +732,8 @@ export async function runPoc(): Promise<PocResult> {
       production: productionAccuracy,
       production_mean_node: productionMeanNodeAccuracy
     },
+    special_points: specialPoints,
+    consumer_contracts: consumerContracts,
     determinism,
     performance,
     licenses,

@@ -6,6 +6,7 @@ import type {
   BodyId,
   EngineCapabilities,
   EngineRequest,
+  FactSourceMetadata,
   RawChart,
   RawPosition,
   StructuredWarning
@@ -26,6 +27,14 @@ const BODY_MAP: ReadonlyArray<[BodyId, import("astronomy-engine").Body]> = [
   ["neptune", Astronomy.Body.Neptune],
   ["pluto", Astronomy.Body.Pluto]
 ];
+
+const ASTRONOMY_FACT_SOURCE: FactSourceMetadata = {
+  source_id: "astronomy-engine",
+  model_version: "2.1.19",
+  data_version: "VSOP/ELP bundled with astronomy-engine@2.1.19",
+  validation_uncertainty_deg: 0.005,
+  rights_status: "permissive-software"
+};
 
 function longitudeAt(body: import("astronomy-engine").Body, date: Date): number {
   const vector = Astronomy.GeoVector(body, date, true);
@@ -53,6 +62,9 @@ export class AstronomyAdapter implements AstroEngineAdapter {
     astronomy_engine: "2.1.19",
     planetary_model: "VSOP/ELP bundled with astronomy-engine@2.1.19"
   } as const;
+  readonly factSources = Object.fromEntries(
+    BODY_MAP.map(([id]) => [id, ASTRONOMY_FACT_SOURCE])
+  ) as Readonly<Partial<Record<BodyId, FactSourceMetadata>>>;
   readonly capabilities: EngineCapabilities = {
     positions: BODY_MAP.map(([id]) => id),
     angles: false,

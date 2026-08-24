@@ -25,7 +25,12 @@
     "actual_astronomy_position_checks": 160,
     "production_bodies_per_fixture": 12,
     "expected_production_position_checks": 192,
-    "actual_production_position_checks": 192
+    "actual_production_position_checks": 192,
+    "selected_node_per_calculation": true,
+    "true_node_run_checks": 192,
+    "mean_node_run_checks": 192,
+    "overlapping_planet_and_chiron_checks": 176,
+    "unique_checks_across_both_node_modes": 208
   },
   "circular": {
     "adapter": {
@@ -66,7 +71,14 @@
       "coordinate_frame": "geocentric_apparent_ecliptic_of_date",
       "house_system": "P",
       "node_mode": "true",
-      "aspect_profile": "western-v0"
+      "aspect_profile": "western-v0",
+      "special_point_orbs": {
+        "conjunction": 5,
+        "opposition": 5,
+        "trine": 4,
+        "square": 4,
+        "sextile": 3
+      }
     },
     "reference": {
       "id": "swetest",
@@ -395,7 +407,7 @@
           0.06444190000001981
         ],
         "house_assignment_match": true,
-        "aspect_classification_match": true,
+        "aspect_classification_match": false,
         "high_latitude_no_fallback": true,
         "warnings": [
           "TRUE_NODE_UNSUPPORTED"
@@ -546,7 +558,7 @@
           0.014382500000010623
         ],
         "house_assignment_match": true,
-        "aspect_classification_match": false,
+        "aspect_classification_match": true,
         "high_latitude_no_fallback": true,
         "warnings": [
           "TRUE_NODE_UNSUPPORTED"
@@ -697,7 +709,7 @@
           0.0007792999999765016
         ],
         "house_assignment_match": true,
-        "aspect_classification_match": true,
+        "aspect_classification_match": false,
         "high_latitude_no_fallback": true,
         "warnings": [
           "TRUE_NODE_UNSUPPORTED"
@@ -848,7 +860,7 @@
           0.0026665000000321015
         ],
         "house_assignment_match": true,
-        "aspect_classification_match": true,
+        "aspect_classification_match": false,
         "high_latitude_no_fallback": true,
         "warnings": [
           "TRUE_NODE_UNSUPPORTED"
@@ -2485,7 +2497,7 @@
           0.002638499999989108
         ],
         "house_assignment_match": true,
-        "aspect_classification_match": true,
+        "aspect_classification_match": false,
         "high_latitude_no_fallback": true,
         "warnings": [
           "TRUE_NODE_UNSUPPORTED"
@@ -2528,7 +2540,14 @@
       "coordinate_frame": "geocentric_apparent_ecliptic_of_date",
       "house_system": "P",
       "node_mode": "true",
-      "aspect_profile": "western-v0"
+      "aspect_profile": "western-v0",
+      "special_point_orbs": {
+        "conjunction": 5,
+        "opposition": 5,
+        "trine": 4,
+        "square": 4,
+        "sextile": 3
+      }
     },
     "reference": {
       "id": "swetest",
@@ -4635,7 +4654,8 @@
       "ephemeris_source": "Astronomy Engine 2.1.19 (planets, lunar state, gravity) + pinned NASA/JPL Horizons JPL#171 Chiron anchors + CircularNatalHoroscopeJS 1.1.0 (ASC/MC only)",
       "data_versions": {
         "astronomy_engine": "2.1.19",
-        "lunar_nodes": "moonbound-lunar-nodes-v0.1",
+        "true_node_model": "moonbound-osculating-node-v0.1/astronomy-engine@2.1.19",
+        "mean_node_model": "IERS-2010-eq-5.43",
         "chiron_orbit": "JPL#171/DE441/SB441-N16",
         "chiron_anchors_sha256": "456c46dfbb47bfd0eeddc636e134708d17c6c9484ac32e79f4d668b2da078c44",
         "circular_angles": "circular-natal-horoscope-js@1.1.0"
@@ -4670,7 +4690,14 @@
       "coordinate_frame": "geocentric_apparent_ecliptic_of_date",
       "house_system": "P",
       "node_mode": "true",
-      "aspect_profile": "western-v0"
+      "aspect_profile": "western-v0",
+      "special_point_orbs": {
+        "conjunction": 5,
+        "opposition": 5,
+        "trine": 4,
+        "square": 4,
+        "sextile": 3
+      }
     },
     "reference": {
       "id": "swetest",
@@ -6795,7 +6822,8 @@
       "ephemeris_source": "Astronomy Engine 2.1.19 (planets, lunar state, gravity) + pinned NASA/JPL Horizons JPL#171 Chiron anchors + CircularNatalHoroscopeJS 1.1.0 (ASC/MC only)",
       "data_versions": {
         "astronomy_engine": "2.1.19",
-        "lunar_nodes": "moonbound-lunar-nodes-v0.1",
+        "true_node_model": "moonbound-osculating-node-v0.1/astronomy-engine@2.1.19",
+        "mean_node_model": "IERS-2010-eq-5.43",
         "chiron_orbit": "JPL#171/DE441/SB441-N16",
         "chiron_anchors_sha256": "456c46dfbb47bfd0eeddc636e134708d17c6c9484ac32e79f4d668b2da078c44",
         "circular_angles": "circular-natal-horoscope-js@1.1.0"
@@ -6830,7 +6858,14 @@
       "coordinate_frame": "geocentric_apparent_ecliptic_of_date",
       "house_system": "P",
       "node_mode": "mean",
-      "aspect_profile": "western-v0"
+      "aspect_profile": "western-v0",
+      "special_point_orbs": {
+        "conjunction": 5,
+        "opposition": 5,
+        "trine": 4,
+        "square": 4,
+        "sextile": 3
+      }
     },
     "reference": {
       "id": "swetest",
@@ -6971,13 +7006,13 @@
             "body": "mean_node",
             "required": true,
             "available": true,
-            "longitude_diff_deg": 0.003283627297378189,
+            "longitude_diff_deg": 0.0032791267813081504,
             "longitude_pass": true,
             "sign_match": true,
             "retrograde_match": true
           }
         ],
-        "max_available_position_diff_deg": 0.003283627297378189,
+        "max_available_position_diff_deg": 0.0032791267813081504,
         "angles_expected": true,
         "angles_available": true,
         "houses_expected": true,
@@ -7101,13 +7136,13 @@
             "body": "mean_node",
             "required": true,
             "available": true,
-            "longitude_diff_deg": 0.0030693596528408307,
+            "longitude_diff_deg": 0.0030726534296263708,
             "longitude_pass": true,
             "sign_match": true,
             "retrograde_match": true
           }
         ],
-        "max_available_position_diff_deg": 0.0030693596528408307,
+        "max_available_position_diff_deg": 0.0030726534296263708,
         "angles_expected": true,
         "angles_available": true,
         "houses_expected": true,
@@ -7231,7 +7266,7 @@
             "body": "mean_node",
             "required": true,
             "available": true,
-            "longitude_diff_deg": 0.004221006365241919,
+            "longitude_diff_deg": 0.004220528775022103,
             "longitude_pass": true,
             "sign_match": true,
             "retrograde_match": true
@@ -7361,13 +7396,13 @@
             "body": "mean_node",
             "required": true,
             "available": true,
-            "longitude_diff_deg": 0.0038613406698004837,
+            "longitude_diff_deg": 0.0038684500210592887,
             "longitude_pass": true,
             "sign_match": true,
             "retrograde_match": true
           }
         ],
-        "max_available_position_diff_deg": 0.0038613406698004837,
+        "max_available_position_diff_deg": 0.0038684500210592887,
         "angles_expected": true,
         "angles_available": true,
         "houses_expected": true,
@@ -7491,13 +7526,13 @@
             "body": "mean_node",
             "required": true,
             "available": true,
-            "longitude_diff_deg": 0.00347417654813853,
+            "longitude_diff_deg": 0.0034812018855063798,
             "longitude_pass": true,
             "sign_match": true,
             "retrograde_match": true
           }
         ],
-        "max_available_position_diff_deg": 0.00347417654813853,
+        "max_available_position_diff_deg": 0.0034812018855063798,
         "angles_expected": true,
         "angles_available": true,
         "houses_expected": true,
@@ -7621,13 +7656,13 @@
             "body": "mean_node",
             "required": true,
             "available": true,
-            "longitude_diff_deg": 0.004754311365104513,
+            "longitude_diff_deg": 0.004743899150298603,
             "longitude_pass": true,
             "sign_match": true,
             "retrograde_match": true
           }
         ],
-        "max_available_position_diff_deg": 0.004754311365104513,
+        "max_available_position_diff_deg": 0.004743899150298603,
         "angles_expected": true,
         "angles_available": true,
         "houses_expected": true,
@@ -7751,7 +7786,7 @@
             "body": "mean_node",
             "required": true,
             "available": true,
-            "longitude_diff_deg": 0.0007384030667481056,
+            "longitude_diff_deg": 0.0007395337509024102,
             "longitude_pass": true,
             "sign_match": true,
             "retrograde_match": true
@@ -7881,13 +7916,13 @@
             "body": "mean_node",
             "required": true,
             "available": true,
-            "longitude_diff_deg": 0.0046370542190743436,
+            "longitude_diff_deg": 0.004649862665587534,
             "longitude_pass": true,
             "sign_match": true,
             "retrograde_match": true
           }
         ],
-        "max_available_position_diff_deg": 0.0046370542190743436,
+        "max_available_position_diff_deg": 0.004649862665587534,
         "angles_expected": true,
         "angles_available": true,
         "houses_expected": true,
@@ -8011,7 +8046,7 @@
             "body": "mean_node",
             "required": true,
             "available": true,
-            "longitude_diff_deg": 0.0008448374194358621,
+            "longitude_diff_deg": 0.0008586989280274793,
             "longitude_pass": true,
             "sign_match": true,
             "retrograde_match": true
@@ -8141,7 +8176,7 @@
             "body": "mean_node",
             "required": true,
             "available": true,
-            "longitude_diff_deg": 0.0007066292339459324,
+            "longitude_diff_deg": 0.0007204853991424898,
             "longitude_pass": true,
             "sign_match": true,
             "retrograde_match": true
@@ -8271,13 +8306,13 @@
             "body": "mean_node",
             "required": true,
             "available": true,
-            "longitude_diff_deg": 0.0038348482771652925,
+            "longitude_diff_deg": 0.0038420013017912424,
             "longitude_pass": true,
             "sign_match": true,
             "retrograde_match": true
           }
         ],
-        "max_available_position_diff_deg": 0.0038348482771652925,
+        "max_available_position_diff_deg": 0.0038420013017912424,
         "angles_expected": true,
         "angles_available": true,
         "houses_expected": true,
@@ -8401,7 +8436,7 @@
             "body": "mean_node",
             "required": true,
             "available": true,
-            "longitude_diff_deg": 0.0017867481402618068,
+            "longitude_diff_deg": 0.0017984764535867725,
             "longitude_pass": true,
             "sign_match": true,
             "retrograde_match": true
@@ -8531,7 +8566,7 @@
             "body": "mean_node",
             "required": true,
             "available": true,
-            "longitude_diff_deg": 0.0009680208369218235,
+            "longitude_diff_deg": 0.000981781833502282,
             "longitude_pass": true,
             "sign_match": true,
             "retrograde_match": true
@@ -8662,7 +8697,7 @@
             "body": "mean_node",
             "required": true,
             "available": true,
-            "longitude_diff_deg": 0.00011426694470628718,
+            "longitude_diff_deg": 0.00012816441289942304,
             "longitude_pass": true,
             "sign_match": true,
             "retrograde_match": true
@@ -8793,13 +8828,13 @@
             "body": "mean_node",
             "required": true,
             "available": true,
-            "longitude_diff_deg": 0.0013340183282934959,
+            "longitude_diff_deg": 0.0013429876458985746,
             "longitude_pass": true,
             "sign_match": true,
             "retrograde_match": true
           }
         ],
-        "max_available_position_diff_deg": 0.0013340183282934959,
+        "max_available_position_diff_deg": 0.0013429876458985746,
         "angles_expected": true,
         "angles_available": true,
         "houses_expected": true,
@@ -8923,13 +8958,13 @@
             "body": "mean_node",
             "required": true,
             "available": true,
-            "longitude_diff_deg": 0.001945977294781187,
+            "longitude_diff_deg": 0.0019376032053060044,
             "longitude_pass": true,
             "sign_match": true,
             "retrograde_match": true
           }
         ],
-        "max_available_position_diff_deg": 0.001945977294781187,
+        "max_available_position_diff_deg": 0.0019376032053060044,
         "angles_expected": true,
         "angles_available": true,
         "houses_expected": true,

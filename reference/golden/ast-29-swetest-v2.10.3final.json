@@ -1,0 +1,1159 @@
+{
+  "dataset_id": "AST-29-special-points-v1",
+  "fixture_definition_sha256": "42cb0b001b02df08d87448ff1772bdad0cf57f23dc46bb420d478e6db08df52d",
+  "reference": {
+    "id": "swetest",
+    "version": "v2.10.3final",
+    "binary_sha256": "c44d29554927ad1ba44196b5b274904f012dacaa3b4797f7f4ae6a48618fc1c5",
+    "license": "AGPL-3.0-or-later OR Swiss Ephemeris Professional License",
+    "production_use": false
+  },
+  "conventions": {
+    "zodiac": "tropical",
+    "coordinate_frame": "geocentric_apparent_ecliptic_of_date",
+    "speed": "high_precision",
+    "fixtures": "exact-time synthetic; no Chiron anchor epochs"
+  },
+  "fixtures": [
+    {
+      "fixture_id": "ast29-range-start",
+      "category": "range-boundary",
+      "local_datetime": "1900-01-02T12:00:00",
+      "timezone": "UTC",
+      "instant_utc": "1900-01-02T12:00:00Z",
+      "latitude": 0,
+      "longitude": 0,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 259.0635147,
+          "speed_deg_per_day": 0.1112287,
+          "retrograde": false
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 259.0819409,
+          "speed_deg_per_day": -0.0529193,
+          "retrograde": true
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 260.2250332,
+          "speed_deg_per_day": -0.0417507,
+          "retrograde": true
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "ast29-mid-1902",
+      "category": "inter-anchor",
+      "local_datetime": "1902-07-02T12:34:56",
+      "timezone": "Europe/Kyiv",
+      "instant_utc": "1902-07-02T10:32:52Z",
+      "latitude": 50.4501,
+      "longitude": 30.5234,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 281.8803643,
+          "speed_deg_per_day": -0.0627494,
+          "retrograde": true
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 210.8418051,
+          "speed_deg_per_day": -0.0529282,
+          "retrograde": true
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 212.0318724,
+          "speed_deg_per_day": -0.0508801,
+          "retrograde": true
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "ast29-mid-1907",
+      "category": "inter-anchor",
+      "local_datetime": "1907-07-02T12:34:56",
+      "timezone": "America/New_York",
+      "instant_utc": "1907-07-02T17:34:56Z",
+      "latitude": 40.7128,
+      "longitude": -74.006,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 317.4477918,
+          "speed_deg_per_day": -0.0382129,
+          "retrograde": true
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 114.1256902,
+          "speed_deg_per_day": -0.0529725,
+          "retrograde": true
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 113.4766437,
+          "speed_deg_per_day": -0.0012342,
+          "retrograde": true
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "ast29-mid-1912",
+      "category": "inter-anchor",
+      "local_datetime": "1912-07-02T12:34:56",
+      "timezone": "Asia/Tokyo",
+      "instant_utc": "1912-07-02T03:34:56Z",
+      "latitude": 35.6762,
+      "longitude": 139.6503,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 341.0025573,
+          "speed_deg_per_day": -0.0163159,
+          "retrograde": true
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 17.4129071,
+          "speed_deg_per_day": -0.0529365,
+          "retrograde": true
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 17.5370601,
+          "speed_deg_per_day": -0.1899519,
+          "retrograde": true
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "ast29-mid-1917",
+      "category": "inter-anchor",
+      "local_datetime": "1917-07-02T12:34:56",
+      "timezone": "Australia/Sydney",
+      "instant_utc": "1917-07-02T02:34:56Z",
+      "latitude": -33.8688,
+      "longitude": 151.2093,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 359.9361561,
+          "speed_deg_per_day": 0.0010219,
+          "retrograde": false
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 280.7272879,
+          "speed_deg_per_day": -0.052918,
+          "retrograde": true
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 280.7453462,
+          "speed_deg_per_day": -0.0018807,
+          "retrograde": true
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "ast29-mid-1922",
+      "category": "inter-anchor",
+      "local_datetime": "1922-07-02T12:34:56",
+      "timezone": "Africa/Johannesburg",
+      "instant_utc": "1922-07-02T10:34:56Z",
+      "latitude": -33.9249,
+      "longitude": 18.4241,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 17.3394033,
+          "speed_deg_per_day": 0.0164022,
+          "retrograde": false
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 184.011617,
+          "speed_deg_per_day": -0.0529679,
+          "retrograde": true
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 183.7748284,
+          "speed_deg_per_day": -0.0047077,
+          "retrograde": true
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "ast29-mid-1927",
+      "category": "inter-anchor",
+      "local_datetime": "1927-07-02T12:34:56",
+      "timezone": "America/Sao_Paulo",
+      "instant_utc": "1927-07-02T15:34:56Z",
+      "latitude": -23.5505,
+      "longitude": -46.6333,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 35.4202537,
+          "speed_deg_per_day": 0.0337079,
+          "retrograde": false
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 87.3018469,
+          "speed_deg_per_day": -0.0529462,
+          "retrograde": true
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 87.8699318,
+          "speed_deg_per_day": -0.0273742,
+          "retrograde": true
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "ast29-mid-1932",
+      "category": "inter-anchor",
+      "local_datetime": "1932-07-02T12:34:56",
+      "timezone": "Pacific/Auckland",
+      "instant_utc": "1932-07-02T01:04:56Z",
+      "latitude": -36.8485,
+      "longitude": 174.7633,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 56.7274788,
+          "speed_deg_per_day": 0.0562998,
+          "retrograde": false
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 350.5925772,
+          "speed_deg_per_day": -0.0529146,
+          "retrograde": true
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 349.8089009,
+          "speed_deg_per_day": -0.196423,
+          "retrograde": true
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "ast29-mid-1937",
+      "category": "inter-anchor",
+      "local_datetime": "1937-07-02T12:34:56",
+      "timezone": "Asia/Kolkata",
+      "instant_utc": "1937-07-02T07:04:56Z",
+      "latitude": 28.6139,
+      "longitude": 77.209,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 85.7813684,
+          "speed_deg_per_day": 0.0885914,
+          "retrograde": false
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 253.8894495,
+          "speed_deg_per_day": -0.0529627,
+          "retrograde": true
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 254.8848978,
+          "speed_deg_per_day": 0.0115723,
+          "retrograde": false
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "ast29-mid-1942",
+      "category": "inter-anchor",
+      "local_datetime": "1942-07-02T12:34:56",
+      "timezone": "Europe/Kyiv",
+      "instant_utc": "1942-07-02T10:34:56Z",
+      "latitude": 50.4501,
+      "longitude": 30.5234,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 133.6620147,
+          "speed_deg_per_day": 0.1139615,
+          "retrograde": false
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 157.1816521,
+          "speed_deg_per_day": -0.0529598,
+          "retrograde": true
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 155.7335773,
+          "speed_deg_per_day": -0.0029747,
+          "retrograde": true
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "ast29-mid-1947",
+      "category": "inter-anchor",
+      "local_datetime": "1947-07-02T12:34:56",
+      "timezone": "America/New_York",
+      "instant_utc": "1947-07-02T16:34:56Z",
+      "latitude": 40.7128,
+      "longitude": -74.006,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 212.3026512,
+          "speed_deg_per_day": 0.0018246,
+          "retrograde": false
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 60.4724406,
+          "speed_deg_per_day": -0.0529187,
+          "retrograde": true
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 62.178413,
+          "speed_deg_per_day": -0.0695826,
+          "retrograde": true
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "ast29-mid-1952",
+      "category": "inter-anchor",
+      "local_datetime": "1952-07-02T12:34:56",
+      "timezone": "Asia/Tokyo",
+      "instant_utc": "1952-07-02T03:34:56Z",
+      "latitude": 35.6762,
+      "longitude": 139.6503,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 279.4850929,
+          "speed_deg_per_day": -0.0638636,
+          "retrograde": true
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 323.7612684,
+          "speed_deg_per_day": -0.0529557,
+          "retrograde": true
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 322.3826234,
+          "speed_deg_per_day": -0.0423463,
+          "retrograde": true
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "ast29-mid-1957",
+      "category": "inter-anchor",
+      "local_datetime": "1957-07-02T12:34:56",
+      "timezone": "Australia/Sydney",
+      "instant_utc": "1957-07-02T02:34:56Z",
+      "latitude": -33.8688,
+      "longitude": 151.2093,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 316.5937352,
+          "speed_deg_per_day": -0.0394716,
+          "retrograde": true
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 227.0707211,
+          "speed_deg_per_day": -0.0529675,
+          "retrograde": true
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 228.3181526,
+          "speed_deg_per_day": -0.0743761,
+          "retrograde": true
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "ast29-mid-1962",
+      "category": "inter-anchor",
+      "local_datetime": "1962-07-02T12:34:56",
+      "timezone": "Africa/Johannesburg",
+      "instant_utc": "1962-07-02T10:34:56Z",
+      "latitude": -33.9249,
+      "longitude": 18.4241,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 340.734599,
+          "speed_deg_per_day": -0.0167628,
+          "retrograde": true
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 130.3521526,
+          "speed_deg_per_day": -0.0529229,
+          "retrograde": true
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 129.0791322,
+          "speed_deg_per_day": -0.0416105,
+          "retrograde": true
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "ast29-mid-1967",
+      "category": "inter-anchor",
+      "local_datetime": "1967-07-02T12:34:56",
+      "timezone": "America/Sao_Paulo",
+      "instant_utc": "1967-07-02T15:34:56Z",
+      "latitude": -23.5505,
+      "longitude": -46.6333,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 359.8292545,
+          "speed_deg_per_day": 0.0005235,
+          "retrograde": false
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 33.6484667,
+          "speed_deg_per_day": -0.0529497,
+          "retrograde": true
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 34.857274,
+          "speed_deg_per_day": -0.0122944,
+          "retrograde": true
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "ast29-mid-1972",
+      "category": "inter-anchor",
+      "local_datetime": "1972-07-02T12:34:56",
+      "timezone": "Pacific/Auckland",
+      "instant_utc": "1972-07-02T00:34:56Z",
+      "latitude": -36.8485,
+      "longitude": 174.7633,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 17.2179482,
+          "speed_deg_per_day": 0.0158465,
+          "retrograde": false
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 296.9418566,
+          "speed_deg_per_day": -0.0529701,
+          "retrograde": true
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 296.0653362,
+          "speed_deg_per_day": 0.0187131,
+          "retrograde": false
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "ast29-mid-1977",
+      "category": "inter-anchor",
+      "local_datetime": "1977-07-02T12:34:56",
+      "timezone": "Asia/Kolkata",
+      "instant_utc": "1977-07-02T07:04:56Z",
+      "latitude": 28.6139,
+      "longitude": 77.209,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 35.1368839,
+          "speed_deg_per_day": 0.0326901,
+          "retrograde": false
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 200.2314071,
+          "speed_deg_per_day": -0.0529277,
+          "retrograde": true
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 200.742066,
+          "speed_deg_per_day": -0.1756373,
+          "retrograde": true
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "ast29-mid-1982",
+      "category": "inter-anchor",
+      "local_datetime": "1982-07-02T12:34:56",
+      "timezone": "Europe/Kyiv",
+      "instant_utc": "1982-07-02T08:34:56Z",
+      "latitude": 50.4501,
+      "longitude": 30.5234,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 55.8868521,
+          "speed_deg_per_day": 0.0544643,
+          "retrograde": false
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 103.5280158,
+          "speed_deg_per_day": -0.0529419,
+          "retrograde": true
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 103.3562045,
+          "speed_deg_per_day": -0.0067709,
+          "retrograde": true
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "ast29-mid-1987",
+      "category": "inter-anchor",
+      "local_datetime": "1987-07-02T12:34:56",
+      "timezone": "America/New_York",
+      "instant_utc": "1987-07-02T16:34:56Z",
+      "latitude": 40.7128,
+      "longitude": -74.006,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 83.8106015,
+          "speed_deg_per_day": 0.0853195,
+          "retrograde": false
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 6.8209089,
+          "speed_deg_per_day": -0.0529711,
+          "retrograde": true
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 6.3522103,
+          "speed_deg_per_day": -0.0194817,
+          "retrograde": true
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "ast29-mid-1992",
+      "category": "inter-anchor",
+      "local_datetime": "1992-07-02T12:34:56",
+      "timezone": "Asia/Tokyo",
+      "instant_utc": "1992-07-02T03:34:56Z",
+      "latitude": 35.6762,
+      "longitude": 139.6503,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 129.152423,
+          "speed_deg_per_day": 0.1140435,
+          "retrograde": false
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 270.1084415,
+          "speed_deg_per_day": -0.0529289,
+          "retrograde": true
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 270.6901016,
+          "speed_deg_per_day": -0.0157071,
+          "retrograde": true
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "ast29-mid-1997",
+      "category": "inter-anchor",
+      "local_datetime": "1997-07-02T12:34:56",
+      "timezone": "Australia/Sydney",
+      "instant_utc": "1997-07-02T02:34:56Z",
+      "latitude": -33.8688,
+      "longitude": 151.2093,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 205.7428124,
+          "speed_deg_per_day": 0.0155076,
+          "retrograde": false
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 173.4116279,
+          "speed_deg_per_day": -0.0529307,
+          "retrograde": true
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 172.7505099,
+          "speed_deg_per_day": -0.1649438,
+          "retrograde": true
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "ast29-mid-2002",
+      "category": "inter-anchor",
+      "local_datetime": "2002-07-02T12:34:56",
+      "timezone": "Africa/Johannesburg",
+      "instant_utc": "2002-07-02T10:34:56Z",
+      "latitude": -33.9249,
+      "longitude": 18.4241,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 275.8708909,
+          "speed_deg_per_day": -0.0647038,
+          "retrograde": true
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 76.696354,
+          "speed_deg_per_day": -0.0529728,
+          "retrograde": true
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 77.618096,
+          "speed_deg_per_day": -0.0046571,
+          "retrograde": true
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "ast29-mid-2007",
+      "category": "inter-anchor",
+      "local_datetime": "2007-07-02T12:34:56",
+      "timezone": "America/Sao_Paulo",
+      "instant_utc": "2007-07-02T15:34:56Z",
+      "latitude": -23.5505,
+      "longitude": -46.6333,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 314.7453267,
+          "speed_deg_per_day": -0.0414504,
+          "retrograde": true
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 339.9980376,
+          "speed_deg_per_day": -0.0529291,
+          "retrograde": true
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 338.5343127,
+          "speed_deg_per_day": -0.0862949,
+          "retrograde": true
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "ast29-mid-2012",
+      "category": "inter-anchor",
+      "local_datetime": "2012-07-02T12:34:56",
+      "timezone": "Pacific/Auckland",
+      "instant_utc": "2012-07-02T00:34:56Z",
+      "latitude": -36.8485,
+      "longitude": 174.7633,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 339.5695812,
+          "speed_deg_per_day": -0.0183049,
+          "retrograde": true
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 243.2872671,
+          "speed_deg_per_day": -0.0529084,
+          "retrograde": true
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 244.7199512,
+          "speed_deg_per_day": -0.0199395,
+          "retrograde": true
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "ast29-mid-2017",
+      "category": "inter-anchor",
+      "local_datetime": "2017-07-02T12:34:56",
+      "timezone": "Asia/Kolkata",
+      "instant_utc": "2017-07-02T07:04:56Z",
+      "latitude": 28.6139,
+      "longitude": 77.209,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 358.864767,
+          "speed_deg_per_day": -0.000872,
+          "retrograde": true
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 146.5723829,
+          "speed_deg_per_day": -0.0529661,
+          "retrograde": true
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 145.2764048,
+          "speed_deg_per_day": -0.0343024,
+          "retrograde": true
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "ast29-mid-2022",
+      "category": "inter-anchor",
+      "local_datetime": "2022-07-02T12:34:56",
+      "timezone": "Europe/Kyiv",
+      "instant_utc": "2022-07-02T09:34:56Z",
+      "latitude": 50.4501,
+      "longitude": 30.5234,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 16.3052022,
+          "speed_deg_per_day": 0.0147827,
+          "retrograde": false
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 49.8724856,
+          "speed_deg_per_day": -0.0529428,
+          "retrograde": true
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 51.2775146,
+          "speed_deg_per_day": -0.1413989,
+          "retrograde": true
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "ast29-mid-2027",
+      "category": "inter-anchor",
+      "local_datetime": "2027-07-02T12:34:56",
+      "timezone": "America/New_York",
+      "instant_utc": "2027-07-02T16:34:56Z",
+      "latitude": 40.7128,
+      "longitude": -74.006,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 34.080881,
+          "speed_deg_per_day": 0.0313235,
+          "retrograde": false
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 313.1704544,
+          "speed_deg_per_day": -0.0528962,
+          "retrograde": true
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 311.7813505,
+          "speed_deg_per_day": -0.0712743,
+          "retrograde": true
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "ast29-mid-2032",
+      "category": "inter-anchor",
+      "local_datetime": "2032-07-02T12:34:56",
+      "timezone": "Asia/Tokyo",
+      "instant_utc": "2032-07-02T03:34:56Z",
+      "latitude": 35.6762,
+      "longitude": 139.6503,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 54.4311027,
+          "speed_deg_per_day": 0.0521575,
+          "retrograde": false
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 216.4521326,
+          "speed_deg_per_day": -0.0529504,
+          "retrograde": true
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 217.728521,
+          "speed_deg_per_day": 0.0014631,
+          "retrograde": false
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "ast29-mid-2037",
+      "category": "inter-anchor",
+      "local_datetime": "2037-07-02T12:34:56",
+      "timezone": "Australia/Sydney",
+      "instant_utc": "2037-07-02T02:34:56Z",
+      "latitude": -33.8688,
+      "longitude": 151.2093,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 81.4202425,
+          "speed_deg_per_day": 0.082175,
+          "retrograde": false
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 119.7538324,
+          "speed_deg_per_day": -0.0529583,
+          "retrograde": true
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 118.9383986,
+          "speed_deg_per_day": 0.0247832,
+          "retrograde": false
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "ast29-mid-2042",
+      "category": "inter-anchor",
+      "local_datetime": "2042-07-02T12:34:56",
+      "timezone": "Africa/Johannesburg",
+      "instant_utc": "2042-07-02T10:34:56Z",
+      "latitude": -33.9249,
+      "longitude": 18.4241,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 124.4366265,
+          "speed_deg_per_day": 0.1131509,
+          "retrograde": false
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 23.0449809,
+          "speed_deg_per_day": -0.0529064,
+          "retrograde": true
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 23.7676006,
+          "speed_deg_per_day": -0.1822119,
+          "retrograde": true
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "ast29-mid-2047",
+      "category": "inter-anchor",
+      "local_datetime": "2047-07-02T12:34:56",
+      "timezone": "America/Sao_Paulo",
+      "instant_utc": "2047-07-02T15:34:56Z",
+      "latitude": -23.5505,
+      "longitude": -46.6333,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 198.3350481,
+          "speed_deg_per_day": 0.0313962,
+          "retrograde": false
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 286.3467925,
+          "speed_deg_per_day": -0.0529437,
+          "retrograde": true
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 285.980681,
+          "speed_deg_per_day": -0.0071425,
+          "retrograde": true
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "ast29-mid-2052",
+      "category": "inter-anchor",
+      "local_datetime": "2052-07-02T12:34:56",
+      "timezone": "Pacific/Auckland",
+      "instant_utc": "2052-07-02T00:34:56Z",
+      "latitude": -36.8485,
+      "longitude": 174.7633,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 271.5028666,
+          "speed_deg_per_day": -0.064717,
+          "retrograde": true
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 189.6298378,
+          "speed_deg_per_day": -0.0529706,
+          "retrograde": true
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 189.5326842,
+          "speed_deg_per_day": -0.0268284,
+          "retrograde": true
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "ast29-mid-2057",
+      "category": "inter-anchor",
+      "local_datetime": "2057-07-02T12:34:56",
+      "timezone": "Asia/Kolkata",
+      "instant_utc": "2057-07-02T07:04:56Z",
+      "latitude": 28.6139,
+      "longitude": 77.209,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 312.6200887,
+          "speed_deg_per_day": -0.0439035,
+          "retrograde": true
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 92.9164153,
+          "speed_deg_per_day": -0.0529235,
+          "retrograde": true
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 93.3313287,
+          "speed_deg_per_day": -0.0058006,
+          "retrograde": true
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "ast29-mid-2062",
+      "category": "inter-anchor",
+      "local_datetime": "2062-07-02T12:34:56",
+      "timezone": "Europe/Kyiv",
+      "instant_utc": "2062-07-02T09:34:56Z",
+      "latitude": 50.4501,
+      "longitude": 30.5234,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 338.2769315,
+          "speed_deg_per_day": -0.0198581,
+          "retrograde": true
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 356.222411,
+          "speed_deg_per_day": -0.0529418,
+          "retrograde": true
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 355.5541948,
+          "speed_deg_per_day": -0.0676247,
+          "retrograde": true
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "ast29-mid-2067",
+      "category": "inter-anchor",
+      "local_datetime": "2067-07-02T12:34:56",
+      "timezone": "America/New_York",
+      "instant_utc": "2067-07-02T16:34:56Z",
+      "latitude": 40.7128,
+      "longitude": -74.006,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 357.9196083,
+          "speed_deg_per_day": -0.001917,
+          "retrograde": true
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 259.5180517,
+          "speed_deg_per_day": -0.0529735,
+          "retrograde": true
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 260.499788,
+          "speed_deg_per_day": -0.0155982,
+          "retrograde": true
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "ast29-mid-2072",
+      "category": "inter-anchor",
+      "local_datetime": "2072-07-02T12:34:56",
+      "timezone": "Asia/Tokyo",
+      "instant_utc": "2072-07-02T03:34:56Z",
+      "latitude": 35.6762,
+      "longitude": 139.6503,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 15.4704362,
+          "speed_deg_per_day": 0.0134897,
+          "retrograde": false
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 162.7942211,
+          "speed_deg_per_day": -0.0529386,
+          "retrograde": true
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 161.3192801,
+          "speed_deg_per_day": -0.1208767,
+          "retrograde": true
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "ast29-mid-2077",
+      "category": "inter-anchor",
+      "local_datetime": "2077-07-02T12:34:56",
+      "timezone": "Australia/Sydney",
+      "instant_utc": "2077-07-02T02:34:56Z",
+      "latitude": -33.8688,
+      "longitude": 151.2093,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 33.0946237,
+          "speed_deg_per_day": 0.0299597,
+          "retrograde": false
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 66.0999865,
+          "speed_deg_per_day": -0.0529404,
+          "retrograde": true
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 67.4889175,
+          "speed_deg_per_day": 0.0211331,
+          "retrograde": false
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "ast29-range-end",
+      "category": "range-boundary",
+      "local_datetime": "2104-12-30T12:00:00",
+      "timezone": "UTC",
+      "instant_utc": "2104-12-30T12:00:00Z",
+      "latitude": 0,
+      "longitude": 0,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 290.7313075,
+          "speed_deg_per_day": 0.0933304,
+          "retrograde": false
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 254.3275452,
+          "speed_deg_per_day": -0.0529042,
+          "retrograde": true
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 255.4486301,
+          "speed_deg_per_day": -0.0101668,
+          "retrograde": true
+        }
+      ],
+      "warnings": []
+    }
+  ]
+}

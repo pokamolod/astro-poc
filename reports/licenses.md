@@ -1,6 +1,7 @@
 # AST-9 Dependency and License Inventory
 
 Production dependency gate: **PASS**.
+Commercial external-data release gate: **PENDING LEGAL REVIEW**.
 
 | Package | Version | License | Scope | Assessment |
 |---|---|---|---|---|
@@ -84,6 +85,6 @@ Swiss Ephemeris v2.10.3final is licensed under AGPL-3.0-or-later OR Swiss Epheme
 
 ## Pinned external scientific data
 
-- **2060 Chiron state-vector anchors** — Horizons API 1.2 / JPL#171 / DE441 / SB441-N16; allowed-with-attribution. Pinned numeric scientific data returned without a restrictive notice. NASA's scientific-data guidance defaults unrestricted NASA-led data to CC0; the JPL API fair-use requirements (sequential requests and version checks) were followed. Required credit: “Chiron state vectors computed by NASA/JPL Horizons; target solution JPL#171, DE441.” Runtime network use: no. Sources: [official](https://ssd.jpl.nasa.gov/api/horizons.api), [official](https://ssd-api.jpl.nasa.gov/doc/horizons.html), [official](https://ssd-api.jpl.nasa.gov/), [official](https://science.data.nasa.gov/about/license).
+- **2060 Chiron state-vector anchors** — Horizons API 1.2 / JPL#171 / DE441 / SB441-N16; legal-review-required. Rights status: unresolved-no-dataset-specific-license-found. The pinned Horizons response and API documentation identify the provider, computation model and fair-use rules but do not state a dataset-specific reuse license. NASA's general science-data guidance distinguishes NASA-led mission data from all other data and explicitly tells users to validate source rights for the latter. Therefore CC0 is not inferred for these JPL-computed vectors; attribution is retained and commercial release requires final legal review or written rights clarification. Required credit: “Chiron state vectors computed by NASA/JPL Horizons; target solution JPL#171, DE441.” Runtime network use: no. Final legal review required: yes. Sources: [official](https://ssd.jpl.nasa.gov/api/horizons.api), [official](https://ssd-api.jpl.nasa.gov/doc/horizons.html), [official](https://ssd-api.jpl.nasa.gov/), [official](https://science.data.nasa.gov/about/license).
 
 This is an engineering license/data-rights inventory, not a substitute for final product counsel review.

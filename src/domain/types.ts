@@ -37,6 +37,23 @@ export type NodeMode = "true" | "mean";
 export type ContextType = "natal" | "transit" | "synastry";
 export type ResultStatus = "complete" | "partial" | "failed";
 export type WarningSeverity = "info" | "warning" | "error";
+export type AspectType = "conjunction" | "opposition" | "trine" | "square" | "sextile";
+
+export interface AspectOrbConfig {
+  conjunction: number;
+  opposition: number;
+  trine: number;
+  square: number;
+  sextile: number;
+}
+
+export const DEFAULT_SPECIAL_POINT_ORBS: AspectOrbConfig = {
+  conjunction: 5,
+  opposition: 5,
+  trine: 4,
+  square: 4,
+  sextile: 3
+};
 
 export interface Coordinates {
   latitude: number;
@@ -74,6 +91,7 @@ export interface CalculationSettings {
   house_system: HouseSystem;
   node_mode: NodeMode;
   aspect_profile: "western-v0";
+  special_point_orbs: AspectOrbConfig;
 }
 
 export const DEFAULT_SETTINGS: CalculationSettings = {
@@ -81,7 +99,8 @@ export const DEFAULT_SETTINGS: CalculationSettings = {
   coordinate_frame: "geocentric_apparent_ecliptic_of_date",
   house_system: "P",
   node_mode: "true",
-  aspect_profile: "western-v0"
+  aspect_profile: "western-v0",
+  special_point_orbs: DEFAULT_SPECIAL_POINT_ORBS
 };
 
 export interface StructuredWarning {
@@ -146,7 +165,6 @@ export interface HouseCusp {
   cusp_deg: number;
 }
 
-export type AspectType = "conjunction" | "opposition" | "trine" | "square" | "sextile";
 export type AspectPhase = "applying" | "separating" | "exact" | "indeterminate";
 
 export interface AspectFact {
@@ -171,8 +189,19 @@ export interface EngineMetadata {
   };
 }
 
-export interface AstroFactsV01 {
-  schema_version: "astro-facts-v0.1";
+export interface FactSourceMetadata {
+  source_id: string;
+  model_version: string;
+  data_version: string;
+  validation_uncertainty_deg: number | null;
+  rights_status:
+    | "permissive-software"
+    | "independent-equation-implementation"
+    | "external-data-legal-review-required";
+}
+
+export interface AstroFactsV02 {
+  schema_version: "astro-facts-v0.2";
   context_type: ContextType;
   status: ResultStatus;
   engine: EngineMetadata;
@@ -181,6 +210,7 @@ export interface AstroFactsV01 {
   as_of_utc?: string;
   horizon_days?: number;
   positions: FactPosition[];
+  fact_sources: Partial<Record<BodyId, FactSourceMetadata>>;
   angles?: Angles;
   houses?: HouseCusp[];
   aspects: AspectFact[];
@@ -226,6 +256,7 @@ export interface AstroEngineAdapter {
   readonly version: string;
   readonly ephemerisSource: string;
   readonly dataVersions: Readonly<Record<string, string>>;
+  readonly factSources: Readonly<Partial<Record<BodyId, FactSourceMetadata>>>;
   readonly capabilities: EngineCapabilities;
   calculate(request: EngineRequest): Promise<RawChart>;
 }

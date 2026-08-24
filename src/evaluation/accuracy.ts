@@ -144,8 +144,17 @@ function exactPositions(subjectId: string, positions: RawPosition[], houses?: Ho
     .sort((left, right) => left.id.localeCompare(right.id));
 }
 
-function aspectKeys(subjectId: string, positions: RawPosition[], houses?: HouseCusp[]): string[] {
-  return natalAspects(subjectId, exactPositions(subjectId, positions, houses)).map(
+function aspectKeys(
+  subjectId: string,
+  positions: RawPosition[],
+  settings: CalculationSettings,
+  houses?: HouseCusp[]
+): string[] {
+  return natalAspects(
+    subjectId,
+    exactPositions(subjectId, positions, houses),
+    settings.special_point_orbs
+  ).map(
     (aspect) => `${aspect.from}:${aspect.to}:${aspect.type}`
   );
 }
@@ -255,8 +264,18 @@ export async function evaluateAdapterAccuracy(
                 assignHouse(expectedPosition.longitude_deg, expected.houses)
             );
           });
-    const expectedAspectKeys = aspectKeys(expected.fixture_id, commonExpected, expected.houses);
-    const actualAspectKeys = aspectKeys(expected.fixture_id, commonActual, actual.houses);
+    const expectedAspectKeys = aspectKeys(
+      expected.fixture_id,
+      commonExpected,
+      settings,
+      expected.houses
+    );
+    const actualAspectKeys = aspectKeys(
+      expected.fixture_id,
+      commonActual,
+      settings,
+      actual.houses
+    );
 
     fixtures.push({
       fixture_id: expected.fixture_id,

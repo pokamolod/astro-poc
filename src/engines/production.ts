@@ -1,7 +1,9 @@
 import type {
   AstroEngineAdapter,
+  BodyId,
   EngineCapabilities,
   EngineRequest,
+  FactSourceMetadata,
   RawChart,
   StructuredWarning
 } from "../domain/types.js";
@@ -10,7 +12,7 @@ import { wholeSignHouses } from "../domain/math.js";
 import { AstronomyAdapter } from "./astronomy.js";
 import { ChironEphemerisRangeError, chironPosition } from "./chiron.js";
 import { CircularAdapter } from "./circular.js";
-import { meanNodePosition, trueNodePosition } from "./lunar-node.js";
+import { MEAN_NODE_MODEL, meanNodePosition, trueNodePosition } from "./lunar-node.js";
 
 function warning(
   code: string,
@@ -20,6 +22,52 @@ function warning(
 ): StructuredWarning {
   return { code, severity, message, affected_paths: affectedPaths };
 }
+
+const PLANET_IDS: readonly BodyId[] = [
+  "sun",
+  "moon",
+  "mercury",
+  "venus",
+  "mars",
+  "jupiter",
+  "saturn",
+  "uranus",
+  "neptune",
+  "pluto"
+];
+
+const PLANET_SOURCE: FactSourceMetadata = {
+  source_id: "astronomy-engine",
+  model_version: "2.1.19",
+  data_version: "VSOP/ELP bundled with astronomy-engine@2.1.19",
+  validation_uncertainty_deg: 0.005,
+  rights_status: "permissive-software"
+};
+
+const PRODUCTION_FACT_SOURCES = {
+  ...Object.fromEntries(PLANET_IDS.map((id) => [id, PLANET_SOURCE])),
+  true_node: {
+    source_id: "moonbound-osculating-true-node",
+    model_version: "0.1.0/astronomy-engine@2.1.19",
+    data_version: "instantaneous GeoMoonState/EQJ-to-ECT",
+    validation_uncertainty_deg: 0.005,
+    rights_status: "permissive-software"
+  },
+  mean_node: {
+    source_id: MEAN_NODE_MODEL.id,
+    model_version: MEAN_NODE_MODEL.version,
+    data_version: `IERS Conventions 2010 equation ${MEAN_NODE_MODEL.source_equation}`,
+    validation_uncertainty_deg: 0.005,
+    rights_status: "independent-equation-implementation"
+  },
+  chiron: {
+    source_id: "moonbound-jpl-seeded-chiron",
+    model_version: "0.1.0/astronomy-engine@2.1.19",
+    data_version: `${CHIRON_DATA_PROVENANCE.target_solution}/${CHIRON_DATA_PROVENANCE.planetary_ephemeris}/${CHIRON_DATA_PROVENANCE.small_perturbers}/${CHIRON_DATA_PROVENANCE.canonical_anchors_sha256}`,
+    validation_uncertainty_deg: 0.001,
+    rights_status: "external-data-legal-review-required"
+  }
+} as const satisfies Readonly<Partial<Record<BodyId, FactSourceMetadata>>>;
 
 /**
  * Evaluated Conditional-Go path. Swiss reference data is never read here:
@@ -34,11 +82,13 @@ export class MoonboundProductionAdapter implements AstroEngineAdapter {
     "Astronomy Engine 2.1.19 (planets, lunar state, gravity) + pinned NASA/JPL Horizons JPL#171 Chiron anchors + CircularNatalHoroscopeJS 1.1.0 (ASC/MC only)";
   readonly dataVersions = {
     astronomy_engine: "2.1.19",
-    lunar_nodes: "moonbound-lunar-nodes-v0.1",
+    true_node_model: "moonbound-osculating-node-v0.1/astronomy-engine@2.1.19",
+    mean_node_model: MEAN_NODE_MODEL.version,
     chiron_orbit: `${CHIRON_DATA_PROVENANCE.target_solution}/${CHIRON_DATA_PROVENANCE.planetary_ephemeris}/${CHIRON_DATA_PROVENANCE.small_perturbers}`,
     chiron_anchors_sha256: CHIRON_DATA_PROVENANCE.canonical_anchors_sha256,
     circular_angles: "circular-natal-horoscope-js@1.1.0"
   } as const;
+  readonly factSources = PRODUCTION_FACT_SOURCES;
   readonly capabilities: EngineCapabilities = {
     positions: [
       "sun",

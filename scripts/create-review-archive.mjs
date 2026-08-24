@@ -153,9 +153,9 @@ async function main() {
 ## Included evidence
 
 - Source, tests and synthetic fixtures
-- All generated reports, including raw \`accuracy.json\` and \`vitest-results.json\`
+- All generated reports, including raw \`accuracy.json\`, \`special-points.json\`, \`consumer-contracts.json\` and \`vitest-results.json\`
 - 35 generated natal/transit/synastry payloads under \`artifacts/\`
-- JSON Schema, Swiss golden outputs and reference setup script
+- \`astro-facts-v0.2\` JSON Schema, the 38-fixture AST-29 Swiss golden set, AST-9 golden outputs and reference setup scripts
 - Package manifest, frozen lockfile and TypeScript/Vitest configuration
 
 ## Deliberate exclusions

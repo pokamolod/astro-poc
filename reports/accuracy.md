@@ -17,6 +17,8 @@ Thresholds: positions ≤ 0.01°, ASC/MC/cusps ≤ 0.05°, sign/retrograde/house
 - Point-longitude golden comparisons apply to 16 fixtures.
 - Astronomy Engine alone covers ten planets: 16 × 10 = 160 checks.
 - The production path adds Chiron and the explicitly selected node: 16 × 12 = 192 required checks.
+- Therefore `192/192` describes one selected-node run, not a simultaneous 13-body payload. The True Node run has 192 checks and the Mean Node run has 192 checks.
+- Across both modes, 176 planet+Chiron checks overlap. The union is 192 + 192 - 176 = **208 unique body/fixture checks**.
 - Two DST-gap fixtures are expected normalization failures and therefore have no UTC instant to compare.
 - Two unknown-time fixtures produce day-range uncertainty facts, not a single point longitude.
 - All 20 natal fixtures still participate in the fixture/schema/edge-case suite. The four exclusions apply only to the point-accuracy denominator.
@@ -24,8 +26,9 @@ Thresholds: positions ≤ 0.01°, ASC/MC/cusps ≤ 0.05°, sign/retrograde/house
 ## Findings
 
 - Astronomy Engine passed all 160 available planet checks; maximum longitude difference was 0.004792°.
-- Moonbound True Node passed 16/16 with maximum difference 0.002402°; Mean Node passed 16/16 with maximum difference 0.004754°.
+- Moonbound True Node passed 16/16 with maximum difference 0.002402°; Mean Node passed 16/16 with maximum difference 0.004744°.
 - Offline JPL-seeded Chiron passed 16/16 with maximum difference 0.000080°; retrograde classification matched every fixture.
+- The dedicated AST-29 suite separately passed 114/114 True Node/Mean Node/Chiron checks across 38 exact-time fixtures; 36 fixtures lie between Chiron anchors and none is an exact anchor epoch.
 - Circular failed position checks for: chiron, moon. Its maximum position difference was 2.474102°.
 - Circular Placidus cusps reached a maximum difference of 2.470208°, above the 0.05° gate.
 - Production ASC/MC values that are returned have a maximum difference of 0.023175°. Polar angles are omitted after the Tromsø ASC failure; no correction is inferred from Swiss.

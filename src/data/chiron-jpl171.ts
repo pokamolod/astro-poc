@@ -23,6 +23,23 @@ export interface ChironStateAnchor {
   readonly vz: number;
 }
 
+export const CHIRON_HORIZONS_QUERY = {
+  format: "json",
+  COMMAND: "'2060;'",
+  OBJ_DATA: "'NO'",
+  MAKE_EPHEM: "'YES'",
+  EPHEM_TYPE: "'VECTORS'",
+  CENTER: "'500@10'",
+  REF_PLANE: "'FRAME'",
+  REF_SYSTEM: "'ICRF'",
+  OUT_UNITS: "'AU-D'",
+  VEC_TABLE: "'2'",
+  VEC_CORR: "'NONE'",
+  START_TIME: "'1900-01-01'",
+  STOP_TIME: "'2105-01-02'",
+  STEP_SIZE: "'5y'"
+} as const;
+
 export const CHIRON_DATA_PROVENANCE = {
   provider: "NASA/JPL Horizons API",
   api_version: "1.2",
@@ -34,10 +51,16 @@ export const CHIRON_DATA_PROVENANCE = {
   frame: "ICRF",
   units: "AU-D",
   vector_correction: "NONE",
+  time_scale: "TDB",
+  query_parameters: CHIRON_HORIZONS_QUERY,
+  expected_response_markers: ["source: JPL#171", "source: DE441", "source: SB441-N16"],
   anchors: 42,
   canonical_anchors_sha256: "456c46dfbb47bfd0eeddc636e134708d17c6c9484ac32e79f4d668b2da078c44",
   generated_date: "2026-08-24",
-  source: "https://ssd.jpl.nasa.gov/api/horizons.api"
+  source: "https://ssd.jpl.nasa.gov/api/horizons.api",
+  rights_status: "unresolved-no-dataset-specific-license-found",
+  required_attribution: "Chiron state vectors computed by NASA/JPL Horizons; target solution JPL#171, DE441.",
+  final_legal_review_required: true
 } as const;
 
 export const CHIRON_STATE_ANCHORS: readonly ChironStateAnchor[] = [

@@ -1,5 +1,6 @@
 import { angularSeparation } from "./math.js";
 import type {
+  AspectOrbConfig,
   AspectFact,
   AspectPhase,
   AspectType,
@@ -7,29 +8,42 @@ import type {
   ExactPosition,
   RawPosition
 } from "./types.js";
+import { DEFAULT_SPECIAL_POINT_ORBS } from "./types.js";
+
+export const DEFAULT_ASPECT_ORBS: AspectOrbConfig = {
+  conjunction: 8,
+  opposition: 8,
+  trine: 8,
+  square: 7,
+  sextile: 6
+};
 
 export const ASPECT_PROFILE: ReadonlyArray<{
   type: AspectType;
   angle: number;
   orb: number;
 }> = [
-  { type: "conjunction", angle: 0, orb: 8 },
-  { type: "sextile", angle: 60, orb: 6 },
-  { type: "square", angle: 90, orb: 7 },
-  { type: "trine", angle: 120, orb: 8 },
-  { type: "opposition", angle: 180, orb: 8 }
+  { type: "conjunction", angle: 0, orb: DEFAULT_ASPECT_ORBS.conjunction },
+  { type: "sextile", angle: 60, orb: DEFAULT_ASPECT_ORBS.sextile },
+  { type: "square", angle: 90, orb: DEFAULT_ASPECT_ORBS.square },
+  { type: "trine", angle: 120, orb: DEFAULT_ASPECT_ORBS.trine },
+  { type: "opposition", angle: 180, orb: DEFAULT_ASPECT_ORBS.opposition }
 ];
 
 export interface AspectMatch {
   type: AspectType;
   orbDeg: number;
 }
-export function classifyAspect(a: number, b: number): AspectMatch | null {
+export function classifyAspect(
+  a: number,
+  b: number,
+  orbs: AspectOrbConfig = DEFAULT_ASPECT_ORBS
+): AspectMatch | null {
   const separation = angularSeparation(a, b);
   let best: AspectMatch | null = null;
   for (const definition of ASPECT_PROFILE) {
     const orbDeg = Math.abs(separation - definition.angle);
-    if (orbDeg <= definition.orb && (best === null || orbDeg < best.orbDeg)) {
+    if (orbDeg <= orbs[definition.type] && (best === null || orbDeg < best.orbDeg)) {
       best = { type: definition.type, orbDeg };
     }
   }
@@ -65,7 +79,23 @@ function positionMap(positions: RawPosition[]): Map<BodyId, RawPosition> {
   return new Map(positions.map((position) => [position.id, position]));
 }
 
-export function natalAspects(subjectId: string, positions: ExactPosition[]): AspectFact[] {
+const SPECIAL_POINT_IDS = new Set<BodyId>(["chiron", "true_node", "mean_node"]);
+
+function orbsForPair(
+  left: BodyId,
+  right: BodyId,
+  specialPointOrbs: AspectOrbConfig
+): AspectOrbConfig {
+  return SPECIAL_POINT_IDS.has(left) || SPECIAL_POINT_IDS.has(right)
+    ? specialPointOrbs
+    : DEFAULT_ASPECT_ORBS;
+}
+
+export function natalAspects(
+  subjectId: string,
+  positions: ExactPosition[],
+  specialPointOrbs: AspectOrbConfig = DEFAULT_SPECIAL_POINT_ORBS
+): AspectFact[] {
   const aspects: AspectFact[] = [];
   for (let leftIndex = 0; leftIndex < positions.length; leftIndex += 1) {
     for (let rightIndex = leftIndex + 1; rightIndex < positions.length; rightIndex += 1) {
@@ -74,7 +104,11 @@ export function natalAspects(subjectId: string, positions: ExactPosition[]): Asp
       if (left === undefined || right === undefined) {
         continue;
       }
-      const match = classifyAspect(left.longitude_deg, right.longitude_deg);
+      const match = classifyAspect(
+        left.longitude_deg,
+        right.longitude_deg,
+        orbsForPair(left.id, right.id, specialPointOrbs)
+      );
       if (match !== null) {
         aspects.push({
           from_subject: subjectId,
@@ -94,12 +128,17 @@ export function crossAspects(
   leftSubject: string,
   leftPositions: ExactPosition[],
   rightSubject: string,
-  rightPositions: ExactPosition[]
+  rightPositions: ExactPosition[],
+  specialPointOrbs: AspectOrbConfig = DEFAULT_SPECIAL_POINT_ORBS
 ): AspectFact[] {
   const aspects: AspectFact[] = [];
   for (const left of leftPositions) {
     for (const right of rightPositions) {
-      const match = classifyAspect(left.longitude_deg, right.longitude_deg);
+      const match = classifyAspect(
+        left.longitude_deg,
+        right.longitude_deg,
+        orbsForPair(left.id, right.id, specialPointOrbs)
+      );
       if (match !== null) {
         aspects.push({
           from_subject: leftSubject,
@@ -119,10 +158,17 @@ export function transitAspects(
   natalSubject: string,
   natalPositions: ExactPosition[],
   transitPositions: ExactPosition[],
-  futureTransitPositions: RawPosition[]
+  futureTransitPositions: RawPosition[],
+  specialPointOrbs: AspectOrbConfig = DEFAULT_SPECIAL_POINT_ORBS
 ): AspectFact[] {
   const future = positionMap(futureTransitPositions);
-  const aspects = crossAspects("transit", transitPositions, natalSubject, natalPositions);
+  const aspects = crossAspects(
+    "transit",
+    transitPositions,
+    natalSubject,
+    natalPositions,
+    specialPointOrbs
+  );
   return aspects.map((aspect) => {
     const transit = transitPositions.find((position) => position.id === aspect.from);
     const natal = natalPositions.find((position) => position.id === aspect.to);

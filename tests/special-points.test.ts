@@ -7,6 +7,7 @@ import {
   CHIRON_STATE_ANCHORS
 } from "../src/data/chiron-jpl171.js";
 import { chironPosition } from "../src/engines/chiron.js";
+import { evaluateSpecialPointAccuracy } from "../src/evaluation/special-points.js";
 import {
   meanNodePosition,
   trueNodePosition
@@ -31,5 +32,16 @@ describe("Moonbound special-point models", () => {
     expect(chironPosition(date).longitude_deg).toBeCloseTo(103.3693097, 3);
     expect(trueNodePosition(date).longitude_deg).toBeCloseTo(310.2503416, 2);
     expect(meanNodePosition(date).longitude_deg).toBeCloseTo(311.2363814, 2);
+  });
+
+  it("passes at least 30 exact golden fixtures primarily between Chiron anchors", async () => {
+    const report = await evaluateSpecialPointAccuracy();
+    expect(report.coverage.fixtures).toBeGreaterThanOrEqual(30);
+    expect(report.coverage.inter_anchor_fixtures).toBe(36);
+    expect(report.coverage.exact_anchor_epochs).toBe(0);
+    expect(report.coverage.primarily_between_anchors_pass).toBe(true);
+    expect(report.total_checks).toBe(report.coverage.fixtures * 3);
+    expect(report.total_passed).toBe(report.total_checks);
+    expect(report.gate_pass).toBe(true);
   });
 });

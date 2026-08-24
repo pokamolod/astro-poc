@@ -1,0 +1,35 @@
+{
+  "verified": true,
+  "verified_at_utc": "2026-08-24T21:21:35.292Z",
+  "source": "NASA/JPL Horizons API",
+  "api_version": "1.2",
+  "target_solution": "JPL#171",
+  "planetary_ephemeris": "DE441",
+  "small_perturbers": "SB441-N16",
+  "query_parameters": {
+    "format": "json",
+    "COMMAND": "'2060;'",
+    "OBJ_DATA": "'NO'",
+    "MAKE_EPHEM": "'YES'",
+    "EPHEM_TYPE": "'VECTORS'",
+    "CENTER": "'500@10'",
+    "REF_PLANE": "'FRAME'",
+    "REF_SYSTEM": "'ICRF'",
+    "OUT_UNITS": "'AU-D'",
+    "VEC_TABLE": "'2'",
+    "VEC_CORR": "'NONE'",
+    "START_TIME": "'1900-01-01'",
+    "STOP_TIME": "'2105-01-02'",
+    "STEP_SIZE": "'5y'"
+  },
+  "expected_response_markers": [
+    "source: JPL#171",
+    "source: DE441",
+    "source: SB441-N16"
+  ],
+  "anchors": 42,
+  "canonical_anchors_sha256": "456c46dfbb47bfd0eeddc636e134708d17c6c9484ac32e79f4d668b2da078c44",
+  "exact_value_match": true,
+  "rights_status": "unresolved-no-dataset-specific-license-found",
+  "final_legal_review_required": true
+}

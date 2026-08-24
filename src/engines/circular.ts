@@ -8,6 +8,7 @@ import type {
   BodyId,
   EngineCapabilities,
   EngineRequest,
+  FactSourceMetadata,
   HouseCusp,
   RawChart,
   RawPosition,
@@ -72,6 +73,14 @@ const BODY_KEY_MAP: Readonly<Record<string, BodyId>> = {
   neptune: "neptune",
   pluto: "pluto",
   chiron: "chiron"
+};
+
+const CIRCULAR_FACT_SOURCE: FactSourceMetadata = {
+  source_id: "circular-natal-horoscope-js",
+  model_version: "1.1.0",
+  data_version: "ephemeris-1.2.1/Moshier",
+  validation_uncertainty_deg: null,
+  rights_status: "permissive-software"
 };
 
 interface CircularSnapshot {
@@ -198,6 +207,12 @@ export class CircularAdapter implements AstroEngineAdapter {
     circular_natal_horoscope_js: "1.1.0",
     ephemeris: "ephemeris-1.2.1/Moshier"
   } as const;
+  readonly factSources = Object.fromEntries(
+    [...new Set<BodyId>([...Object.values(BODY_KEY_MAP), "mean_node"])].map((id) => [
+      id,
+      CIRCULAR_FACT_SOURCE
+    ])
+  ) as Readonly<Partial<Record<BodyId, FactSourceMetadata>>>;
   readonly capabilities: EngineCapabilities = {
     positions: [
       "sun",

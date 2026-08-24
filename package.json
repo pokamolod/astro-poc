@@ -1,6 +1,6 @@
 {
   "name": "moonbound-astro-poc",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "AST-9 deterministic astrology engine proof of concept for Moonbound.",
@@ -14,7 +14,7 @@
     "test:report": "vitest run --reporter=json --outputFile=reports/vitest-results.json",
     "test:watch": "vitest",
     "setup:reference": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-swetest.ps1",
-    "generate:golden": "tsx src/reference/generate-golden.ts",
+    "generate:golden": "tsx src/reference/generate-golden.ts && tsx src/reference/generate-special-point-golden.ts",
     "verify:chiron-source": "tsx src/reference/verify-chiron-horizons.ts",
     "diagnose:accuracy": "tsx src/evaluation/diagnose-accuracy.ts",
     "poc": "tsx src/cli.ts poc",

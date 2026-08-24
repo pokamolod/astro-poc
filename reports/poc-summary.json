@@ -27,6 +27,12 @@
       "detail": "42 sorted anchors; SHA-256 456c46dfbb47bfd0eeddc636e134708d17c6c9484ac32e79f4d668b2da078c44"
     },
     {
+      "name": "AST-29 special-point golden suite",
+      "hard": true,
+      "pass": true,
+      "detail": "114/114 checks across 38 exact fixtures; 36 inter-anchor; 0 exact anchor epochs"
+    },
+    {
       "name": "Selected-path available accuracy",
       "hard": true,
       "pass": true,
@@ -36,7 +42,7 @@
       "name": "Alternate Mean Node accuracy",
       "hard": true,
       "pass": true,
-      "detail": "16/16 Mean Node checks; max 0.004754°"
+      "detail": "16/16 Mean Node checks; max 0.004744°"
     },
     {
       "name": "Silent fallback",
@@ -54,25 +60,38 @@
       "name": "Warm performance",
       "hard": true,
       "pass": true,
-      "detail": "P95 29.0756 ms ≤ 200 ms"
+      "detail": "P95 24.0934 ms ≤ 200 ms"
     },
     {
       "name": "Production dependency licenses",
       "hard": true,
       "pass": true,
-      "detail": "73 allowed packages; 0 review; 0 prohibited; 1 attributed external dataset"
+      "detail": "73 allowed packages; 0 review; 0 prohibited. External scientific data is evaluated by a separate release condition."
     },
     {
       "name": "Full required capability coverage",
       "hard": false,
       "pass": false,
       "detail": "Placidus houses and polar angles remain incomplete; True/Mean Node and Chiron now pass"
+    },
+    {
+      "name": "Chiron external-data rights clearance",
+      "hard": false,
+      "pass": false,
+      "detail": "No dataset-specific license was identified for the pinned Horizons vectors; attribution and final legal review or written rights clarification are required before commercial release."
+    },
+    {
+      "name": "AST-30 downstream consumer integration",
+      "hard": false,
+      "pass": false,
+      "detail": "Engine contract passes; Ask/Forecast/Match/Birth Chart end-to-end consumers are not present in astro-poc and remain unverified."
     }
   ],
   "capability_gaps": [
     "Placidus cusps: Circular exceeded the 0.05° gate (up to 2.4702079°) and houses are disabled.",
     "Polar angles: the Tromsø Circular ASC differed by about 180°; ASC/MC are omitted at |latitude| >= 66°.",
-    "Chiron range: the pinned offline state-vector set covers 1900-01-01 through 2105-01-01 TDB; dates outside fail closed with CHIRON_EPHEMERIS_RANGE_UNAVAILABLE."
+    "Chiron range: the pinned offline state-vector set covers 1900-01-01 through 2105-01-01 TDB; dates outside fail closed with CHIRON_EPHEMERIS_RANGE_UNAVAILABLE.",
+    "Chiron data rights: engineering provenance and attribution are pinned, but no dataset-specific commercial reuse license has been identified; final legal review or written clarification is required."
   ],
   "runtime": {
     "expected": {
@@ -138,7 +157,12 @@
     "actual_astronomy_position_checks": 160,
     "production_bodies_per_fixture": 12,
     "expected_production_position_checks": 192,
-    "actual_production_position_checks": 192
+    "actual_production_position_checks": 192,
+    "selected_node_per_calculation": true,
+    "true_node_run_checks": 192,
+    "mean_node_run_checks": 192,
+    "overlapping_planet_and_chiron_checks": 176,
+    "unique_checks_across_both_node_modes": 208
   },
   "product_decisions": [
     {
@@ -161,6 +185,13 @@
       "question": "Is the |latitude| >= 66° angles/houses limitation accepted for MVP?",
       "current_behavior": "ASC, MC and houses are omitted; no silent fallback is used.",
       "team_lead_recommendation": "Document a clear product limitation or fund a separate validated implementation."
+    },
+    {
+      "id": "chiron-data-rights",
+      "status": "pending",
+      "question": "May the pinned Horizons-derived Chiron anchors ship commercially?",
+      "current_behavior": "The runtime is offline and attribution is pinned, but the dataset-specific rights status is unresolved.",
+      "team_lead_recommendation": "Keep attribution and obtain final legal review or written rights clarification before release."
     }
   ],
   "maintenance_risks": [
@@ -174,7 +205,7 @@
   "determinism": {
     "runs": 100,
     "unique_hashes": 1,
-    "canonical_sha256": "5deed05388c7b0f2b471622a471a6df6c1320fa4ce5fb878984e99531ffac440",
+    "canonical_sha256": "0a67ea0dbccd19468c11a9ca7f3fbce5708b01445d1c11813d4256a4b35d6de9",
     "pass": true
   },
   "reference": {
@@ -189,5 +220,102 @@
     "expected_sha256": "456c46dfbb47bfd0eeddc636e134708d17c6c9484ac32e79f4d668b2da078c44",
     "actual_sha256": "456c46dfbb47bfd0eeddc636e134708d17c6c9484ac32e79f4d668b2da078c44",
     "pass": true
+  },
+  "special_points": {
+    "gate_pass": true,
+    "coverage": {
+      "fixtures": 38,
+      "historical": 21,
+      "current": 5,
+      "future": 12,
+      "unique_timezones": 9,
+      "inter_anchor_fixtures": 36,
+      "range_boundary_fixtures": 2,
+      "exact_anchor_epochs": 0,
+      "fixtures_at_least_365_days_from_nearest_anchor": 36,
+      "inter_anchor_ratio": 0.9473684210526315,
+      "primarily_between_anchors_pass": true
+    },
+    "bodies": {
+      "true_node": {
+        "checks": 38,
+        "passed": 38,
+        "max_longitude_diff_deg": 0.003367474467381726,
+        "sign_matches": 38,
+        "retrograde_matches": 38
+      },
+      "mean_node": {
+        "checks": 38,
+        "passed": 38,
+        "max_longitude_diff_deg": 0.004975760347747382,
+        "sign_matches": 38,
+        "retrograde_matches": 38
+      },
+      "chiron": {
+        "checks": 38,
+        "passed": 38,
+        "max_longitude_diff_deg": 0.00017503461856449576,
+        "sign_matches": 38,
+        "retrograde_matches": 38
+      }
+    },
+    "total_checks": 114,
+    "total_passed": 114
+  },
+  "consumer_contracts": {
+    "schema_version": "astro-facts-v0.2",
+    "synthetic_data_only": true,
+    "checks": {
+      "natal_true_node_and_chiron": true,
+      "natal_mean_node_and_chiron": true,
+      "fact_source_metadata": true,
+      "forecast_all_horizons": true,
+      "match_both_subjects": true,
+      "aspects_include_special_points": true,
+      "special_point_orbs_configurable": true,
+      "birth_chart_position_fields": true
+    },
+    "consumers": [
+      {
+        "consumer": "Ask",
+        "engine_contract_status": "verified",
+        "downstream_status": "not-present-in-astro-poc",
+        "evidence": "Natal astro-facts-v0.2 contains the selected Node and Chiron with source/version/uncertainty metadata; the Ask application consumer is outside this repository."
+      },
+      {
+        "consumer": "Forecast",
+        "engine_contract_status": "verified",
+        "downstream_status": "not-present-in-astro-poc",
+        "evidence": "All five frozen transit horizons contain the selected Node and Chiron; the product Forecast consumer is outside this repository."
+      },
+      {
+        "consumer": "Match",
+        "engine_contract_status": "verified",
+        "downstream_status": "not-present-in-astro-poc",
+        "evidence": "Synastry carries the selected Node and Chiron for both subject roles without symmetric duplication; the product Match consumer is outside this repository."
+      },
+      {
+        "consumer": "Aspects",
+        "engine_contract_status": "verified",
+        "downstream_status": "not-present-in-astro-poc",
+        "evidence": "Natal, transit and cross-chart aspect functions accept special points; a separate configurable special-point orb profile is regression-tested."
+      },
+      {
+        "consumer": "Birth Chart",
+        "engine_contract_status": "verified",
+        "downstream_status": "not-present-in-astro-poc",
+        "evidence": "The payload exposes id, sign, longitude, degree-in-sign, house/null, retrograde and fact-source metadata; the visual Birth Chart renderer is outside this repository."
+      }
+    ],
+    "contract_layer_pass": true,
+    "downstream_end_to_end_pass": false,
+    "ast30_gate_pass": false,
+    "remaining_work": [
+      "Wire astro-facts-v0.2 into the real Ask consumer and add an end-to-end assertion.",
+      "Wire transit special points into the real Forecast consumer and add an end-to-end assertion.",
+      "Wire synastry special points into the real Match consumer and add an end-to-end assertion.",
+      "Render Node/Chiron in the real Birth Chart and verify direction, nullable house and unknown-time states.",
+      "Run downstream schema/migration regression tests in the main application repository."
+    ]
   }
 }

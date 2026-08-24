@@ -1,0 +1,56 @@
+{
+  "schema_version": "astro-facts-v0.2",
+  "synthetic_data_only": true,
+  "checks": {
+    "natal_true_node_and_chiron": true,
+    "natal_mean_node_and_chiron": true,
+    "fact_source_metadata": true,
+    "forecast_all_horizons": true,
+    "match_both_subjects": true,
+    "aspects_include_special_points": true,
+    "special_point_orbs_configurable": true,
+    "birth_chart_position_fields": true
+  },
+  "consumers": [
+    {
+      "consumer": "Ask",
+      "engine_contract_status": "verified",
+      "downstream_status": "not-present-in-astro-poc",
+      "evidence": "Natal astro-facts-v0.2 contains the selected Node and Chiron with source/version/uncertainty metadata; the Ask application consumer is outside this repository."
+    },
+    {
+      "consumer": "Forecast",
+      "engine_contract_status": "verified",
+      "downstream_status": "not-present-in-astro-poc",
+      "evidence": "All five frozen transit horizons contain the selected Node and Chiron; the product Forecast consumer is outside this repository."
+    },
+    {
+      "consumer": "Match",
+      "engine_contract_status": "verified",
+      "downstream_status": "not-present-in-astro-poc",
+      "evidence": "Synastry carries the selected Node and Chiron for both subject roles without symmetric duplication; the product Match consumer is outside this repository."
+    },
+    {
+      "consumer": "Aspects",
+      "engine_contract_status": "verified",
+      "downstream_status": "not-present-in-astro-poc",
+      "evidence": "Natal, transit and cross-chart aspect functions accept special points; a separate configurable special-point orb profile is regression-tested."
+    },
+    {
+      "consumer": "Birth Chart",
+      "engine_contract_status": "verified",
+      "downstream_status": "not-present-in-astro-poc",
+      "evidence": "The payload exposes id, sign, longitude, degree-in-sign, house/null, retrograde and fact-source metadata; the visual Birth Chart renderer is outside this repository."
+    }
+  ],
+  "contract_layer_pass": true,
+  "downstream_end_to_end_pass": false,
+  "ast30_gate_pass": false,
+  "remaining_work": [
+    "Wire astro-facts-v0.2 into the real Ask consumer and add an end-to-end assertion.",
+    "Wire transit special points into the real Forecast consumer and add an end-to-end assertion.",
+    "Wire synastry special points into the real Match consumer and add an end-to-end assertion.",
+    "Render Node/Chiron in the real Birth Chart and verify direction, nullable house and unknown-time states.",
+    "Run downstream schema/migration regression tests in the main application repository."
+  ]
+}

@@ -15,7 +15,7 @@ import {
 import {
   DEFAULT_SETTINGS,
   type AstroEngineAdapter,
-  type AstroFactsV01,
+  type AstroFactsV02,
   type BirthInput,
   type CalculationSettings,
   type ExactPosition,
@@ -30,7 +30,7 @@ import { MoonboundProductionAdapter } from "./engines/production.js";
 
 const TRANSIT_HORIZONS = [-1, 0, 1, 7, 30] as const;
 
-function runtimeMetadata(): AstroFactsV01["engine"]["runtime"] {
+function runtimeMetadata(): AstroFactsV02["engine"]["runtime"] {
   return {
     node: process.versions.node,
     icu: process.versions.icu ?? "unknown",
@@ -163,7 +163,7 @@ function mergeStatus(statuses: ResultStatus[]): ResultStatus {
 export class AstrologyService {
   constructor(readonly engine: AstroEngineAdapter = new MoonboundProductionAdapter()) {}
 
-  private engineMetadata(): AstroFactsV01["engine"] {
+  private engineMetadata(): AstroFactsV02["engine"] {
     return {
       name: this.engine.id,
       version: this.engine.version,
@@ -171,6 +171,17 @@ export class AstrologyService {
       data_versions: { ...this.engine.dataVersions },
       runtime: runtimeMetadata()
     };
+  }
+
+  private factSources(positions: FactPosition[]): AstroFactsV02["fact_sources"] {
+    const sources: AstroFactsV02["fact_sources"] = {};
+    for (const id of new Set(positions.map((position) => position.id))) {
+      const source = this.engine.factSources[id];
+      if (source !== undefined) {
+        sources[id] = source;
+      }
+    }
+    return sources;
   }
 
   private async rawAt(
@@ -207,7 +218,7 @@ export class AstrologyService {
   async calculateNatal(
     input: BirthInput,
     settings: CalculationSettings = DEFAULT_SETTINGS
-  ): Promise<AstroFactsV01> {
+  ): Promise<AstroFactsV02> {
     let normalized;
     try {
       normalized = normalizeBirthInput(input);
@@ -222,13 +233,14 @@ export class AstrologyService {
               affected_paths: ["subjects"]
             };
       return {
-        schema_version: "astro-facts-v0.1",
+        schema_version: "astro-facts-v0.2",
         context_type: "natal",
         status: "failed",
         engine: this.engineMetadata(),
         settings,
         subjects: [rawSubject(input)],
         positions: [],
+        fact_sources: {},
         aspects: [],
         missing_facts: ["positions", "angles", "houses"],
         warnings: [],
@@ -258,14 +270,16 @@ export class AstrologyService {
           ...samples.flatMap((sample) => relevantMissingFacts(sample, settings))
         ])
       ].sort();
+      const positions = rangePositions(input.id, samples, settings);
       return {
-        schema_version: "astro-facts-v0.1",
+        schema_version: "astro-facts-v0.2",
         context_type: "natal",
         status: errors.length > 0 && samples.every((sample) => sample.status === "failed") ? "failed" : "partial",
         engine: this.engineMetadata(),
         settings,
         subjects: [normalized.subject],
-        positions: rangePositions(input.id, samples, settings),
+        positions,
+        fact_sources: this.factSources(positions),
         aspects: [],
         missing_facts: missing,
         warnings,
@@ -276,15 +290,16 @@ export class AstrologyService {
     const raw = await this.rawAt(input, normalized.representativeUtc, settings);
     const positions = exactPositions(input.id, raw, settings);
     const missing = relevantMissingFacts(raw, settings);
-    const result: AstroFactsV01 = {
-      schema_version: "astro-facts-v0.1",
+    const result: AstroFactsV02 = {
+      schema_version: "astro-facts-v0.2",
       context_type: "natal",
       status: raw.status === "failed" ? "failed" : missing.length > 0 ? "partial" : "complete",
       engine: this.engineMetadata(),
       settings,
       subjects: [normalized.subject],
       positions,
-      aspects: natalAspects(input.id, positions),
+      fact_sources: this.factSources(positions),
+      aspects: natalAspects(input.id, positions, settings.special_point_orbs),
       missing_facts: missing,
       warnings: deduplicateMessages([...normalized.warnings, ...raw.warnings]),
       errors: raw.errors
@@ -302,7 +317,7 @@ export class AstrologyService {
     leftInput: BirthInput,
     rightInput: BirthInput,
     settings: CalculationSettings = DEFAULT_SETTINGS
-  ): Promise<AstroFactsV01> {
+  ): Promise<AstroFactsV02> {
     const [left, right] = await Promise.all([
       this.calculateNatal(leftInput, settings),
       this.calculateNatal(rightInput, settings)
@@ -311,7 +326,13 @@ export class AstrologyService {
     const rightExact = right.positions.filter((position): position is ExactPosition => position.precision === "exact");
     const aspects =
       leftExact.length > 0 && rightExact.length > 0
-        ? crossAspects(leftInput.id, leftExact, rightInput.id, rightExact)
+        ? crossAspects(
+            leftInput.id,
+            leftExact,
+            rightInput.id,
+            rightExact,
+            settings.special_point_orbs
+          )
         : [];
     const missing = [...new Set([...left.missing_facts, ...right.missing_facts])].sort();
     const statuses = [left.status, right.status];
@@ -320,13 +341,14 @@ export class AstrologyService {
       statuses.push("partial");
     }
     return {
-      schema_version: "astro-facts-v0.1",
+      schema_version: "astro-facts-v0.2",
       context_type: "synastry",
       status: mergeStatus(statuses),
       engine: this.engineMetadata(),
       settings,
       subjects: [...left.subjects, ...right.subjects],
       positions: [...left.positions, ...right.positions],
+      fact_sources: { ...left.fact_sources, ...right.fact_sources },
       aspects,
       missing_facts: [...new Set(missing)].sort(),
       warnings: deduplicateMessages([...left.warnings, ...right.warnings]),
@@ -338,7 +360,7 @@ export class AstrologyService {
     natalInput: BirthInput,
     asOfUtc: string,
     settings: CalculationSettings = DEFAULT_SETTINGS
-  ): Promise<AstroFactsV01[]> {
+  ): Promise<AstroFactsV02[]> {
     const natal = await this.calculateNatal(natalInput, settings);
     const natalExact = natal.positions.filter((position): position is ExactPosition => position.precision === "exact");
 
@@ -353,10 +375,16 @@ export class AstrologyService {
         const missing = [...new Set([...natal.missing_facts, ...relevantMissingFacts(raw, settings)])].sort();
         const aspects =
           natalExact.length > 0
-            ? transitAspects(natalInput.id, natalExact, transitPositions, relevantRawPositions(futureRaw, settings))
+            ? transitAspects(
+                natalInput.id,
+                natalExact,
+                transitPositions,
+                relevantRawPositions(futureRaw, settings),
+                settings.special_point_orbs
+              )
             : [];
         return {
-          schema_version: "astro-facts-v0.1",
+          schema_version: "astro-facts-v0.2",
           context_type: "transit",
           status: mergeStatus([
             natal.status,
@@ -369,6 +397,7 @@ export class AstrologyService {
           as_of_utc: instant,
           horizon_days: horizonDays,
           positions: transitPositions,
+          fact_sources: this.factSources(transitPositions),
           aspects,
           missing_facts: missing,
           warnings: deduplicateMessages([...natal.warnings, ...raw.warnings, ...futureRaw.warnings]),

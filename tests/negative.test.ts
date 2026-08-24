@@ -81,6 +81,7 @@ describe("negative gates", () => {
       readonly version = "0";
       readonly ephemerisSource = "none";
       readonly dataVersions = { synthetic: "0" } as const;
+      readonly factSources = {};
       readonly capabilities: EngineCapabilities = {
         positions: [],
         angles: false,

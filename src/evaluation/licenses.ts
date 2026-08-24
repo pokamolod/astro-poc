@@ -37,12 +37,16 @@ export interface LicenseAuditReport {
     version: string;
     provider: string;
     scope: "production-data";
-    assessment: "allowed-with-attribution";
+    assessment: "legal-review-required";
+    rights_status: "unresolved-no-dataset-specific-license-found";
+    dataset_specific_license_found: false;
+    final_legal_review_required: true;
     runtime_network_use: false;
     basis: string;
     attribution: string;
     source_urls: string[];
   }>;
+  external_data_release_gate_pass: boolean;
   production_gate_pass: boolean;
 }
 
@@ -164,10 +168,13 @@ export async function runLicenseAudit(): Promise<LicenseAuditReport> {
       version: "Horizons API 1.2 / JPL#171 / DE441 / SB441-N16",
       provider: "NASA/JPL Solar System Dynamics",
       scope: "production-data",
-      assessment: "allowed-with-attribution",
+      assessment: "legal-review-required",
+      rights_status: "unresolved-no-dataset-specific-license-found",
+      dataset_specific_license_found: false,
+      final_legal_review_required: true,
       runtime_network_use: false,
       basis:
-        "Pinned numeric scientific data returned without a restrictive notice. NASA's scientific-data guidance defaults unrestricted NASA-led data to CC0; the JPL API fair-use requirements (sequential requests and version checks) were followed.",
+        "The pinned Horizons response and API documentation identify the provider, computation model and fair-use rules but do not state a dataset-specific reuse license. NASA's general science-data guidance distinguishes NASA-led mission data from all other data and explicitly tells users to validate source rights for the latter. Therefore CC0 is not inferred for these JPL-computed vectors; attribution is retained and commercial release requires final legal review or written rights clarification.",
       attribution: "Chiron state vectors computed by NASA/JPL Horizons; target solution JPL#171, DE441.",
       source_urls: [
         "https://ssd.jpl.nasa.gov/api/horizons.api",
@@ -187,6 +194,9 @@ export async function runLicenseAudit(): Promise<LicenseAuditReport> {
       isolated_under_ignored_local_directory: true
     },
     external_data: externalData,
+    external_data_release_gate_pass: externalData.every(
+      (item) => item.assessment !== "legal-review-required"
+    ),
     production_gate_pass: summary.review === 0 && summary.prohibited === 0
   };
 }

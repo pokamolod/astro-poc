@@ -1,27 +1,15 @@
 import { createHash } from "node:crypto";
+import { mkdir, writeFile } from "node:fs/promises";
+import path from "node:path";
 
 import {
   CHIRON_DATA_PROVENANCE,
+  CHIRON_HORIZONS_QUERY,
   CHIRON_STATE_ANCHORS,
   type ChironStateAnchor
 } from "../data/chiron-jpl171.js";
 
-const parameters = new URLSearchParams({
-  format: "json",
-  COMMAND: "'2060;'",
-  OBJ_DATA: "'NO'",
-  MAKE_EPHEM: "'YES'",
-  EPHEM_TYPE: "'VECTORS'",
-  CENTER: "'500@10'",
-  REF_PLANE: "'FRAME'",
-  REF_SYSTEM: "'ICRF'",
-  OUT_UNITS: "'AU-D'",
-  VEC_TABLE: "'2'",
-  VEC_CORR: "'NONE'",
-  START_TIME: "'1900-01-01'",
-  STOP_TIME: "'2105-01-02'",
-  STEP_SIZE: "'5y'"
-});
+const parameters = new URLSearchParams(CHIRON_HORIZONS_QUERY);
 
 interface HorizonsResponse {
   signature?: { source?: string; version?: string };
@@ -100,17 +88,23 @@ if (!exactMatch || checksum !== CHIRON_DATA_PROVENANCE.canonical_anchors_sha256)
   );
 }
 
-console.log(
-  JSON.stringify(
-    {
-      verified: true,
-      source: payload.signature?.source,
-      api_version: payload.signature?.version,
-      target_solution: CHIRON_DATA_PROVENANCE.target_solution,
-      anchors: downloaded.length,
-      canonical_anchors_sha256: checksum
-    },
-    null,
-    2
-  )
-);
+const verification = {
+  verified: true,
+  verified_at_utc: new Date().toISOString(),
+  source: payload.signature?.source,
+  api_version: payload.signature?.version,
+  target_solution: CHIRON_DATA_PROVENANCE.target_solution,
+  planetary_ephemeris: CHIRON_DATA_PROVENANCE.planetary_ephemeris,
+  small_perturbers: CHIRON_DATA_PROVENANCE.small_perturbers,
+  query_parameters: CHIRON_HORIZONS_QUERY,
+  expected_response_markers: CHIRON_DATA_PROVENANCE.expected_response_markers,
+  anchors: downloaded.length,
+  canonical_anchors_sha256: checksum,
+  exact_value_match: exactMatch,
+  rights_status: CHIRON_DATA_PROVENANCE.rights_status,
+  final_legal_review_required: CHIRON_DATA_PROVENANCE.final_legal_review_required
+};
+const reportPath = path.resolve("reports", "chiron-source-verification.json");
+await mkdir(path.dirname(reportPath), { recursive: true });
+await writeFile(reportPath, `${JSON.stringify(verification, null, 2)}\n`, "utf8");
+console.log(JSON.stringify(verification, null, 2));

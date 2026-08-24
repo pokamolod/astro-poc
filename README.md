@@ -11,11 +11,11 @@
 - общий код Moonbound — timezone normalization, знаки, дома (только классификация при наличии валидных cusps), аспекты, orbs, transit phase и uncertainty;
 - Swiss Ephemeris — только локальный reference, никогда не источник production payload.
 
-True Node, Mean Node и Chiron теперь проходят accuracy gate. Открытыми capability gaps остаются Placidus houses и полярные angles. Chiron намеренно ограничен закреплённым диапазоном 1900–2105; вне него возвращается `CHIRON_EPHEMERIS_RANGE_UNAVAILABLE` без подстановки.
+True Node, Mean Node и Chiron теперь проходят accuracy gate на отдельном AST‑29 наборе из 38 точных fixtures. Открытыми capability gaps остаются Placidus houses и полярные angles. Chiron намеренно ограничен закреплённым диапазоном 1900–2105; вне него возвращается `CHIRON_EPHEMERIS_RANGE_UNAVAILABLE` без подстановки. Коммерческий release Chiron anchors отдельно заблокирован до final legal review или письменного подтверждения прав.
 
 AST-9 **не переключал baseline на Whole Sign**: по умолчанию по-прежнему запрашиваются Placidus и True Node. True Node возвращается production layer, а недоступные Placidus houses фиксируются через warnings/`missing_facts`. Mean Node и Whole Sign существуют только как явные опции.
 
-Статус остаётся **«На проверке»**, не «Готово»: исходные gates точности всех Placidus cusps и 100% house classification не пройдены. Перед закрытием нужны решения по MVP house system и ограничению высоких широт; special points больше не блокируют MVP технически.
+Статус остаётся **«На проверке»**, не «Готово»: исходные gates точности всех Placidus cusps и 100% house classification не пройдены. Перед закрытием нужны решения по MVP house system и ограничению высоких широт; special points больше не блокируют MVP по точности, но JPL data-rights gate остаётся открытым.
 
 ## Зафиксированная среда
 
@@ -47,7 +47,7 @@ pnpm poc
 
 `.local/` игнорируется Git. Swiss Ephemeris распространяется по модели `AGPL-3.0-or-later OR Swiss Ephemeris Professional License`; в этом PoC он изолирован как local-only reference и не входит в production dependency graph.
 
-Chiron anchors входят в репозиторий как числовые scientific data и имеют canonical SHA-256 `456c46dfbb47bfd0eeddc636e134708d17c6c9484ac32e79f4d668b2da078c44`. Runtime не обращается к JPL. Официальная NASA scientific-data guidance, JPL API fair-use policy и атрибуция зафиксированы в `THIRD_PARTY_DATA.md` и `reports/licenses.md`.
+Chiron anchors входят в репозиторий как закреплённые числовые данные и имеют canonical SHA-256 `456c46dfbb47bfd0eeddc636e134708d17c6c9484ac32e79f4d668b2da078c44`. Runtime не обращается к JPL. В `THIRD_PARTY_DATA.md` и `reports/licenses.md` их legal status помечен как **review required**: общая NASA guidance не считается автоматической лицензией для Horizons/JPL, атрибуция обязательна, а коммерческий release требует финального legal review или письменного подтверждения прав.
 
 Закреплённые reference SHA-256:
 
@@ -82,7 +82,7 @@ pnpm facts .\path\to\birth-input.json
 # Отдельный performance benchmark
 pnpm benchmark
 
-# Осознанно пересобрать repository golden после setup:reference
+# Осознанно пересобрать AST-9 golden и отдельные 38 AST-29 golden после setup:reference
 pnpm generate:golden
 
 # Опциональный network check: побитно сверить pinned Chiron anchors с текущим JPL Horizons
@@ -97,11 +97,11 @@ pnpm review:archive
 1. runtime/version gate;
 2. 20 natal fixtures, 5 frozen transit horizons и 10 synastry pairs;
 3. JSON Schema validation всех 35 payloads;
-4. Swiss golden diff для Circular, Astronomy Engine, True/Mean Node, Chiron и выбранного production adapter;
+4. Swiss golden diff для Circular, Astronomy Engine и выбранного production adapter, плюс отдельный AST‑29 gate из 38 exact-time fixtures для True/Mean Node/Chiron;
 5. 100 запусков determinism с canonical JSON SHA-256;
 6. cold proxy и минимум 100 warm engine-only measurements;
 7. полный dependency/license inventory;
-8. генерацию accuracy, special-points, performance, license и decision reports.
+8. генерацию accuracy, special-points, consumer-contract, performance, license и decision reports.
 
 Generated fixture payloads находятся в игнорируемом `artifacts/`. Репозиторные golden outputs находятся в `reference/golden/`.
 
@@ -161,10 +161,11 @@ Unknown:
 
 ## Выходной контракт
 
-Каждый payload проходит `schemas/astro-facts-v0.1.schema.json` и содержит:
+Каждый новый payload проходит `schemas/astro-facts-v0.2.schema.json` и содержит:
 
 - `schema_version`, `context_type`, `status`;
 - conventions, engine/runtime versions и machine-readable `data_versions` (включая Chiron solution/SHA-256);
+- `fact_sources` для каждого возвращённого body: source ID, model/data version, validation uncertainty и rights status;
 - одну natal subject либо две стороны synastry;
 - exact positions или uncertainty ranges;
 - optional `angles`/`houses`;
@@ -180,10 +181,21 @@ Default conventions:
 - Placidus requested by default, Whole Sign только явной опцией;
 - True Node requested by default, Mean Node только явной опцией;
 - `western-v0`: conjunction/opposition/trine 8°, square 7°, sextile 6°.
+- для Chiron/True Node/Mean Node отдельные настраиваемые defaults: conjunction/opposition 5°, trine/square 4°, sextile 3°; применённые значения сохраняются в `settings.special_point_orbs`.
+
+### Миграция `v0.1` → `v0.2`
+
+- `schema_version` изменён на `astro-facts-v0.2`;
+- добавлен обязательный `fact_sources`;
+- добавлен обязательный `settings.special_point_orbs`;
+- body IDs `true_node`, `mean_node`, `chiron` остаются совместимыми;
+- Node mode по-прежнему взаимоисключающий: один payload содержит True Node **или** Mean Node, но не оба сразу.
 
 ## Fixtures и acceptance gates
 
 Natal matrix: 8 обычных, 4 DST, 2 date-boundary/leap-day, 2 high-latitude, 2 historical-timezone и 2 unknown-time fixtures. Synastry содержит 10 canonical cross-chart pairs, включая unknown/known combinations. Transit horizons зафиксированы как `-1`, `0`, `+1`, `+7`, `+30` дней от `2026-08-24T12:00:00Z`.
+
+Отдельный AST‑29 dataset содержит 38 synthetic exact-time fixtures: 21 historical, 5 current, 12 future, 9 IANA timezones. 36/38 расположены около середины интервалов между пятилетними Chiron anchors, 2 проверяют границы диапазона, 0 совпадают с anchor epoch. Fixture definitions: `tests/fixtures/ast-29-special-points.json`; Swiss golden: `reference/golden/ast-29-swetest-v2.10.3final.json`.
 
 Accuracy gates:
 
@@ -201,15 +213,15 @@ Negative gates покрывают invalid zone/coordinates, DST gap, overlap б�
 - Decision: **Conditional Go**.
 - Schema: `35/35` payloads.
 - Astronomy planets: `160/160`, max diff `0.004792°`.
-- Production positions: `192/192` (`10` planets + Chiron + selected True Node), max diff `0.004792°`.
-- True Node: `16/16`, max diff `0.002402°`; Mean Node: `16/16`, max diff `0.004754°`.
-- Chiron: `16/16`, max diff `0.000080°`, retrograde `16/16`.
+- Production positions per selected-node run: `192/192` (`10` planets + Chiron + one selected Node), max diff `0.004792°`.
+- Union across True/Mean runs: `208` unique body/fixture checks (`192 + 192 - 176` shared planet+Chiron checks).
+- Dedicated AST‑29: `114/114` across 38 fixtures. True Node max diff `0.003367°`; Mean Node `0.004976°`; Chiron `0.000175°`; sign and retrograde classification `38/38` for each.
 - Determinism: `100` runs, `1` canonical hash.
-- Warm P95: `29.0756 ms` на текущем frozen run (gate `≤200 ms`).
+- Warm P95: `24.0934 ms` на текущем frozen run (gate `≤200 ms`).
 - Dependency audit: `73` packages, `0` review, `0` prohibited.
-- Tests: `31/31`.
+- Tests: `33/33`.
 
-Почему встречаются `160` и `192`, а не `200`: point-longitude golden применяется к 16 из 20 natal fixtures. Два DST-gap fixture намеренно не имеют валидного UTC instant, ещё два unknown-time fixture дают диапазоны за сутки, а не единственную longitude. Поэтому Astronomy planet-only denominator — `16 × 10 = 160`, а production denominator после добавления Chiron и выбранного node — `16 × 12 = 192`. Все 20 natal fixtures при этом проходят schema/edge-case suite.
+Почему встречаются `160` и `192`, а не `200`: point-longitude golden AST‑9 применяется к 16 из 20 natal fixtures. Два DST-gap fixture намеренно не имеют валидного UTC instant, ещё два unknown-time fixture дают диапазоны за сутки, а не единственную longitude. Поэтому Astronomy planet-only denominator — `16 × 10 = 160`, а один production run — `16 × 12 = 192`, потому что контракт выбирает ровно один Node. True и Mean запускаются отдельно; их объединение даёт 13 уникальных bodies и `208` уникальных checks: `192 + 192 - (16 × 11 общих planets+Chiron)`. Все 20 natal fixtures при этом проходят schema/edge-case suite.
 
 Отчёты:
 
@@ -218,6 +230,8 @@ Negative gates покрывают invalid zone/coordinates, DST gap, overlap б�
 - `reports/performance.json`;
 - `reports/dependency-licenses.json` и `reports/licenses.md`;
 - `reports/hosted-api-evaluation.md`;
+- `reports/consumer-contracts.md` и `reports/consumer-contracts.json`;
+- `reports/chiron-source-verification.json` после явного network-check `pnpm verify:chiron-source`;
 - `reports/engine-decision.md`;
 - `reports/review-notes.md`;
 - `reports/vitest-results.json`;
@@ -229,7 +243,7 @@ Negative gates покрывают invalid zone/coordinates, DST gap, overlap б�
 - Circular ASC для Tromsø расходится примерно на `180°`;
 - Circular имеет отдельный maintenance-риск: версия `1.1.0` использует legacy stack `moment`, `moment-timezone` и `tz-lookup`; permissive license не доказывает активную поддержку.
 
-Production adapter публикует только прошедшие gates факты. True/Mean Node и Chiron этот gate теперь прошли. Для перехода к `Go` остаётся permissive implementation Placidus houses/полярных angles, прошедший тот же golden suite. Hosted astrology API не считается fallback без доказательств coverage, privacy, cost, version pinning, reproducibility и licensing.
+Production adapter публикует только прошедшие accuracy gates факты. True/Mean Node и Chiron этот gate теперь прошли. Для перехода к `Go` остаются permissive implementation Placidus houses/полярных angles, data-rights clearance Chiron anchors и end-to-end AST‑30 review в основном приложении. Hosted astrology API не считается fallback без доказательств coverage, privacy, cost, version pinning, reproducibility и licensing.
 
 JPL здесь не hosted runtime fallback: Horizons использован только как источник закреплённых Chiron state vectors. Расчёты выполняются локально и воспроизводимо.
 
@@ -241,9 +255,9 @@ JPL здесь не hosted runtime fallback: Horizons использован т�
 
 - Circular [`Origin`](https://github.com/0xStarcat/CircularNatalHoroscopeJS/blob/master/src/Origin.js) сам выводит timezone из координат; adapter поэтому использует только заранее нормализованный UTC и проверяемый UTC bridge.
 - Circular [`Horoscope`](https://github.com/0xStarcat/CircularNatalHoroscopeJS/blob/master/src/Horoscope.js) строит Mean Node; его node/Chiron output больше не используется production path.
-- True Node вычисляется как восходящее пересечение мгновенной геоцентрической орбитальной плоскости Луны с true ecliptic of date; Mean Node — отдельным усредняющим TT polynomial.
+- True Node вычисляется как восходящее пересечение мгновенной геоцентрической орбитальной плоскости Луны с true ecliptic of date; Mean Node независимо реализует опубликованный polynomial Ω из [IERS Conventions 2010, Eq. 5.43](https://iers-conventions.obspm.fr/content/chapter5/icc5.pdf). Код Swiss/AGPL не копировался и runtime не читает Swiss outputs.
 - Chiron anchors воспроизводятся официальным [JPL Horizons API](https://ssd-api.jpl.nasa.gov/doc/horizons.html); API version, orbit solution, DE/SB data versions и SHA-256 проверяются командой `pnpm verify:chiron-source`.
-- Использование scientific data документировано по официальной [NASA Science Data license guidance](https://science.data.nasa.gov/about/license) и [JPL API fair-use policy](https://ssd-api.jpl.nasa.gov/); требуется атрибуция, endorsement не подразумевается.
+- Происхождение данных документировано по официальной [NASA Science Data license guidance](https://science.data.nasa.gov/about/license) и [JPL API fair-use policy](https://ssd-api.jpl.nasa.gov/). Эти страницы не трактуются как dataset-specific license для Horizons output: требуется атрибуция и финальный legal review, endorsement не подразумевается.
 - Swiss reference закреплён на официальном [релизе `v2.10.3final`](https://github.com/aloistr/swisseph/releases/tag/v2.10.3final).
 - Изоляция reference учитывает официальные [условия лицензирования Swiss Ephemeris](https://www.astro.com/swisseph/sweph_g.htm).
 

@@ -1,0 +1,119 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://moonbound.local/schemas/astro-facts-v0.2.schema.json",
+  "title": "Moonbound Astro Facts v0.2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "context_type",
+    "status",
+    "engine",
+    "settings",
+    "subjects",
+    "positions",
+    "fact_sources",
+    "aspects",
+    "missing_facts",
+    "warnings",
+    "errors"
+  ],
+  "properties": {
+    "schema_version": { "const": "astro-facts-v0.2" },
+    "context_type": { "enum": ["natal", "transit", "synastry"] },
+    "status": { "enum": ["complete", "partial", "failed"] },
+    "engine": {
+      "$ref": "https://moonbound.local/schemas/astro-facts-v0.1.schema.json#/properties/engine"
+    },
+    "settings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "zodiac",
+        "coordinate_frame",
+        "house_system",
+        "node_mode",
+        "aspect_profile",
+        "special_point_orbs"
+      ],
+      "properties": {
+        "zodiac": { "const": "tropical" },
+        "coordinate_frame": { "const": "geocentric_apparent_ecliptic_of_date" },
+        "house_system": { "enum": ["P", "W"] },
+        "node_mode": { "enum": ["true", "mean"] },
+        "aspect_profile": { "const": "western-v0" },
+        "special_point_orbs": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["conjunction", "opposition", "trine", "square", "sextile"],
+          "properties": {
+            "conjunction": { "type": "number", "minimum": 0, "maximum": 15 },
+            "opposition": { "type": "number", "minimum": 0, "maximum": 15 },
+            "trine": { "type": "number", "minimum": 0, "maximum": 15 },
+            "square": { "type": "number", "minimum": 0, "maximum": 15 },
+            "sextile": { "type": "number", "minimum": 0, "maximum": 15 }
+          }
+        }
+      }
+    },
+    "subjects": {
+      "$ref": "https://moonbound.local/schemas/astro-facts-v0.1.schema.json#/properties/subjects"
+    },
+    "as_of_utc": { "type": "string", "format": "date-time" },
+    "horizon_days": { "type": "integer", "enum": [-1, 0, 1, 7, 30] },
+    "positions": {
+      "$ref": "https://moonbound.local/schemas/astro-facts-v0.1.schema.json#/properties/positions"
+    },
+    "fact_sources": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "https://moonbound.local/schemas/astro-facts-v0.1.schema.json#/definitions/bodyId"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_id",
+          "model_version",
+          "data_version",
+          "validation_uncertainty_deg",
+          "rights_status"
+        ],
+        "properties": {
+          "source_id": { "type": "string", "minLength": 1 },
+          "model_version": { "type": "string", "minLength": 1 },
+          "data_version": { "type": "string", "minLength": 1 },
+          "validation_uncertainty_deg": {
+            "type": ["number", "null"],
+            "minimum": 0
+          },
+          "rights_status": {
+            "enum": [
+              "permissive-software",
+              "independent-equation-implementation",
+              "external-data-legal-review-required"
+            ]
+          }
+        }
+      }
+    },
+    "angles": {
+      "$ref": "https://moonbound.local/schemas/astro-facts-v0.1.schema.json#/properties/angles"
+    },
+    "houses": {
+      "$ref": "https://moonbound.local/schemas/astro-facts-v0.1.schema.json#/properties/houses"
+    },
+    "aspects": {
+      "$ref": "https://moonbound.local/schemas/astro-facts-v0.1.schema.json#/properties/aspects"
+    },
+    "missing_facts": {
+      "$ref": "https://moonbound.local/schemas/astro-facts-v0.1.schema.json#/properties/missing_facts"
+    },
+    "warnings": {
+      "$ref": "https://moonbound.local/schemas/astro-facts-v0.1.schema.json#/properties/warnings"
+    },
+    "errors": {
+      "$ref": "https://moonbound.local/schemas/astro-facts-v0.1.schema.json#/properties/errors"
+    }
+  }
+}
