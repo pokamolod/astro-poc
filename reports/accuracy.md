@@ -1,0 +1,30 @@
+# AST-9 Accuracy Report
+
+Reference: Swiss Ephemeris swetest v2.10.3final, binary SHA-256 `c44d29554927ad1ba44196b5b274904f012dacaa3b4797f7f4ae6a48618fc1c5`. The reference is local-only and never contributes values to production payloads.
+
+Thresholds: positions ≤ 0.01°, ASC/MC/cusps ≤ 0.05°, sign/retrograde/house/aspect classification = 100%.
+
+| Adapter | Position checks | Max diff ° | Signs | Retrograde | Aspects | Claimed angles/houses | Full required coverage |
+|---|---:|---:|---|---|---|---|---|
+| circular-natal-horoscope-js | 174/192 | 2.474102 | pass | pass | fail | fail | fail |
+| astronomy-engine | 160/160 | 0.004792 | pass | pass | pass | n/a | fail |
+| moonbound-conditional-v0.1 | 160/160 | 0.004792 | pass | pass | pass | pass | fail |
+
+## Why Astronomy reports 160/160
+
+- The suite contains 20 natal fixtures in total.
+- Point-longitude golden comparisons apply to 16 fixtures: 16 × 10 Astronomy bodies = 160 checks.
+- Two DST-gap fixtures are expected normalization failures and therefore have no UTC instant to compare.
+- Two unknown-time fixtures produce day-range uncertainty facts, not a single point longitude.
+- All 20 natal fixtures still participate in the fixture/schema/edge-case suite. The four exclusions apply only to the point-accuracy denominator.
+
+## Findings
+
+- Astronomy Engine passed all 160 available planet checks; maximum longitude difference was 0.004792°.
+- Circular failed position checks for: chiron, moon. Its maximum position difference was 2.474102°.
+- Circular Placidus cusps reached a maximum difference of 2.470208°, above the 0.05° gate.
+- Production ASC/MC values that are returned have a maximum difference of 0.023175°. Polar angles are omitted after the Tromsø ASC failure; no correction is inferred from Swiss.
+- Production deliberately omits True Node, Chiron and Placidus houses. Mean Node and Whole Sign are available only when explicitly selected and a validated ASC exists.
+- High-latitude Placidus failures return `HOUSE_SYSTEM_UNAVAILABLE`; neither Porphyry nor Whole Sign is enabled silently.
+
+Machine-readable fixture-level results are in `reports/accuracy.json`.

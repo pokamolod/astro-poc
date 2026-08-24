@@ -1,0 +1,125 @@
+{
+  "as_of_utc": "2026-08-24T12:00:00Z",
+  "fixtures": [
+    {
+      "id": "normal-kyiv",
+      "category": "normal",
+      "expected_outcome": "facts",
+      "input": { "id": "normal-kyiv", "time_accuracy": "exact", "local_datetime": "1990-05-17T14:35:00", "timezone": "Europe/Kyiv", "latitude": 50.4501, "longitude": 30.5234 }
+    },
+    {
+      "id": "normal-los-angeles",
+      "category": "normal",
+      "expected_outcome": "facts",
+      "input": { "id": "normal-los-angeles", "time_accuracy": "exact", "local_datetime": "1985-12-01T08:15:00", "timezone": "America/Los_Angeles", "latitude": 34.0522, "longitude": -118.2437 }
+    },
+    {
+      "id": "normal-sydney",
+      "category": "normal",
+      "expected_outcome": "facts",
+      "input": { "id": "normal-sydney", "time_accuracy": "exact", "local_datetime": "1975-07-04T22:45:00", "timezone": "Australia/Sydney", "latitude": -33.8688, "longitude": 151.2093 }
+    },
+    {
+      "id": "normal-tokyo",
+      "category": "normal",
+      "expected_outcome": "facts",
+      "input": { "id": "normal-tokyo", "time_accuracy": "exact", "local_datetime": "2000-01-01T00:01:00", "timezone": "Asia/Tokyo", "latitude": 35.6762, "longitude": 139.6503 }
+    },
+    {
+      "id": "normal-buenos-aires",
+      "category": "normal",
+      "expected_outcome": "facts",
+      "input": { "id": "normal-buenos-aires", "time_accuracy": "exact", "local_datetime": "1999-09-09T09:09:00", "timezone": "America/Argentina/Buenos_Aires", "latitude": -34.6037, "longitude": -58.3816 }
+    },
+    {
+      "id": "normal-cape-town",
+      "category": "normal",
+      "expected_outcome": "facts",
+      "input": { "id": "normal-cape-town", "time_accuracy": "exact", "local_datetime": "2012-02-29T12:00:00", "timezone": "Africa/Johannesburg", "latitude": -33.9249, "longitude": 18.4241 }
+    },
+    {
+      "id": "normal-reykjavik",
+      "category": "normal",
+      "expected_outcome": "facts",
+      "input": { "id": "normal-reykjavik", "time_accuracy": "exact", "local_datetime": "1969-07-20T20:17:00", "timezone": "Atlantic/Reykjavik", "latitude": 64.1466, "longitude": -21.9426 }
+    },
+    {
+      "id": "normal-singapore",
+      "category": "normal",
+      "expected_outcome": "facts",
+      "input": { "id": "normal-singapore", "time_accuracy": "exact", "local_datetime": "2020-12-21T18:02:00", "timezone": "Asia/Singapore", "latitude": 1.3521, "longitude": 103.8198 }
+    },
+    {
+      "id": "dst-gap-new-york",
+      "category": "dst",
+      "expected_outcome": "DST_GAP",
+      "input": { "id": "dst-gap-new-york", "time_accuracy": "exact", "local_datetime": "2024-03-10T02:30:00", "timezone": "America/New_York", "latitude": 40.7128, "longitude": -74.006 }
+    },
+    {
+      "id": "dst-gap-berlin",
+      "category": "dst",
+      "expected_outcome": "DST_GAP",
+      "input": { "id": "dst-gap-berlin", "time_accuracy": "exact", "local_datetime": "2024-03-31T02:30:00", "timezone": "Europe/Berlin", "latitude": 52.52, "longitude": 13.405 }
+    },
+    {
+      "id": "dst-overlap-new-york-earlier",
+      "category": "dst",
+      "expected_outcome": "facts",
+      "input": { "id": "dst-overlap-new-york-earlier", "time_accuracy": "exact", "local_datetime": "2024-11-03T01:30:00", "timezone": "America/New_York", "disambiguation": "earlier", "latitude": 40.7128, "longitude": -74.006 }
+    },
+    {
+      "id": "dst-overlap-berlin-later",
+      "category": "dst",
+      "expected_outcome": "facts",
+      "input": { "id": "dst-overlap-berlin-later", "time_accuracy": "exact", "local_datetime": "2024-10-27T02:30:00", "timezone": "Europe/Berlin", "disambiguation": "later", "latitude": 52.52, "longitude": 13.405 }
+    },
+    {
+      "id": "boundary-kiritimati-leap-day",
+      "category": "date-boundary",
+      "expected_outcome": "facts",
+      "input": { "id": "boundary-kiritimati-leap-day", "time_accuracy": "exact", "local_datetime": "2000-02-29T00:15:00", "timezone": "Pacific/Kiritimati", "latitude": 1.8721, "longitude": -157.4278 }
+    },
+    {
+      "id": "boundary-adak-new-year",
+      "category": "date-boundary",
+      "expected_outcome": "facts",
+      "input": { "id": "boundary-adak-new-year", "time_accuracy": "exact", "local_datetime": "2016-12-31T23:45:00", "timezone": "America/Adak", "latitude": 51.88, "longitude": -176.6581 }
+    },
+    {
+      "id": "high-latitude-longyearbyen",
+      "category": "high-latitude",
+      "expected_outcome": "facts",
+      "input": { "id": "high-latitude-longyearbyen", "time_accuracy": "exact", "local_datetime": "2024-06-21T12:00:00", "timezone": "Arctic/Longyearbyen", "latitude": 78.2232, "longitude": 15.6469 }
+    },
+    {
+      "id": "high-latitude-tromso",
+      "category": "high-latitude",
+      "expected_outcome": "facts",
+      "input": { "id": "high-latitude-tromso", "time_accuracy": "exact", "local_datetime": "2024-12-21T12:00:00", "timezone": "Europe/Oslo", "latitude": 69.6492, "longitude": 18.9553 }
+    },
+    {
+      "id": "historical-paris-1940",
+      "category": "historical-timezone",
+      "expected_outcome": "facts",
+      "input": { "id": "historical-paris-1940", "time_accuracy": "exact", "local_datetime": "1940-06-14T12:00:00", "timezone": "Europe/Paris", "latitude": 48.8566, "longitude": 2.3522 }
+    },
+    {
+      "id": "historical-delhi-1942",
+      "category": "historical-timezone",
+      "expected_outcome": "facts",
+      "input": { "id": "historical-delhi-1942", "time_accuracy": "exact", "local_datetime": "1942-09-01T12:00:00", "timezone": "Asia/Kolkata", "latitude": 28.6139, "longitude": 77.209 }
+    },
+    {
+      "id": "unknown-london",
+      "category": "unknown-time",
+      "expected_outcome": "facts",
+      "input": { "id": "unknown-london", "time_accuracy": "unknown", "local_date": "1991-08-11", "timezone": "Europe/London", "latitude": 51.5074, "longitude": -0.1278 }
+    },
+    {
+      "id": "unknown-sao-paulo",
+      "category": "unknown-time",
+      "expected_outcome": "facts",
+      "input": { "id": "unknown-sao-paulo", "time_accuracy": "unknown", "local_date": "1988-10-25", "timezone": "America/Sao_Paulo", "latitude": -23.5505, "longitude": -46.6333 }
+    }
+  ]
+}

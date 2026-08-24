@@ -1,0 +1,37 @@
+{
+  "name": "moonbound-astro-poc",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AST-9 deterministic astrology engine proof of concept for Moonbound.",
+  "engines": {
+    "node": "24.19.0"
+  },
+  "packageManager": "pnpm@11.19.0",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:report": "vitest run --reporter=json --outputFile=reports/vitest-results.json",
+    "test:watch": "vitest",
+    "setup:reference": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-swetest.ps1",
+    "generate:golden": "tsx src/reference/generate-golden.ts",
+    "diagnose:accuracy": "tsx src/evaluation/diagnose-accuracy.ts",
+    "poc": "tsx src/cli.ts poc",
+    "facts": "tsx src/cli.ts facts",
+    "benchmark": "tsx src/cli.ts benchmark",
+    "review:archive": "node scripts/create-review-archive.mjs"
+  },
+  "dependencies": {
+    "@js-temporal/polyfill": "0.5.1",
+    "ajv": "8.17.1",
+    "ajv-formats": "3.0.1",
+    "astronomy-engine": "2.1.19",
+    "circular-natal-horoscope-js": "1.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.3.0",
+    "tsx": "4.20.5",
+    "typescript": "5.9.2",
+    "vitest": "3.2.4"
+  }
+}

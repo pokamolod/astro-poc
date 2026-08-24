@@ -1,0 +1,14 @@
+{
+  "pairs": [
+    { "id": "pair-01", "left": "normal-kyiv", "right": "normal-los-angeles" },
+    { "id": "pair-02", "left": "normal-sydney", "right": "normal-tokyo" },
+    { "id": "pair-03", "left": "normal-buenos-aires", "right": "normal-cape-town" },
+    { "id": "pair-04", "left": "normal-reykjavik", "right": "normal-singapore" },
+    { "id": "pair-05", "left": "dst-overlap-new-york-earlier", "right": "dst-overlap-berlin-later" },
+    { "id": "pair-06", "left": "boundary-kiritimati-leap-day", "right": "boundary-adak-new-year" },
+    { "id": "pair-07", "left": "high-latitude-longyearbyen", "right": "historical-paris-1940" },
+    { "id": "pair-08", "left": "high-latitude-tromso", "right": "historical-delhi-1942" },
+    { "id": "pair-09", "left": "unknown-london", "right": "normal-kyiv" },
+    { "id": "pair-10", "left": "unknown-sao-paulo", "right": "normal-sydney" }
+  ]
+}

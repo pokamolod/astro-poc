@@ -1,0 +1,10 @@
+node_modules/
+coverage/
+dist/
+.local/
+artifacts/
+deliverables/
+*.log
+.env
+.env.*
+!.env.example

@@ -1,0 +1,196 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://moonbound.local/schemas/astro-facts-v0.1.schema.json",
+  "title": "Moonbound Astro Facts v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "context_type",
+    "status",
+    "engine",
+    "settings",
+    "subjects",
+    "positions",
+    "aspects",
+    "missing_facts",
+    "warnings",
+    "errors"
+  ],
+  "properties": {
+    "schema_version": { "const": "astro-facts-v0.1" },
+    "context_type": { "enum": ["natal", "transit", "synastry"] },
+    "status": { "enum": ["complete", "partial", "failed"] },
+    "engine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "ephemeris_source", "runtime"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 },
+        "ephemeris_source": { "type": "string", "minLength": 1 },
+        "runtime": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["node", "icu", "tz"],
+          "properties": {
+            "node": { "type": "string" },
+            "icu": { "type": "string" },
+            "tz": { "type": "string" }
+          }
+        }
+      }
+    },
+    "settings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["zodiac", "coordinate_frame", "house_system", "node_mode", "aspect_profile"],
+      "properties": {
+        "zodiac": { "const": "tropical" },
+        "coordinate_frame": { "const": "geocentric_apparent_ecliptic_of_date" },
+        "house_system": { "enum": ["P", "W"] },
+        "node_mode": { "enum": ["true", "mean"] },
+        "aspect_profile": { "const": "western-v0" }
+      }
+    },
+    "subjects": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["id", "timezone", "time_accuracy", "latitude", "longitude"],
+        "properties": {
+          "id": { "type": "string" },
+          "timezone": { "type": "string" },
+          "time_accuracy": { "enum": ["exact", "approximate", "unknown"] },
+          "local_datetime": { "type": "string" },
+          "local_date": { "type": "string" },
+          "utc_datetime": { "type": "string", "format": "date-time" },
+          "latitude": { "type": "number", "minimum": -90, "maximum": 90 },
+          "longitude": { "type": "number", "minimum": -180, "maximum": 180 },
+          "time_window": {
+            "type": "object",
+            "required": ["start_utc", "end_utc", "representative_utc"],
+            "properties": {
+              "start_utc": { "type": "string", "format": "date-time" },
+              "end_utc": { "type": "string", "format": "date-time" },
+              "representative_utc": { "type": "string", "format": "date-time" }
+            }
+          }
+        }
+      }
+    },
+    "as_of_utc": { "type": "string", "format": "date-time" },
+    "horizon_days": { "type": "integer", "enum": [-1, 0, 1, 7, 30] },
+    "positions": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["subject_id", "id", "precision", "longitude_deg", "sign", "degree_in_sign", "speed_deg_per_day", "retrograde", "house"],
+            "properties": {
+              "subject_id": { "type": "string" },
+              "id": { "$ref": "#/definitions/bodyId" },
+              "precision": { "const": "exact" },
+              "longitude_deg": { "type": "number", "minimum": 0, "exclusiveMaximum": 360 },
+              "sign": { "$ref": "#/definitions/sign" },
+              "degree_in_sign": { "type": "number", "minimum": 0, "exclusiveMaximum": 30 },
+              "speed_deg_per_day": { "type": ["number", "null"] },
+              "retrograde": { "type": ["boolean", "null"] },
+              "house": { "type": ["integer", "null"], "minimum": 1, "maximum": 12 }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["subject_id", "id", "precision", "longitude_range", "stable_sign", "speed_deg_per_day", "retrograde", "house"],
+            "properties": {
+              "subject_id": { "type": "string" },
+              "id": { "$ref": "#/definitions/bodyId" },
+              "precision": { "const": "range" },
+              "longitude_range": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["start_deg", "end_deg", "wraps_zero"],
+                "properties": {
+                  "start_deg": { "type": "number", "minimum": 0, "exclusiveMaximum": 360 },
+                  "end_deg": { "type": "number", "minimum": 0, "exclusiveMaximum": 360 },
+                  "wraps_zero": { "type": "boolean" }
+                }
+              },
+              "stable_sign": { "anyOf": [{ "$ref": "#/definitions/sign" }, { "type": "null" }] },
+              "speed_deg_per_day": { "type": ["number", "null"] },
+              "retrograde": { "type": ["boolean", "null"] },
+              "house": { "type": "null" }
+            }
+          }
+        ]
+      }
+    },
+    "angles": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["asc", "mc"],
+      "properties": {
+        "asc": { "type": "number", "minimum": 0, "exclusiveMaximum": 360 },
+        "mc": { "type": "number", "minimum": 0, "exclusiveMaximum": 360 }
+      }
+    },
+    "houses": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["number", "cusp_deg"],
+        "properties": {
+          "number": { "type": "integer", "minimum": 1, "maximum": 12 },
+          "cusp_deg": { "type": "number", "minimum": 0, "exclusiveMaximum": 360 }
+        }
+      }
+    },
+    "aspects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["from_subject", "from", "to_subject", "to", "type", "orb_deg"],
+        "properties": {
+          "from_subject": { "type": "string" },
+          "from": { "anyOf": [{ "$ref": "#/definitions/bodyId" }, { "enum": ["asc", "mc"] }] },
+          "to_subject": { "type": "string" },
+          "to": { "anyOf": [{ "$ref": "#/definitions/bodyId" }, { "enum": ["asc", "mc"] }] },
+          "type": { "enum": ["conjunction", "opposition", "trine", "square", "sextile"] },
+          "orb_deg": { "type": "number", "minimum": 0 },
+          "phase": { "enum": ["applying", "separating", "exact", "indeterminate"] }
+        }
+      }
+    },
+    "missing_facts": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "warnings": { "type": "array", "items": { "$ref": "#/definitions/message" } },
+    "errors": { "type": "array", "items": { "$ref": "#/definitions/message" } }
+  },
+  "definitions": {
+    "bodyId": {
+      "enum": ["sun", "moon", "mercury", "venus", "mars", "jupiter", "saturn", "uranus", "neptune", "pluto", "chiron", "true_node", "mean_node"]
+    },
+    "sign": {
+      "enum": ["aries", "taurus", "gemini", "cancer", "leo", "virgo", "libra", "scorpio", "sagittarius", "capricorn", "aquarius", "pisces"]
+    },
+    "message": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "severity", "message", "affected_paths"],
+      "properties": {
+        "code": { "type": "string" },
+        "severity": { "enum": ["info", "warning", "error"] },
+        "message": { "type": "string" },
+        "affected_paths": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

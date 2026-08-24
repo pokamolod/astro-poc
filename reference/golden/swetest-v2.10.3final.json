@@ -1,0 +1,2179 @@
+{
+  "reference": {
+    "id": "swetest",
+    "version": "v2.10.3final",
+    "binary_sha256": "c44d29554927ad1ba44196b5b274904f012dacaa3b4797f7f4ae6a48618fc1c5",
+    "license": "AGPL-3.0-or-later OR Swiss Ephemeris Professional License",
+    "production_use": false
+  },
+  "conventions": {
+    "zodiac": "tropical",
+    "coordinate_frame": "geocentric_apparent_ecliptic_of_date",
+    "house_system": "P",
+    "speed": "high_precision"
+  },
+  "fixtures": [
+    {
+      "fixture_id": "normal-kyiv",
+      "instant_utc": "1990-05-17T10:35:00Z",
+      "latitude": 50.4501,
+      "longitude": 30.5234,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 103.3693097,
+          "speed_deg_per_day": 0.0817026,
+          "retrograde": false
+        },
+        {
+          "id": "jupiter",
+          "longitude_deg": 99.9112748,
+          "speed_deg_per_day": 0.1915588,
+          "retrograde": false
+        },
+        {
+          "id": "mars",
+          "longitude_deg": 349.7746622,
+          "speed_deg_per_day": 0.7418961,
+          "retrograde": false
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 311.2363814,
+          "speed_deg_per_day": -0.0529577,
+          "retrograde": true
+        },
+        {
+          "id": "mercury",
+          "longitude_deg": 37.921695,
+          "speed_deg_per_day": 0.0272535,
+          "retrograde": false
+        },
+        {
+          "id": "moon",
+          "longitude_deg": 321.6652981,
+          "speed_deg_per_day": 12.9400179,
+          "retrograde": false
+        },
+        {
+          "id": "neptune",
+          "longitude_deg": 284.3234517,
+          "speed_deg_per_day": -0.0155996,
+          "retrograde": true
+        },
+        {
+          "id": "pluto",
+          "longitude_deg": 226.1137442,
+          "speed_deg_per_day": -0.0275563,
+          "retrograde": true
+        },
+        {
+          "id": "saturn",
+          "longitude_deg": 295.2136173,
+          "speed_deg_per_day": -0.0199768,
+          "retrograde": true
+        },
+        {
+          "id": "sun",
+          "longitude_deg": 56.2669801,
+          "speed_deg_per_day": 0.963558,
+          "retrograde": false
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 310.2503416,
+          "speed_deg_per_day": 0.0034203,
+          "retrograde": false
+        },
+        {
+          "id": "uranus",
+          "longitude_deg": 279.1349094,
+          "speed_deg_per_day": -0.0258686,
+          "retrograde": true
+        },
+        {
+          "id": "venus",
+          "longitude_deg": 15.0352705,
+          "speed_deg_per_day": 1.1437086,
+          "retrograde": false
+        }
+      ],
+      "angles": {
+        "asc": 161.5515805,
+        "mc": 66.0279406
+      },
+      "houses": [
+        {
+          "number": 1,
+          "cusp_deg": 161.5515805
+        },
+        {
+          "number": 2,
+          "cusp_deg": 183.3445629
+        },
+        {
+          "number": 3,
+          "cusp_deg": 211.3440071
+        },
+        {
+          "number": 4,
+          "cusp_deg": 246.0279406
+        },
+        {
+          "number": 5,
+          "cusp_deg": 283.1960156
+        },
+        {
+          "number": 6,
+          "cusp_deg": 315.4245205
+        },
+        {
+          "number": 7,
+          "cusp_deg": 341.5515805
+        },
+        {
+          "number": 8,
+          "cusp_deg": 3.3445629
+        },
+        {
+          "number": 9,
+          "cusp_deg": 31.3440071
+        },
+        {
+          "number": 10,
+          "cusp_deg": 66.0279406
+        },
+        {
+          "number": 11,
+          "cusp_deg": 103.1960156
+        },
+        {
+          "number": 12,
+          "cusp_deg": 135.4245205
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "normal-los-angeles",
+      "instant_utc": "1985-12-01T16:15:00Z",
+      "latitude": 34.0522,
+      "longitude": -118.2437,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 72.1047834,
+          "speed_deg_per_day": -0.0582137,
+          "retrograde": true
+        },
+        {
+          "id": "jupiter",
+          "longitude_deg": 312.4444664,
+          "speed_deg_per_day": 0.1656105,
+          "retrograde": false
+        },
+        {
+          "id": "mars",
+          "longitude_deg": 201.8777335,
+          "speed_deg_per_day": 0.6209593,
+          "retrograde": false
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 37.4262792,
+          "speed_deg_per_day": -0.0529216,
+          "retrograde": true
+        },
+        {
+          "id": "mercury",
+          "longitude_deg": 242.9910842,
+          "speed_deg_per_day": -1.1937335,
+          "retrograde": true
+        },
+        {
+          "id": "moon",
+          "longitude_deg": 115.4578467,
+          "speed_deg_per_day": 12.4373274,
+          "retrograde": false
+        },
+        {
+          "id": "neptune",
+          "longitude_deg": 272.4579898,
+          "speed_deg_per_day": 0.0354126,
+          "retrograde": false
+        },
+        {
+          "id": "pluto",
+          "longitude_deg": 216.0183373,
+          "speed_deg_per_day": 0.0352774,
+          "retrograde": false
+        },
+        {
+          "id": "saturn",
+          "longitude_deg": 241.7342229,
+          "speed_deg_per_day": 0.1184053,
+          "retrograde": false
+        },
+        {
+          "id": "sun",
+          "longitude_deg": 249.4188419,
+          "speed_deg_per_day": 1.0135698,
+          "retrograde": false
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 38.8035559,
+          "speed_deg_per_day": -0.0838764,
+          "retrograde": true
+        },
+        {
+          "id": "uranus",
+          "longitude_deg": 257.6706052,
+          "speed_deg_per_day": 0.0606081,
+          "retrograde": false
+        },
+        {
+          "id": "venus",
+          "longitude_deg": 237.6565673,
+          "speed_deg_per_day": 1.2567344,
+          "retrograde": false
+        }
+      ],
+      "angles": {
+        "asc": 269.0199224,
+        "mc": 197.3241674
+      },
+      "houses": [
+        {
+          "number": 1,
+          "cusp_deg": 269.0199224
+        },
+        {
+          "number": 2,
+          "cusp_deg": 304.5987562
+        },
+        {
+          "number": 3,
+          "cusp_deg": 343.1489153
+        },
+        {
+          "number": 4,
+          "cusp_deg": 17.3241674
+        },
+        {
+          "number": 5,
+          "cusp_deg": 44.6501802
+        },
+        {
+          "number": 6,
+          "cusp_deg": 67.4481581
+        },
+        {
+          "number": 7,
+          "cusp_deg": 89.0199224
+        },
+        {
+          "number": 8,
+          "cusp_deg": 124.5987562
+        },
+        {
+          "number": 9,
+          "cusp_deg": 163.1489153
+        },
+        {
+          "number": 10,
+          "cusp_deg": 197.3241674
+        },
+        {
+          "number": 11,
+          "cusp_deg": 224.6501802
+        },
+        {
+          "number": 12,
+          "cusp_deg": 247.4481581
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "normal-sydney",
+      "instant_utc": "1975-07-04T12:45:00Z",
+      "latitude": -33.8688,
+      "longitude": 151.2093,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 27.818141,
+          "speed_deg_per_day": 0.0242175,
+          "retrograde": false
+        },
+        {
+          "id": "jupiter",
+          "longitude_deg": 22.0470742,
+          "speed_deg_per_day": 0.1224854,
+          "retrograde": false
+        },
+        {
+          "id": "mars",
+          "longitude_deg": 32.392874,
+          "speed_deg_per_day": 0.7076763,
+          "retrograde": false
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 238.8245514,
+          "speed_deg_per_day": -0.0529442,
+          "retrograde": true
+        },
+        {
+          "id": "mercury",
+          "longitude_deg": 80.5623211,
+          "speed_deg_per_day": 0.9244118,
+          "retrograde": false
+        },
+        {
+          "id": "moon",
+          "longitude_deg": 43.8817756,
+          "speed_deg_per_day": 12.5777936,
+          "retrograde": false
+        },
+        {
+          "id": "neptune",
+          "longitude_deg": 249.5904031,
+          "speed_deg_per_day": -0.0217936,
+          "retrograde": true
+        },
+        {
+          "id": "pluto",
+          "longitude_deg": 186.5643521,
+          "speed_deg_per_day": 0.0095624,
+          "retrograde": false
+        },
+        {
+          "id": "saturn",
+          "longitude_deg": 111.0679063,
+          "speed_deg_per_day": 0.1287365,
+          "retrograde": false
+        },
+        {
+          "id": "sun",
+          "longitude_deg": 101.9307053,
+          "speed_deg_per_day": 0.9535811,
+          "retrograde": false
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 240.2472606,
+          "speed_deg_per_day": 0.0219207,
+          "retrograde": false
+        },
+        {
+          "id": "uranus",
+          "longitude_deg": 208.3609717,
+          "speed_deg_per_day": -0.0023305,
+          "retrograde": true
+        },
+        {
+          "id": "venus",
+          "longitude_deg": 146.2139461,
+          "speed_deg_per_day": 0.8008941,
+          "retrograde": false
+        }
+      ],
+      "angles": {
+        "asc": 355.2463743,
+        "mc": 264.8306877
+      },
+      "houses": [
+        {
+          "number": 1,
+          "cusp_deg": 355.2463743
+        },
+        {
+          "number": 2,
+          "cusp_deg": 22.143688
+        },
+        {
+          "number": 3,
+          "cusp_deg": 52.4781666
+        },
+        {
+          "number": 4,
+          "cusp_deg": 84.8306877
+        },
+        {
+          "number": 5,
+          "cusp_deg": 117.2140746
+        },
+        {
+          "number": 6,
+          "cusp_deg": 147.7706825
+        },
+        {
+          "number": 7,
+          "cusp_deg": 175.2463743
+        },
+        {
+          "number": 8,
+          "cusp_deg": 202.143688
+        },
+        {
+          "number": 9,
+          "cusp_deg": 232.4781666
+        },
+        {
+          "number": 10,
+          "cusp_deg": 264.8306877
+        },
+        {
+          "number": 11,
+          "cusp_deg": 297.2140746
+        },
+        {
+          "number": 12,
+          "cusp_deg": 327.7706825
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "normal-tokyo",
+      "instant_utc": "1999-12-31T15:01:00Z",
+      "latitude": 35.6762,
+      "longitude": 139.6503,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 251.5174459,
+          "speed_deg_per_day": 0.1148573,
+          "retrograde": false
+        },
+        {
+          "id": "jupiter",
+          "longitude_deg": 25.2187429,
+          "speed_deg_per_day": 0.037801,
+          "retrograde": false
+        },
+        {
+          "id": "mars",
+          "longitude_deg": 327.2851426,
+          "speed_deg_per_day": 0.7756433,
+          "retrograde": false
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 125.0869452,
+          "speed_deg_per_day": -0.0529593,
+          "retrograde": true
+        },
+        {
+          "id": "mercury",
+          "longitude_deg": 270.5306435,
+          "speed_deg_per_day": 1.5516942,
+          "retrograde": false
+        },
+        {
+          "id": "moon",
+          "longitude_deg": 212.749909,
+          "speed_deg_per_day": 12.1749242,
+          "retrograde": false
+        },
+        {
+          "id": "neptune",
+          "longitude_deg": 303.161998,
+          "speed_deg_per_day": 0.0353773,
+          "retrograde": false
+        },
+        {
+          "id": "pluto",
+          "longitude_deg": 251.4239508,
+          "speed_deg_per_day": 0.0353665,
+          "retrograde": false
+        },
+        {
+          "id": "saturn",
+          "longitude_deg": 40.413799,
+          "speed_deg_per_day": -0.0215391,
+          "retrograde": true
+        },
+        {
+          "id": "sun",
+          "longitude_deg": 279.4776656,
+          "speed_deg_per_day": 1.019342,
+          "retrograde": false
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 123.9962846,
+          "speed_deg_per_day": -0.0411713,
+          "retrograde": true
+        },
+        {
+          "id": "uranus",
+          "longitude_deg": 314.7653435,
+          "speed_deg_per_day": 0.0499506,
+          "retrograde": false
+        },
+        {
+          "id": "venus",
+          "longitude_deg": 240.5091619,
+          "speed_deg_per_day": 1.2080282,
+          "retrograde": false
+        }
+      ],
+      "angles": {
+        "asc": 192.0384262,
+        "mc": 103.3455955
+      },
+      "houses": [
+        {
+          "number": 1,
+          "cusp_deg": 192.0384262
+        },
+        {
+          "number": 2,
+          "cusp_deg": 219.658678
+        },
+        {
+          "number": 3,
+          "cusp_deg": 250.477679
+        },
+        {
+          "number": 4,
+          "cusp_deg": 283.3455955
+        },
+        {
+          "number": 5,
+          "cusp_deg": 316.0084158
+        },
+        {
+          "number": 6,
+          "cusp_deg": 346.0318207
+        },
+        {
+          "number": 7,
+          "cusp_deg": 12.0384262
+        },
+        {
+          "number": 8,
+          "cusp_deg": 39.658678
+        },
+        {
+          "number": 9,
+          "cusp_deg": 70.477679
+        },
+        {
+          "number": 10,
+          "cusp_deg": 103.3455955
+        },
+        {
+          "number": 11,
+          "cusp_deg": 136.0084158
+        },
+        {
+          "number": 12,
+          "cusp_deg": 166.0318207
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "normal-buenos-aires",
+      "instant_utc": "1999-09-09T12:09:00Z",
+      "latitude": -34.6037,
+      "longitude": -58.3816,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 239.0513523,
+          "speed_deg_per_day": 0.0669056,
+          "retrograde": false
+        },
+        {
+          "id": "jupiter",
+          "longitude_deg": 34.5932223,
+          "speed_deg_per_day": -0.0509371,
+          "retrograde": true
+        },
+        {
+          "id": "mars",
+          "longitude_deg": 244.2453501,
+          "speed_deg_per_day": 0.6435254,
+          "retrograde": false
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 131.077433,
+          "speed_deg_per_day": -0.0529864,
+          "retrograde": true
+        },
+        {
+          "id": "mercury",
+          "longitude_deg": 167.1873625,
+          "speed_deg_per_day": 1.8840279,
+          "retrograde": false
+        },
+        {
+          "id": "moon",
+          "longitude_deg": 161.3046563,
+          "speed_deg_per_day": 13.3294497,
+          "retrograde": false
+        },
+        {
+          "id": "neptune",
+          "longitude_deg": 301.9022315,
+          "speed_deg_per_day": -0.0173647,
+          "retrograde": true
+        },
+        {
+          "id": "pluto",
+          "longitude_deg": 247.8645516,
+          "speed_deg_per_day": 0.0117998,
+          "retrograde": false
+        },
+        {
+          "id": "saturn",
+          "longitude_deg": 47.0842467,
+          "speed_deg_per_day": -0.018516,
+          "retrograde": true
+        },
+        {
+          "id": "sun",
+          "longitude_deg": 166.3753949,
+          "speed_deg_per_day": 0.9716885,
+          "retrograde": false
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 132.6953845,
+          "speed_deg_per_day": -0.0568884,
+          "retrograde": true
+        },
+        {
+          "id": "uranus",
+          "longitude_deg": 313.603789,
+          "speed_deg_per_day": -0.031425,
+          "retrograde": true
+        },
+        {
+          "id": "venus",
+          "longitude_deg": 138.8326982,
+          "speed_deg_per_day": -0.0594942,
+          "retrograde": true
+        }
+      ],
+      "angles": {
+        "asc": 212.9847562,
+        "mc": 110.3112259
+      },
+      "houses": [
+        {
+          "number": 1,
+          "cusp_deg": 212.9847562
+        },
+        {
+          "number": 2,
+          "cusp_deg": 244.18336
+        },
+        {
+          "number": 3,
+          "cusp_deg": 267.950979
+        },
+        {
+          "number": 4,
+          "cusp_deg": 290.3112259
+        },
+        {
+          "number": 5,
+          "cusp_deg": 315.6709207
+        },
+        {
+          "number": 6,
+          "cusp_deg": 349.1014335
+        },
+        {
+          "number": 7,
+          "cusp_deg": 32.9847562
+        },
+        {
+          "number": 8,
+          "cusp_deg": 64.18336
+        },
+        {
+          "number": 9,
+          "cusp_deg": 87.950979
+        },
+        {
+          "number": 10,
+          "cusp_deg": 110.3112259
+        },
+        {
+          "number": 11,
+          "cusp_deg": 135.6709207
+        },
+        {
+          "number": 12,
+          "cusp_deg": 169.1014335
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "normal-cape-town",
+      "instant_utc": "2012-02-29T10:00:00Z",
+      "latitude": -33.9249,
+      "longitude": 18.4241,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 335.4917757,
+          "speed_deg_per_day": 0.0662025,
+          "retrograde": false
+        },
+        {
+          "id": "jupiter",
+          "longitude_deg": 36.9253728,
+          "speed_deg_per_day": 0.179777,
+          "retrograde": false
+        },
+        {
+          "id": "mars",
+          "longitude_deg": 165.0042836,
+          "speed_deg_per_day": -0.3899986,
+          "retrograde": true
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 249.8330774,
+          "speed_deg_per_day": -0.0529507,
+          "retrograde": true
+        },
+        {
+          "id": "mercury",
+          "longitude_deg": 357.1057589,
+          "speed_deg_per_day": 1.4854524,
+          "retrograde": false
+        },
+        {
+          "id": "moon",
+          "longitude_deg": 63.2372943,
+          "speed_deg_per_day": 11.8731042,
+          "retrograde": false
+        },
+        {
+          "id": "neptune",
+          "longitude_deg": 330.9666787,
+          "speed_deg_per_day": 0.0376428,
+          "retrograde": false
+        },
+        {
+          "id": "pluto",
+          "longitude_deg": 279.1263811,
+          "speed_deg_per_day": 0.0206903,
+          "retrograde": false
+        },
+        {
+          "id": "saturn",
+          "longitude_deg": 209.0967612,
+          "speed_deg_per_day": -0.0368657,
+          "retrograde": true
+        },
+        {
+          "id": "sun",
+          "longitude_deg": 340.2223669,
+          "speed_deg_per_day": 1.0040849,
+          "retrograde": false
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 249.487471,
+          "speed_deg_per_day": -0.0032688,
+          "retrograde": true
+        },
+        {
+          "id": "uranus",
+          "longitude_deg": 3.1491013,
+          "speed_deg_per_day": 0.0536762,
+          "retrograde": false
+        },
+        {
+          "id": "venus",
+          "longitude_deg": 24.4116666,
+          "speed_deg_per_day": 1.1230329,
+          "retrograde": false
+        }
+      ],
+      "angles": {
+        "asc": 47.5889722,
+        "mc": 324.7612848
+      },
+      "houses": [
+        {
+          "number": 1,
+          "cusp_deg": 47.5889722
+        },
+        {
+          "number": 2,
+          "cusp_deg": 77.198191
+        },
+        {
+          "number": 3,
+          "cusp_deg": 110.1662063
+        },
+        {
+          "number": 4,
+          "cusp_deg": 144.7612848
+        },
+        {
+          "number": 5,
+          "cusp_deg": 177.0704613
+        },
+        {
+          "number": 6,
+          "cusp_deg": 204.5484132
+        },
+        {
+          "number": 7,
+          "cusp_deg": 227.5889722
+        },
+        {
+          "number": 8,
+          "cusp_deg": 257.198191
+        },
+        {
+          "number": 9,
+          "cusp_deg": 290.1662063
+        },
+        {
+          "number": 10,
+          "cusp_deg": 324.7612848
+        },
+        {
+          "number": 11,
+          "cusp_deg": 357.0704613
+        },
+        {
+          "number": 12,
+          "cusp_deg": 24.5484132
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "normal-reykjavik",
+      "instant_utc": "1969-07-20T20:17:00Z",
+      "latitude": 64.1466,
+      "longitude": -21.9426,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 6.8273519,
+          "speed_deg_per_day": -0.0094876,
+          "retrograde": true
+        },
+        {
+          "id": "jupiter",
+          "longitude_deg": 180.7462416,
+          "speed_deg_per_day": 0.146103,
+          "retrograde": false
+        },
+        {
+          "id": "mars",
+          "longitude_deg": 242.7732954,
+          "speed_deg_per_day": 0.1673819,
+          "retrograde": false
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 353.9789591,
+          "speed_deg_per_day": -0.0529761,
+          "retrograde": true
+        },
+        {
+          "id": "mercury",
+          "longitude_deg": 115.8429112,
+          "speed_deg_per_day": 2.1347704,
+          "retrograde": false
+        },
+        {
+          "id": "moon",
+          "longitude_deg": 187.8737612,
+          "speed_deg_per_day": 12.7274896,
+          "retrograde": false
+        },
+        {
+          "id": "neptune",
+          "longitude_deg": 236.0229228,
+          "speed_deg_per_day": -0.0092664,
+          "retrograde": true
+        },
+        {
+          "id": "pluto",
+          "longitude_deg": 173.0071922,
+          "speed_deg_per_day": 0.0238648,
+          "retrograde": false
+        },
+        {
+          "id": "saturn",
+          "longitude_deg": 38.0979985,
+          "speed_deg_per_day": 0.0528667,
+          "retrograde": false
+        },
+        {
+          "id": "sun",
+          "longitude_deg": 117.9107431,
+          "speed_deg_per_day": 0.954652,
+          "retrograde": false
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 352.4768395,
+          "speed_deg_per_day": 0.0161699,
+          "retrograde": false
+        },
+        {
+          "id": "uranus",
+          "longitude_deg": 180.6900234,
+          "speed_deg_per_day": 0.0364066,
+          "retrograde": false
+        },
+        {
+          "id": "venus",
+          "longitude_deg": 75.0374222,
+          "speed_deg_per_day": 1.1009059,
+          "retrograde": false
+        }
+      ],
+      "angles": {
+        "asc": 253.6440252,
+        "mc": 223.1929339
+      },
+      "houses": [
+        {
+          "number": 1,
+          "cusp_deg": 253.6440252
+        },
+        {
+          "number": 2,
+          "cusp_deg": 311.586341
+        },
+        {
+          "number": 3,
+          "cusp_deg": 16.5922627
+        },
+        {
+          "number": 4,
+          "cusp_deg": 43.1929339
+        },
+        {
+          "number": 5,
+          "cusp_deg": 57.3006859
+        },
+        {
+          "number": 6,
+          "cusp_deg": 66.5750921
+        },
+        {
+          "number": 7,
+          "cusp_deg": 73.6440252
+        },
+        {
+          "number": 8,
+          "cusp_deg": 131.586341
+        },
+        {
+          "number": 9,
+          "cusp_deg": 196.5922627
+        },
+        {
+          "number": 10,
+          "cusp_deg": 223.1929339
+        },
+        {
+          "number": 11,
+          "cusp_deg": 237.3006859
+        },
+        {
+          "number": 12,
+          "cusp_deg": 246.5750921
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "normal-singapore",
+      "instant_utc": "2020-12-21T10:02:00Z",
+      "latitude": 1.3521,
+      "longitude": 103.8198,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 4.9547028,
+          "speed_deg_per_day": 0.0050216,
+          "retrograde": false
+        },
+        {
+          "id": "jupiter",
+          "longitude_deg": 300.4099083,
+          "speed_deg_per_day": 0.2199026,
+          "retrograde": false
+        },
+        {
+          "id": "mars",
+          "longitude_deg": 23.0825216,
+          "speed_deg_per_day": 0.3732834,
+          "retrograde": false
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 79.4184526,
+          "speed_deg_per_day": -0.0529676,
+          "retrograde": true
+        },
+        {
+          "id": "mercury",
+          "longitude_deg": 270.720538,
+          "speed_deg_per_day": 1.5856408,
+          "retrograde": false
+        },
+        {
+          "id": "moon",
+          "longitude_deg": 353.6605242,
+          "speed_deg_per_day": 12.2294572,
+          "retrograde": false
+        },
+        {
+          "id": "neptune",
+          "longitude_deg": 348.3071774,
+          "speed_deg_per_day": 0.0128188,
+          "retrograde": false
+        },
+        {
+          "id": "pluto",
+          "longitude_deg": 293.8510185,
+          "speed_deg_per_day": 0.0309692,
+          "retrograde": false
+        },
+        {
+          "id": "saturn",
+          "longitude_deg": 300.4486556,
+          "speed_deg_per_day": 0.1080462,
+          "retrograde": false
+        },
+        {
+          "id": "sun",
+          "longitude_deg": 269.9997588,
+          "speed_deg_per_day": 1.0184577,
+          "retrograde": false
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 79.8749794,
+          "speed_deg_per_day": -0.0047885,
+          "retrograde": true
+        },
+        {
+          "id": "uranus",
+          "longitude_deg": 36.9660856,
+          "speed_deg_per_day": -0.0199514,
+          "retrograde": true
+        },
+        {
+          "id": "venus",
+          "longitude_deg": 247.1694455,
+          "speed_deg_per_day": 1.2503737,
+          "retrograde": false
+        }
+      ],
+      "angles": {
+        "asc": 76.4853854,
+        "mc": 343.4546302
+      },
+      "houses": [
+        {
+          "number": 1,
+          "cusp_deg": 76.4853854
+        },
+        {
+          "number": 2,
+          "cusp_deg": 103.9331406
+        },
+        {
+          "number": 3,
+          "cusp_deg": 132.4286829
+        },
+        {
+          "number": 4,
+          "cusp_deg": 163.4546302
+        },
+        {
+          "number": 5,
+          "cusp_deg": 196.0684525
+        },
+        {
+          "number": 6,
+          "cusp_deg": 227.4935439
+        },
+        {
+          "number": 7,
+          "cusp_deg": 256.4853854
+        },
+        {
+          "number": 8,
+          "cusp_deg": 283.9331406
+        },
+        {
+          "number": 9,
+          "cusp_deg": 312.4286829
+        },
+        {
+          "number": 10,
+          "cusp_deg": 343.4546302
+        },
+        {
+          "number": 11,
+          "cusp_deg": 16.0684525
+        },
+        {
+          "number": 12,
+          "cusp_deg": 47.4935439
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "dst-overlap-new-york-earlier",
+      "instant_utc": "2024-11-03T05:30:00Z",
+      "latitude": 40.7128,
+      "longitude": -74.006,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 20.3438746,
+          "speed_deg_per_day": -0.0420145,
+          "retrograde": true
+        },
+        {
+          "id": "jupiter",
+          "longitude_deg": 80.3108623,
+          "speed_deg_per_day": -0.0806252,
+          "retrograde": true
+        },
+        {
+          "id": "mars",
+          "longitude_deg": 119.6741662,
+          "speed_deg_per_day": 0.3485463,
+          "retrograde": false
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 4.6086118,
+          "speed_deg_per_day": -0.0529399,
+          "retrograde": true
+        },
+        {
+          "id": "mercury",
+          "longitude_deg": 240.5906329,
+          "speed_deg_per_day": 1.3860018,
+          "retrograde": false
+        },
+        {
+          "id": "moon",
+          "longitude_deg": 240.0897926,
+          "speed_deg_per_day": 12.2090079,
+          "retrograde": false
+        },
+        {
+          "id": "neptune",
+          "longitude_deg": 357.4600125,
+          "speed_deg_per_day": -0.0180421,
+          "retrograde": true
+        },
+        {
+          "id": "pluto",
+          "longitude_deg": 299.7599888,
+          "speed_deg_per_day": 0.0106563,
+          "retrograde": false
+        },
+        {
+          "id": "saturn",
+          "longitude_deg": 342.8262336,
+          "speed_deg_per_day": -0.0214576,
+          "retrograde": true
+        },
+        {
+          "id": "sun",
+          "longitude_deg": 221.2882471,
+          "speed_deg_per_day": 1.0019063,
+          "retrograde": false
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 6.2318511,
+          "speed_deg_per_day": -0.1079047,
+          "retrograde": true
+        },
+        {
+          "id": "uranus",
+          "longitude_deg": 55.8121359,
+          "speed_deg_per_day": -0.0399513,
+          "retrograde": true
+        },
+        {
+          "id": "venus",
+          "longitude_deg": 259.7814355,
+          "speed_deg_per_day": 1.2001354,
+          "retrograde": false
+        }
+      ],
+      "angles": {
+        "asc": 149.5562375,
+        "mc": 53.8448717
+      },
+      "houses": [
+        {
+          "number": 1,
+          "cusp_deg": 149.5562375
+        },
+        {
+          "number": 2,
+          "cusp_deg": 172.5548609
+        },
+        {
+          "number": 3,
+          "cusp_deg": 200.7052499
+        },
+        {
+          "number": 4,
+          "cusp_deg": 233.8448717
+        },
+        {
+          "number": 5,
+          "cusp_deg": 268.8678608
+        },
+        {
+          "number": 6,
+          "cusp_deg": 301.3110297
+        },
+        {
+          "number": 7,
+          "cusp_deg": 329.5562375
+        },
+        {
+          "number": 8,
+          "cusp_deg": 352.5548609
+        },
+        {
+          "number": 9,
+          "cusp_deg": 20.7052499
+        },
+        {
+          "number": 10,
+          "cusp_deg": 53.8448717
+        },
+        {
+          "number": 11,
+          "cusp_deg": 88.8678608
+        },
+        {
+          "number": 12,
+          "cusp_deg": 121.3110297
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "dst-overlap-berlin-later",
+      "instant_utc": "2024-10-27T01:30:00Z",
+      "latitude": 52.52,
+      "longitude": 13.405,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 20.6537659,
+          "speed_deg_per_day": -0.0442721,
+          "retrograde": true
+        },
+        {
+          "id": "jupiter",
+          "longitude_deg": 80.8116991,
+          "speed_deg_per_day": -0.0587724,
+          "retrograde": true
+        },
+        {
+          "id": "mars",
+          "longitude_deg": 116.9968793,
+          "speed_deg_per_day": 0.3973867,
+          "retrograde": false
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 4.9882518,
+          "speed_deg_per_day": -0.0529766,
+          "retrograde": true
+        },
+        {
+          "id": "mercury",
+          "longitude_deg": 230.344992,
+          "speed_deg_per_day": 1.468659,
+          "retrograde": false
+        },
+        {
+          "id": "moon",
+          "longitude_deg": 154.8496957,
+          "speed_deg_per_day": 11.9520303,
+          "retrograde": false
+        },
+        {
+          "id": "neptune",
+          "longitude_deg": 357.5999644,
+          "speed_deg_per_day": -0.0209106,
+          "retrograde": true
+        },
+        {
+          "id": "pluto",
+          "longitude_deg": 299.6960551,
+          "speed_deg_per_day": 0.0072025,
+          "retrograde": false
+        },
+        {
+          "id": "saturn",
+          "longitude_deg": 343.0227803,
+          "speed_deg_per_day": -0.0332286,
+          "retrograde": true
+        },
+        {
+          "id": "sun",
+          "longitude_deg": 214.1218204,
+          "speed_deg_per_day": 0.9979184,
+          "retrograde": false
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 6.4375469,
+          "speed_deg_per_day": 0.0309133,
+          "retrograde": false
+        },
+        {
+          "id": "uranus",
+          "longitude_deg": 56.0911278,
+          "speed_deg_per_day": -0.0377282,
+          "retrograde": true
+        },
+        {
+          "id": "venus",
+          "longitude_deg": 251.1644612,
+          "speed_deg_per_day": 1.2044375,
+          "retrograde": false
+        }
+      ],
+      "angles": {
+        "asc": 167.3482656,
+        "mc": 73.2263927
+      },
+      "houses": [
+        {
+          "number": 1,
+          "cusp_deg": 167.3482656
+        },
+        {
+          "number": 2,
+          "cusp_deg": 189.3445706
+        },
+        {
+          "number": 3,
+          "cusp_deg": 217.796203
+        },
+        {
+          "number": 4,
+          "cusp_deg": 253.2263927
+        },
+        {
+          "number": 5,
+          "cusp_deg": 290.6445041
+        },
+        {
+          "number": 6,
+          "cusp_deg": 322.2081177
+        },
+        {
+          "number": 7,
+          "cusp_deg": 347.3482656
+        },
+        {
+          "number": 8,
+          "cusp_deg": 9.3445706
+        },
+        {
+          "number": 9,
+          "cusp_deg": 37.796203
+        },
+        {
+          "number": 10,
+          "cusp_deg": 73.2263927
+        },
+        {
+          "number": 11,
+          "cusp_deg": 110.6445041
+        },
+        {
+          "number": 12,
+          "cusp_deg": 142.2081177
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "boundary-kiritimati-leap-day",
+      "instant_utc": "2000-02-28T10:15:00Z",
+      "latitude": 1.8721,
+      "longitude": -157.4278,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 256.5593832,
+          "speed_deg_per_day": 0.0472686,
+          "retrograde": false
+        },
+        {
+          "id": "jupiter",
+          "longitude_deg": 32.3750358,
+          "speed_deg_per_day": 0.1874689,
+          "retrograde": false
+        },
+        {
+          "id": "mars",
+          "longitude_deg": 12.4144872,
+          "speed_deg_per_day": 0.7525727,
+          "retrograde": false
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 121.9732167,
+          "speed_deg_per_day": -0.052948,
+          "retrograde": true
+        },
+        {
+          "id": "mercury",
+          "longitude_deg": 343.553766,
+          "speed_deg_per_day": -0.9407664,
+          "retrograde": true
+        },
+        {
+          "id": "moon",
+          "longitude_deg": 262.8647987,
+          "speed_deg_per_day": 11.8157256,
+          "retrograde": false
+        },
+        {
+          "id": "neptune",
+          "longitude_deg": 305.3151314,
+          "speed_deg_per_day": 0.0328722,
+          "retrograde": false
+        },
+        {
+          "id": "pluto",
+          "longitude_deg": 252.8283647,
+          "speed_deg_per_day": 0.0092267,
+          "retrograde": false
+        },
+        {
+          "id": "saturn",
+          "longitude_deg": 42.2791154,
+          "speed_deg_per_day": 0.0800469,
+          "retrograde": false
+        },
+        {
+          "id": "sun",
+          "longitude_deg": 339.1282674,
+          "speed_deg_per_day": 1.0045624,
+          "retrograde": false
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 123.1679668,
+          "speed_deg_per_day": 0.0228536,
+          "retrograde": false
+        },
+        {
+          "id": "uranus",
+          "longitude_deg": 318.0638385,
+          "speed_deg_per_day": 0.0552369,
+          "retrograde": false
+        },
+        {
+          "id": "venus",
+          "longitude_deg": 312.631002,
+          "speed_deg_per_day": 1.2354248,
+          "retrograde": false
+        }
+      ],
+      "angles": {
+        "asc": 245.0886256,
+        "mc": 151.8750164
+      },
+      "houses": [
+        {
+          "number": 1,
+          "cusp_deg": 245.0886256
+        },
+        {
+          "number": 2,
+          "cusp_deg": 273.0612043
+        },
+        {
+          "number": 3,
+          "cusp_deg": 301.4147838
+        },
+        {
+          "number": 4,
+          "cusp_deg": 331.8750164
+        },
+        {
+          "number": 5,
+          "cusp_deg": 4.2038121
+        },
+        {
+          "number": 6,
+          "cusp_deg": 35.8862731
+        },
+        {
+          "number": 7,
+          "cusp_deg": 65.0886256
+        },
+        {
+          "number": 8,
+          "cusp_deg": 93.0612043
+        },
+        {
+          "number": 9,
+          "cusp_deg": 121.4147838
+        },
+        {
+          "number": 10,
+          "cusp_deg": 151.8750164
+        },
+        {
+          "number": 11,
+          "cusp_deg": 184.2038121
+        },
+        {
+          "number": 12,
+          "cusp_deg": 215.8862731
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "boundary-adak-new-year",
+      "instant_utc": "2017-01-01T09:45:00Z",
+      "latitude": 51.88,
+      "longitude": -176.6581,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 351.1142885,
+          "speed_deg_per_day": 0.0281028,
+          "retrograde": false
+        },
+        {
+          "id": "jupiter",
+          "longitude_deg": 201.1883618,
+          "speed_deg_per_day": 0.1045869,
+          "retrograde": false
+        },
+        {
+          "id": "mars",
+          "longitude_deg": 339.8311155,
+          "speed_deg_per_day": 0.7552811,
+          "retrograde": false
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 156.2048582,
+          "speed_deg_per_day": -0.0529452,
+          "retrograde": true
+        },
+        {
+          "id": "mercury",
+          "longitude_deg": 272.8102892,
+          "speed_deg_per_day": -1.1215331,
+          "retrograde": true
+        },
+        {
+          "id": "moon",
+          "longitude_deg": 317.0185658,
+          "speed_deg_per_day": 12.7757469,
+          "retrograde": false
+        },
+        {
+          "id": "neptune",
+          "longitude_deg": 339.7434646,
+          "speed_deg_per_day": 0.0230655,
+          "retrograde": false
+        },
+        {
+          "id": "pluto",
+          "longitude_deg": 286.9563593,
+          "speed_deg_per_day": 0.0342419,
+          "retrograde": false
+        },
+        {
+          "id": "saturn",
+          "longitude_deg": 261.4164477,
+          "speed_deg_per_day": 0.1136924,
+          "retrograde": false
+        },
+        {
+          "id": "sun",
+          "longitude_deg": 281.1694899,
+          "speed_deg_per_day": 1.019562,
+          "retrograde": false
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 154.5206582,
+          "speed_deg_per_day": -0.0470426,
+          "retrograde": true
+        },
+        {
+          "id": "uranus",
+          "longitude_deg": 20.5611842,
+          "speed_deg_per_day": 0.002613,
+          "retrograde": false
+        },
+        {
+          "id": "venus",
+          "longitude_deg": 327.9317288,
+          "speed_deg_per_day": 1.0830393,
+          "retrograde": false
+        }
+      ],
+      "angles": {
+        "asc": 166.5548581,
+        "mc": 72.3096847
+      },
+      "houses": [
+        {
+          "number": 1,
+          "cusp_deg": 166.5548581
+        },
+        {
+          "number": 2,
+          "cusp_deg": 188.6224059
+        },
+        {
+          "number": 3,
+          "cusp_deg": 217.0601751
+        },
+        {
+          "number": 4,
+          "cusp_deg": 252.3096847
+        },
+        {
+          "number": 5,
+          "cusp_deg": 289.5584389
+        },
+        {
+          "number": 6,
+          "cusp_deg": 321.2075156
+        },
+        {
+          "number": 7,
+          "cusp_deg": 346.5548581
+        },
+        {
+          "number": 8,
+          "cusp_deg": 8.6224059
+        },
+        {
+          "number": 9,
+          "cusp_deg": 37.0601751
+        },
+        {
+          "number": 10,
+          "cusp_deg": 72.3096847
+        },
+        {
+          "number": 11,
+          "cusp_deg": 109.5584389
+        },
+        {
+          "number": 12,
+          "cusp_deg": 141.2075156
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "high-latitude-longyearbyen",
+      "instant_utc": "2024-06-21T10:00:00Z",
+      "latitude": 78.2232,
+      "longitude": 15.6469,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 23.0054719,
+          "speed_deg_per_day": 0.0293203,
+          "retrograde": false
+        },
+        {
+          "id": "jupiter",
+          "longitude_deg": 66.1036535,
+          "speed_deg_per_day": 0.2240421,
+          "retrograde": false
+        },
+        {
+          "id": "mars",
+          "longitude_deg": 39.0102534,
+          "speed_deg_per_day": 0.7306266,
+          "retrograde": false
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 11.7473145,
+          "speed_deg_per_day": -0.0529052,
+          "retrograde": true
+        },
+        {
+          "id": "mercury",
+          "longitude_deg": 98.6481284,
+          "speed_deg_per_day": 2.0966057,
+          "retrograde": false
+        },
+        {
+          "id": "moon",
+          "longitude_deg": 262.6275209,
+          "speed_deg_per_day": 13.3790048,
+          "retrograde": false
+        },
+        {
+          "id": "neptune",
+          "longitude_deg": 359.8989672,
+          "speed_deg_per_day": 0.0060116,
+          "retrograde": false
+        },
+        {
+          "id": "pluto",
+          "longitude_deg": 301.5775707,
+          "speed_deg_per_day": -0.019367,
+          "retrograde": true
+        },
+        {
+          "id": "saturn",
+          "longitude_deg": 349.3693925,
+          "speed_deg_per_day": 0.0139725,
+          "retrograde": false
+        },
+        {
+          "id": "sun",
+          "longitude_deg": 90.5226774,
+          "speed_deg_per_day": 0.9538961,
+          "retrograde": false
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 12.3545673,
+          "speed_deg_per_day": -0.1884555,
+          "retrograde": true
+        },
+        {
+          "id": "uranus",
+          "longitude_deg": 55.2630621,
+          "speed_deg_per_day": 0.0498591,
+          "retrograde": false
+        },
+        {
+          "id": "venus",
+          "longitude_deg": 95.101463,
+          "speed_deg_per_day": 1.2284768,
+          "retrograde": false
+        }
+      ],
+      "angles": {
+        "asc": 174.967665,
+        "mc": 76.8752679
+      },
+      "warnings": [
+        "error: House method Placidus failed, Porphyry calculated instead",
+        "HOUSE_SYSTEM_UNAVAILABLE"
+      ]
+    },
+    {
+      "fixture_id": "high-latitude-tromso",
+      "instant_utc": "2024-12-21T11:00:00Z",
+      "latitude": 69.6492,
+      "longitude": 18.9553,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 19.0341956,
+          "speed_deg_per_day": -0.0079153,
+          "retrograde": true
+        },
+        {
+          "id": "jupiter",
+          "longitude_deg": 74.4512244,
+          "speed_deg_per_day": -0.1263456,
+          "retrograde": true
+        },
+        {
+          "id": "mars",
+          "longitude_deg": 124.7331187,
+          "speed_deg_per_day": -0.1996389,
+          "retrograde": true
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 2.0554277,
+          "speed_deg_per_day": -0.0529645,
+          "retrograde": true
+        },
+        {
+          "id": "mercury",
+          "longitude_deg": 248.6235535,
+          "speed_deg_per_day": 0.7288557,
+          "retrograde": false
+        },
+        {
+          "id": "moon",
+          "longitude_deg": 163.9842571,
+          "speed_deg_per_day": 12.0994898,
+          "retrograde": false
+        },
+        {
+          "id": "neptune",
+          "longitude_deg": 357.1838542,
+          "speed_deg_per_day": 0.0077781,
+          "retrograde": false
+        },
+        {
+          "id": "pluto",
+          "longitude_deg": 300.7518478,
+          "speed_deg_per_day": 0.0285427,
+          "retrograde": false
+        },
+        {
+          "id": "saturn",
+          "longitude_deg": 343.8054187,
+          "speed_deg_per_day": 0.0604433,
+          "retrograde": false
+        },
+        {
+          "id": "sun",
+          "longitude_deg": 270.0703079,
+          "speed_deg_per_day": 1.0182477,
+          "retrograde": false
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 2.1041659,
+          "speed_deg_per_day": -0.0218393,
+          "retrograde": true
+        },
+        {
+          "id": "uranus",
+          "longitude_deg": 53.9304788,
+          "speed_deg_per_day": -0.0312832,
+          "retrograde": true
+        },
+        {
+          "id": "venus",
+          "longitude_deg": 316.1553044,
+          "speed_deg_per_day": 1.1164478,
+          "retrograde": false
+        }
+      ],
+      "angles": {
+        "asc": 333.7209586,
+        "mc": 274.09802
+      },
+      "warnings": [
+        "error: House method Placidus failed, Porphyry calculated instead",
+        "HOUSE_SYSTEM_UNAVAILABLE"
+      ]
+    },
+    {
+      "fixture_id": "historical-paris-1940",
+      "instant_utc": "1940-06-14T11:00:00Z",
+      "latitude": 48.8566,
+      "longitude": 2.3522,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 109.2233647,
+          "speed_deg_per_day": 0.1027577,
+          "retrograde": false
+        },
+        {
+          "id": "jupiter",
+          "longitude_deg": 36.2802132,
+          "speed_deg_per_day": 0.1991982,
+          "retrograde": false
+        },
+        {
+          "id": "mars",
+          "longitude_deg": 107.8961666,
+          "speed_deg_per_day": 0.6394198,
+          "retrograde": false
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 196.7932109,
+          "speed_deg_per_day": -0.0529691,
+          "retrograde": true
+        },
+        {
+          "id": "mercury",
+          "longitude_deg": 105.877663,
+          "speed_deg_per_day": 1.4569355,
+          "retrograde": false
+        },
+        {
+          "id": "moon",
+          "longitude_deg": 191.3780347,
+          "speed_deg_per_day": 14.1746063,
+          "retrograde": false
+        },
+        {
+          "id": "neptune",
+          "longitude_deg": 172.7585701,
+          "speed_deg_per_day": 0.0059266,
+          "retrograde": false
+        },
+        {
+          "id": "pluto",
+          "longitude_deg": 121.390432,
+          "speed_deg_per_day": 0.0229432,
+          "retrograde": false
+        },
+        {
+          "id": "saturn",
+          "longitude_deg": 40.4689284,
+          "speed_deg_per_day": 0.1051006,
+          "retrograde": false
+        },
+        {
+          "id": "sun",
+          "longitude_deg": 83.2170647,
+          "speed_deg_per_day": 0.9548948,
+          "retrograde": false
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 197.8291306,
+          "speed_deg_per_day": 0.0062793,
+          "retrograde": false
+        },
+        {
+          "id": "uranus",
+          "longitude_deg": 53.8221222,
+          "speed_deg_per_day": 0.0522887,
+          "retrograde": false
+        },
+        {
+          "id": "venus",
+          "longitude_deg": 101.6812491,
+          "speed_deg_per_day": -0.35755,
+          "retrograde": true
+        }
+      ],
+      "angles": {
+        "asc": 165.4058782,
+        "mc": 71.481285
+      },
+      "houses": [
+        {
+          "number": 1,
+          "cusp_deg": 165.4058782
+        },
+        {
+          "number": 2,
+          "cusp_deg": 188.1387395
+        },
+        {
+          "number": 3,
+          "cusp_deg": 216.8379481
+        },
+        {
+          "number": 4,
+          "cusp_deg": 251.481285
+        },
+        {
+          "number": 5,
+          "cusp_deg": 287.7713192
+        },
+        {
+          "number": 6,
+          "cusp_deg": 319.4271255
+        },
+        {
+          "number": 7,
+          "cusp_deg": 345.4058782
+        },
+        {
+          "number": 8,
+          "cusp_deg": 8.1387395
+        },
+        {
+          "number": 9,
+          "cusp_deg": 36.8379481
+        },
+        {
+          "number": 10,
+          "cusp_deg": 71.481285
+        },
+        {
+          "number": 11,
+          "cusp_deg": 107.7713192
+        },
+        {
+          "number": 12,
+          "cusp_deg": 139.4271255
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "fixture_id": "historical-delhi-1942",
+      "instant_utc": "1942-09-01T05:30:00Z",
+      "latitude": 28.6139,
+      "longitude": 77.209,
+      "positions": [
+        {
+          "id": "chiron",
+          "longitude_deg": 141.3030975,
+          "speed_deg_per_day": 0.126895,
+          "retrograde": false
+        },
+        {
+          "id": "jupiter",
+          "longitude_deg": 107.8261166,
+          "speed_deg_per_day": 0.1807406,
+          "retrograde": false
+        },
+        {
+          "id": "mars",
+          "longitude_deg": 169.5772623,
+          "speed_deg_per_day": 0.639882,
+          "retrograde": false
+        },
+        {
+          "id": "mean_node",
+          "longitude_deg": 153.9624154,
+          "speed_deg_per_day": -0.0529664,
+          "retrograde": true
+        },
+        {
+          "id": "mercury",
+          "longitude_deg": 181.2452795,
+          "speed_deg_per_day": 1.4097343,
+          "retrograde": false
+        },
+        {
+          "id": "moon",
+          "longitude_deg": 52.3220018,
+          "speed_deg_per_day": 12.2145395,
+          "retrograde": false
+        },
+        {
+          "id": "neptune",
+          "longitude_deg": 178.808985,
+          "speed_deg_per_day": 0.0351721,
+          "retrograde": false
+        },
+        {
+          "id": "pluto",
+          "longitude_deg": 126.3030134,
+          "speed_deg_per_day": 0.0250953,
+          "retrograde": false
+        },
+        {
+          "id": "saturn",
+          "longitude_deg": 72.0042492,
+          "speed_deg_per_day": 0.0426374,
+          "retrograde": false
+        },
+        {
+          "id": "sun",
+          "longitude_deg": 158.1483335,
+          "speed_deg_per_day": 0.9676536,
+          "retrograde": false
+        },
+        {
+          "id": "true_node",
+          "longitude_deg": 154.2214224,
+          "speed_deg_per_day": -0.0042161,
+          "retrograde": true
+        },
+        {
+          "id": "uranus",
+          "longitude_deg": 64.5521522,
+          "speed_deg_per_day": 0.0077695,
+          "retrograde": false
+        },
+        {
+          "id": "venus",
+          "longitude_deg": 138.4527997,
+          "speed_deg_per_day": 1.2276443,
+          "retrograde": false
+        }
+      ],
+      "angles": {
+        "asc": 223.0551738,
+        "mc": 137.0076622
+      },
+      "houses": [
+        {
+          "number": 1,
+          "cusp_deg": 223.0551738
+        },
+        {
+          "number": 2,
+          "cusp_deg": 252.3288884
+        },
+        {
+          "number": 3,
+          "cusp_deg": 283.8644338
+        },
+        {
+          "number": 4,
+          "cusp_deg": 317.0076622
+        },
+        {
+          "number": 5,
+          "cusp_deg": 349.3665568
+        },
+        {
+          "number": 6,
+          "cusp_deg": 18.2581615
+        },
+        {
+          "number": 7,
+          "cusp_deg": 43.0551738
+        },
+        {
+          "number": 8,
+          "cusp_deg": 72.3288884
+        },
+        {
+          "number": 9,
+          "cusp_deg": 103.8644338
+        },
+        {
+          "number": 10,
+          "cusp_deg": 137.0076622
+        },
+        {
+          "number": 11,
+          "cusp_deg": 169.3665568
+        },
+        {
+          "number": 12,
+          "cusp_deg": 198.2581615
+        }
+      ],
+      "warnings": []
+    }
+  ]
+}

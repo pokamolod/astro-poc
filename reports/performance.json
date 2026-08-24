@@ -1,0 +1,37 @@
+{
+  "adapter": "moonbound-conditional-v0.1",
+  "methodology": {
+    "cold": "Ten first-call proxies using a newly constructed adapter; modules are already loaded in this process.",
+    "warm": "Ten unmeasured warmups followed by 100 sequential engine-only calculations.",
+    "exclusions": [
+      "file I/O",
+      "Swiss reference CLI",
+      "geocoding",
+      "network",
+      "report serialization"
+    ]
+  },
+  "cold_first_call_proxy": {
+    "runs": 10,
+    "min_ms": 15.6257,
+    "mean_ms": 17.0057,
+    "p50_ms": 16.4312,
+    "p95_ms": 19.7532,
+    "p99_ms": 19.7532,
+    "max_ms": 19.7532
+  },
+  "warm_engine_only": {
+    "runs": 100,
+    "min_ms": 7.4912,
+    "mean_ms": 13.1214,
+    "p50_ms": 13.3954,
+    "p95_ms": 16.8423,
+    "p99_ms": 18.3824,
+    "max_ms": 24.342
+  },
+  "gate": {
+    "warm_p95_limit_ms": 200,
+    "actual_ms": 16.8423,
+    "pass": true
+  }
+}
