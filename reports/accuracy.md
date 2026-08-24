@@ -4,12 +4,14 @@ Reference: Swiss Ephemeris swetest v2.10.3final, binary SHA-256 `c44d29554927ad1
 
 Thresholds: positions ≤ 0.01°, ASC/MC/cusps ≤ 0.05°, sign/retrograde/house/aspect classification = 100%.
 
-| Adapter | Position checks | Max diff ° | Signs | Retrograde | Aspects | Claimed angles/houses | Required position coverage |
-|---|---:|---:|---|---|---|---|---|
-| circular-natal-horoscope-js (true node) | 174/192 | 2.474102 | pass | pass | fail | fail | fail |
-| astronomy-engine (true node) | 160/160 | 0.004792 | pass | pass | pass | n/a | fail |
-| moonbound-conditional-v0.2 (true node) | 192/192 | 0.004792 | pass | pass | pass | pass | pass |
-| moonbound-conditional-v0.2 (mean node) | 192/192 | 0.004792 | pass | pass | pass | pass | pass |
+The Swiss AST-9 golden dataset is Placidus, so adapter accuracy rows intentionally use an explicit `house_system: "P"` request. This does not change the accepted product default: normal MVP payloads use Whole Sign (`W`). The production `P` path remains selectable and returns houses fail-closed.
+
+| Adapter | House request | Position checks | Max diff ° | Signs | Retrograde | Aspects | Claimed angles/houses | Required position coverage |
+|---|---:|---:|---:|---|---|---|---|---|
+| circular-natal-horoscope-js (true node) | P | 174/192 | 2.474102 | pass | pass | fail | fail | fail |
+| astronomy-engine (true node) | P | 160/160 | 0.004792 | pass | pass | pass | n/a | fail |
+| moonbound-conditional-v0.2 (true node) | P | 192/192 | 0.004792 | pass | pass | pass | pass | pass |
+| moonbound-conditional-v0.2 (mean node) | P | 192/192 | 0.004792 | pass | pass | pass | pass | pass |
 
 ## Why the reports contain 160 and 192 checks
 
@@ -32,7 +34,8 @@ Thresholds: positions ≤ 0.01°, ASC/MC/cusps ≤ 0.05°, sign/retrograde/house
 - Circular failed position checks for: chiron, moon. Its maximum position difference was 2.474102°.
 - Circular Placidus cusps reached a maximum difference of 2.470208°, above the 0.05° gate.
 - Production ASC/MC values that are returned have a maximum difference of 0.023175°. Polar angles are omitted after the Tromsø ASC failure; no correction is inferred from Swiss.
-- Production returns Chiron plus the explicitly selected True or Mean Node. Placidus houses remain omitted; Whole Sign is available only when explicitly selected and a validated ASC exists.
-- High-latitude Placidus failures return `HOUSE_SYSTEM_UNAVAILABLE`; neither Porphyry nor Whole Sign is enabled silently.
+- Production returns Chiron plus the selected True or Mean Node. Whole Sign is the accepted MVP default and is returned for exact inputs with a validated ASC.
+- Explicit Placidus remains selectable, returns `HOUSES_DISABLED_ACCURACY_GAP`, publishes no houses and never substitutes Whole Sign.
+- At `|latitude| >= 66°`, default Whole Sign fails closed because the required ASC/MC are not validated: angles and houses are omitted, with no polar correction or alternate house system inferred.
 
 Machine-readable fixture-level results are in `reports/accuracy.json`.

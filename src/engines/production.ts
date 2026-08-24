@@ -201,14 +201,14 @@ export class MoonboundProductionAdapter implements AstroEngineAdapter {
       warnings.push(
         warning(
           "WHOLE_SIGN_UNAVAILABLE",
-          "Whole Sign was explicitly selected but a validated ASC is unavailable; houses are omitted.",
+          "Whole Sign is requested but a validated ASC is unavailable; houses are omitted and no alternative system is applied.",
           ["houses", "positions.*.house"]
         )
       );
     }
 
     const result: RawChart = {
-      status: "partial",
+      status: missingFacts.length > 0 ? "partial" : "complete",
       positions: positions.sort((left, right) => left.id.localeCompare(right.id)),
       missing_facts: [...new Set(missingFacts)].sort(),
       warnings,

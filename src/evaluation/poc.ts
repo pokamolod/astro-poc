@@ -7,6 +7,7 @@ import {
   CHIRON_STATE_ANCHORS
 } from "../data/chiron-jpl171.js";
 import { DEFAULT_SETTINGS } from "../domain/types.js";
+import type { CalculationSettings } from "../domain/types.js";
 import { AstronomyAdapter } from "../engines/astronomy.js";
 import { CircularAdapter } from "../engines/circular.js";
 import { MoonboundProductionAdapter } from "../engines/production.js";
@@ -30,6 +31,11 @@ import { evaluateSpecialPointAccuracy } from "./special-points.js";
 import type { SpecialPointValidationReport } from "./special-points.js";
 
 export type EngineDecision = "Go" | "Conditional Go" | "No-Go";
+
+const PLACIDUS_REFERENCE_SETTINGS: CalculationSettings = {
+  ...DEFAULT_SETTINGS,
+  house_system: "P"
+};
 
 export interface PocGate {
   name: string;
@@ -228,7 +234,7 @@ function accuracyMarkdown(result: PocResult): string {
   ];
   const rows = reports.map((report) => {
     const summary = report.summary;
-    return `| ${report.adapter.id} (${report.settings.node_mode} node) | ${summary.available_position_passed}/${summary.available_position_checks} | ${number(summary.max_position_diff_deg)} | ${yesNo(summary.signs_match)} | ${yesNo(summary.retrograde_match)} | ${yesNo(summary.aspect_classification_match)} | ${yesNo(summary.angle_house_accuracy_pass)} | ${yesNo(summary.required_coverage_gate_pass)} |`;
+    return `| ${report.adapter.id} (${report.settings.node_mode} node) | ${report.settings.house_system} | ${summary.available_position_passed}/${summary.available_position_checks} | ${number(summary.max_position_diff_deg)} | ${yesNo(summary.signs_match)} | ${yesNo(summary.retrograde_match)} | ${yesNo(summary.aspect_classification_match)} | ${yesNo(summary.angle_house_accuracy_pass)} | ${yesNo(summary.required_coverage_gate_pass)} |`;
   });
   const circularFailedBodies = [
     ...new Set(
@@ -246,8 +252,10 @@ Reference: Swiss Ephemeris swetest ${result.reference.version}, binary SHA-256 \
 
 Thresholds: positions ≤ 0.01°, ASC/MC/cusps ≤ 0.05°, sign/retrograde/house/aspect classification = 100%.
 
-| Adapter | Position checks | Max diff ° | Signs | Retrograde | Aspects | Claimed angles/houses | Required position coverage |
-|---|---:|---:|---|---|---|---|---|
+The Swiss AST-9 golden dataset is Placidus, so adapter accuracy rows intentionally use an explicit \`house_system: "P"\` request. This does not change the accepted product default: normal MVP payloads use Whole Sign (\`W\`). The production \`P\` path remains selectable and returns houses fail-closed.
+
+| Adapter | House request | Position checks | Max diff ° | Signs | Retrograde | Aspects | Claimed angles/houses | Required position coverage |
+|---|---:|---:|---:|---|---|---|---|---|
 ${rows.join("\n")}
 
 ## Why the reports contain 160 and 192 checks
@@ -271,8 +279,9 @@ ${rows.join("\n")}
 - Circular failed position checks for: ${circularFailedBodies}. Its maximum position difference was ${number(result.accuracy.circular.summary.max_position_diff_deg)}°.
 - Circular Placidus cusps reached a maximum difference of ${number(maximumCircularCuspDiff(result.accuracy.circular))}°, above the 0.05° gate.
 - Production ASC/MC values that are returned have a maximum difference of ${number(maximumReturnedAngleDiff(result.accuracy.production))}°. Polar angles are omitted after the Tromsø ASC failure; no correction is inferred from Swiss.
-- Production returns Chiron plus the explicitly selected True or Mean Node. Placidus houses remain omitted; Whole Sign is available only when explicitly selected and a validated ASC exists.
-- High-latitude Placidus failures return \`HOUSE_SYSTEM_UNAVAILABLE\`; neither Porphyry nor Whole Sign is enabled silently.
+- Production returns Chiron plus the selected True or Mean Node. Whole Sign is the accepted MVP default and is returned for exact inputs with a validated ASC.
+- Explicit Placidus remains selectable, returns \`HOUSES_DISABLED_ACCURACY_GAP\`, publishes no houses and never substitutes Whole Sign.
+- At \`|latitude| >= 66°\`, default Whole Sign fails closed because the required ASC/MC are not validated: angles and houses are omitted, with no polar correction or alternate house system inferred.
 
 Machine-readable fixture-level results are in \`reports/accuracy.json\`.
 `;
@@ -358,7 +367,7 @@ function decisionMarkdown(result: PocResult): string {
 
 Selected path: **${result.selected_production_path}**.
 
-The ten planets, Chiron, True Node and Mean Node are accuracy-validated, deterministic and offline at runtime. The code path uses permissive software, but the pinned JPL/Horizons Chiron vectors do not yet have dataset-specific commercial rights clearance. The decision remains conditional because of that release gate plus the Placidus and polar-angle gaps.
+The ten planets, Chiron, True Node and Mean Node are accuracy-validated, deterministic and offline at runtime. Whole Sign is the accepted MVP default, and the high-latitude fail-closed behavior is an accepted MVP limitation rather than a pending decision. The code path uses permissive software, but the pinned JPL/Horizons Chiron vectors do not yet have dataset-specific commercial rights clearance. The decision remains conditional because of that release gate, unvalidated selectable Placidus mode and AST-30 downstream verification.
 
 | Gate | Type | Result | Evidence |
 |---|---|---|---|
@@ -368,9 +377,9 @@ ${gateRows.join("\n")}
 
 ${result.capability_gaps.map((gap) => `- ${gap}`).join("\n")}
 
-## Baseline clarification
+## Accepted MVP baseline
 
-AST-9 has **not** silently switched the production default from Placidus to Whole Sign. True Node remains the default and is now returned; Mean Node remains an explicit option. Unsupported Placidus houses are recorded in warnings and \`missing_facts\`; Whole Sign is returned only after an explicit option. Adopting Whole Sign as the MVP baseline is still a product decision, not an engine fallback.
+Whole Sign (\`W\`) is the accepted production default for MVP and is returned for exact inputs when ASC is validated. This is an explicit product decision, not a runtime fallback. Placidus (\`P\`) remains a selectable future mode, but is disabled until a separate cusp/house validation passes: it returns a partial payload with \`HOUSES_DISABLED_ACCURACY_GAP\`, \`missing_facts: ["houses"]\` and no Whole Sign substitution. At \`|latitude| >= 66°\`, ASC/MC and houses are omitted fail-closed; this limitation is accepted for MVP. True Node remains the node default, while Mean Node remains explicit.
 
 ## Product decisions and implementation status
 
@@ -390,7 +399,9 @@ ${result.maintenance_risks.map((risk) => `- **${risk.dependency} — ${risk.seve
 - The general NASA science-data guidance is not treated as an automatic license for the Horizons vectors. Attribution and final legal review or written rights clarification are required before commercial release.
 - True Node comes from the Moon's instantaneous orbital plane; Mean Node comes from an independent TT polynomial. Neither is substituted for the other.
 - No hidden house-system, mean-node or approximate-time substitution is permitted.
-- Advance beyond Conditional Go only after a permissive Placidus/polar-angle implementation passes the same golden gates.
+- Placidus can be activated only after a permissive implementation passes a separate cusp and house-classification validation.
+- High-latitude output remains fail-closed for MVP; a later polar-angle implementation must pass the same golden gates before activation.
+- AST-30 Ask, Forecast, Match, aspects and Birth Chart consumers remain **NOT VERIFIED** end to end.
 `;
 }
 
@@ -425,9 +436,9 @@ The \`astro-facts-v0.2\` contract layer passes every PoC propagation check: sele
 
 - Placidus cusps do not meet the ≤ 0.05° golden threshold.
 - 100% house classification cannot be claimed without accepted cusps.
-- ASC and houses are unavailable at \`|latitude| >= 66°\` in the selected path.
+- ASC and houses are unavailable at \`|latitude| >= 66°\` in the selected path; this is an accepted fail-closed MVP limitation, not a pending product decision.
 
-## Decisions/status before Done
+## Accepted product decisions and open release gates
 
 ${result.product_decisions.map((decision) => `- **${decision.question}** ${decision.team_lead_recommendation} Status: \`${decision.status}\`.`).join("\n")}
 
@@ -457,6 +468,8 @@ async function writeReports(result: PocResult): Promise<void> {
     writeJson("poc-summary.json", {
       decision: result.decision,
       selected_production_path: result.selected_production_path,
+      default_settings: DEFAULT_SETTINGS,
+      swiss_accuracy_settings: PLACIDUS_REFERENCE_SETTINGS,
       gates: result.gates,
       capability_gaps: result.capability_gaps,
       runtime: result.runtime,
@@ -496,11 +509,11 @@ export async function runPoc(): Promise<PocResult> {
     specialPoints,
     consumerContracts
   ] = await Promise.all([
-    evaluateAdapterAccuracy(new CircularAdapter()),
-    evaluateAdapterAccuracy(new AstronomyAdapter()),
-    evaluateAdapterAccuracy(new MoonboundProductionAdapter()),
+    evaluateAdapterAccuracy(new CircularAdapter(), undefined, PLACIDUS_REFERENCE_SETTINGS),
+    evaluateAdapterAccuracy(new AstronomyAdapter(), undefined, PLACIDUS_REFERENCE_SETTINGS),
+    evaluateAdapterAccuracy(new MoonboundProductionAdapter(), undefined, PLACIDUS_REFERENCE_SETTINGS),
     evaluateAdapterAccuracy(new MoonboundProductionAdapter(), undefined, {
-      ...DEFAULT_SETTINGS,
+      ...PLACIDUS_REFERENCE_SETTINGS,
       node_mode: "mean"
     }),
     evaluateSpecialPointAccuracy(),
@@ -622,7 +635,7 @@ export async function runPoc(): Promise<PocResult> {
       name: "Silent fallback",
       hard: true,
       pass: productionAccuracy.summary.high_latitude_no_fallback,
-      detail: "High-latitude Placidus output is omitted; no alternative system is substituted"
+      detail: "The explicit Placidus reference run omits unsupported houses; no Whole Sign substitution is applied"
     },
     {
       name: "Determinism",
@@ -653,7 +666,7 @@ export async function runPoc(): Promise<PocResult> {
     name: "Full required capability coverage",
     hard: false,
     pass: fullCoverage,
-    detail: "Placidus houses and polar angles remain incomplete; True/Mean Node and Chiron now pass"
+    detail: "Selectable Placidus remains incomplete; polar angles are an accepted fail-closed MVP limitation; True/Mean Node and Chiron pass engineering validation"
   };
   const dataRightsGate: PocGate = {
     name: "Chiron external-data rights clearance",
@@ -671,41 +684,41 @@ export async function runPoc(): Promise<PocResult> {
   const decision: EngineDecision =
     !allHardPass
       ? "No-Go"
-      : fullCoverage && licenses.external_data_release_gate_pass
+      : fullCoverage && licenses.external_data_release_gate_pass && consumerContracts.ast30_gate_pass
         ? "Go"
         : "Conditional Go";
   const result: PocResult = {
     decision,
     selected_production_path:
-      "Astronomy Engine 2.1.19 for ten planets/lunar state/gravity; Moonbound True/Mean Node; offline NASA/JPL Horizons JPL#171 Chiron anchors (1900–2105); Circular 1.1.0 only for validated ASC/MC; Whole Sign remains explicit opt-in",
+      "Whole Sign (W) default for MVP; Astronomy Engine 2.1.19 for ten planets/lunar state/gravity; Moonbound True/Mean Node; offline NASA/JPL Horizons JPL#171 Chiron anchors (1900–2105); Circular 1.1.0 only for validated ASC/MC; Placidus (P) selectable but fail-closed pending separate validation",
     gates: [...hardGates, coverageGate, dataRightsGate, ast30ConsumerGate],
     capability_gaps: [
-      "Placidus cusps: Circular exceeded the 0.05° gate (up to 2.4702079°) and houses are disabled.",
-      "Polar angles: the Tromsø Circular ASC differed by about 180°; ASC/MC are omitted at |latitude| >= 66°.",
+      "Placidus option: Circular exceeded the 0.05° cusp gate (up to 2.4702079°); P remains selectable but returns HOUSES_DISABLED_ACCURACY_GAP with no houses or fallback until separate validation.",
+      "Accepted high-latitude MVP limitation: the Tromsø Circular ASC differed by about 180°; ASC/MC and houses are omitted at |latitude| >= 66°.",
       "Chiron range: the pinned offline state-vector set covers 1900-01-01 through 2105-01-01 TDB; dates outside fail closed with CHIRON_EPHEMERIS_RANGE_UNAVAILABLE.",
       "Chiron data rights: engineering provenance and attribution are pinned, but no dataset-specific commercial reuse license has been identified; final legal review or written clarification is required."
     ],
     product_decisions: [
       {
         id: "mvp-house-system",
-        status: "pending",
-        question: "Should Whole Sign replace Placidus as the MVP product baseline?",
-        current_behavior: "Placidus remains requested by default; unsupported houses are explicit missing facts. Whole Sign requires an explicit option.",
-        team_lead_recommendation: "Use Whole Sign for MVP, recorded as an intentional product decision."
+        status: "implemented",
+        question: "What house system is the MVP default?",
+        current_behavior: "Whole Sign (W) is the default. Explicit Placidus (P) remains selectable but returns partial with HOUSES_DISABLED_ACCURACY_GAP and no houses or fallback.",
+        team_lead_recommendation: "Accepted: use Whole Sign for MVP and activate Placidus only after a separate validation."
       },
       {
         id: "mvp-true-node-chiron",
         status: "implemented",
         question: "Are True Node and Chiron excluded from MVP or moved to a follow-up task?",
         current_behavior: "True Node, Mean Node and Chiron now have separate offline production implementations and pass every applicable golden check; node mode is always explicit.",
-        team_lead_recommendation: "The earlier exclusion recommendation can be revisited after code/data-provenance review; no paid engine is required."
+        team_lead_recommendation: "Engineering inclusion is accepted; Chiron commercial release remains blocked by the separate data-rights legal gate."
       },
       {
         id: "mvp-high-latitude",
-        status: "pending",
-        question: "Is the |latitude| >= 66° angles/houses limitation accepted for MVP?",
-        current_behavior: "ASC, MC and houses are omitted; no silent fallback is used.",
-        team_lead_recommendation: "Document a clear product limitation or fund a separate validated implementation."
+        status: "implemented",
+        question: "How does MVP handle |latitude| >= 66°?",
+        current_behavior: "The accepted MVP behavior is fail-closed: ASC, MC and houses are omitted and no alternate system is substituted.",
+        team_lead_recommendation: "Accepted for MVP; a future polar-angle implementation requires separate validation."
       },
       {
         id: "chiron-data-rights",

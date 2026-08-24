@@ -28,13 +28,13 @@ The `astro-facts-v0.2` contract layer passes every PoC propagation check: select
 
 - Placidus cusps do not meet the ≤ 0.05° golden threshold.
 - 100% house classification cannot be claimed without accepted cusps.
-- ASC and houses are unavailable at `|latitude| >= 66°` in the selected path.
+- ASC and houses are unavailable at `|latitude| >= 66°` in the selected path; this is an accepted fail-closed MVP limitation, not a pending product decision.
 
-## Decisions/status before Done
+## Accepted product decisions and open release gates
 
-- **Should Whole Sign replace Placidus as the MVP product baseline?** Use Whole Sign for MVP, recorded as an intentional product decision. Status: `pending`.
-- **Are True Node and Chiron excluded from MVP or moved to a follow-up task?** The earlier exclusion recommendation can be revisited after code/data-provenance review; no paid engine is required. Status: `implemented`.
-- **Is the |latitude| >= 66° angles/houses limitation accepted for MVP?** Document a clear product limitation or fund a separate validated implementation. Status: `pending`.
+- **What house system is the MVP default?** Accepted: use Whole Sign for MVP and activate Placidus only after a separate validation. Status: `implemented`.
+- **Are True Node and Chiron excluded from MVP or moved to a follow-up task?** Engineering inclusion is accepted; Chiron commercial release remains blocked by the separate data-rights legal gate. Status: `implemented`.
+- **How does MVP handle |latitude| >= 66°?** Accepted for MVP; a future polar-angle implementation requires separate validation. Status: `implemented`.
 - **May the pinned Horizons-derived Chiron anchors ship commercially?** Keep attribution and obtain final legal review or written rights clarification before release. Status: `pending`.
 
 ## Dependency posture

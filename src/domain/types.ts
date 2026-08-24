@@ -97,7 +97,7 @@ export interface CalculationSettings {
 export const DEFAULT_SETTINGS: CalculationSettings = {
   zodiac: "tropical",
   coordinate_frame: "geocentric_apparent_ecliptic_of_date",
-  house_system: "P",
+  house_system: "W",
   node_mode: "true",
   aspect_profile: "western-v0",
   special_point_orbs: DEFAULT_SPECIAL_POINT_ORBS

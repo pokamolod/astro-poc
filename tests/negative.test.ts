@@ -69,7 +69,7 @@ describe("negative gates", () => {
       timezone: "Arctic/Longyearbyen",
       latitude: 78.2232,
       longitude: 15.6469,
-      settings: DEFAULT_SETTINGS
+      settings: { ...DEFAULT_SETTINGS, house_system: "P" }
     });
     expect(result.houses).toBeUndefined();
     expect(result.warnings.map((warning) => warning.code)).toContain("HOUSE_SYSTEM_UNAVAILABLE");

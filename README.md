@@ -8,14 +8,14 @@
 - Moonbound special-points layer — отдельные True Node и Mean Node, без взаимной подстановки;
 - Chiron — 42 закреплённых heliocentric state-vector anchors NASA/JPL Horizons (`JPL#171`, `DE441`, `SB441-N16`) и короткая офлайн-интеграция Astronomy Engine;
 - `circular-natal-horoscope-js@1.1.0` — узкий заменяемый adapter только для прошедших gate ASC/MC;
-- общий код Moonbound — timezone normalization, знаки, дома (только классификация при наличии валидных cusps), аспекты, orbs, transit phase и uncertainty;
+- общий код Moonbound — timezone normalization, знаки, Whole Sign houses от валидированного ASC, house classification, аспекты, orbs, transit phase и uncertainty;
 - Swiss Ephemeris — только локальный reference, никогда не источник production payload.
 
-True Node, Mean Node и Chiron теперь проходят accuracy gate на отдельном AST‑29 наборе из 38 точных fixtures. Открытыми capability gaps остаются Placidus houses и полярные angles. Chiron намеренно ограничен закреплённым диапазоном 1900–2105; вне него возвращается `CHIRON_EPHEMERIS_RANGE_UNAVAILABLE` без подстановки. Коммерческий release Chiron anchors отдельно заблокирован до final legal review или письменного подтверждения прав.
+True Node, Mean Node и Chiron проходят accuracy gate на отдельном AST‑29 наборе из 38 точных fixtures. Whole Sign (`W`) принят как default для MVP. Placidus (`P`) сохранён как явная selectable option, но до отдельной валидации возвращает `HOUSES_DISABLED_ACCURACY_GAP` без домов и без подстановки Whole Sign. Для `|latitude| >= 66°` fail-closed отсутствие ASC/MC/houses принято как ограничение MVP. Chiron намеренно ограничен закреплённым диапазоном 1900–2105; вне него возвращается `CHIRON_EPHEMERIS_RANGE_UNAVAILABLE` без подстановки. Коммерческий release Chiron anchors отдельно заблокирован до final legal review или письменного подтверждения прав.
 
-AST-9 **не переключал baseline на Whole Sign**: по умолчанию по-прежнему запрашиваются Placidus и True Node. True Node возвращается production layer, а недоступные Placidus houses фиксируются через warnings/`missing_facts`. Mean Node и Whole Sign существуют только как явные опции.
+Default settings теперь явно запрашивают Whole Sign и True Node. Для обычного exact fixture с валидированным ASC payload содержит 12 Whole Sign houses, а `missing_facts` не содержит `houses`. Mean Node и Placidus выбираются явно. Запрос `P` остаётся `partial`/fail-closed до отдельного Placidus gate и никогда не меняется на `W` внутри runtime.
 
-Статус остаётся **«На проверке»**, не «Готово»: исходные gates точности всех Placidus cusps и 100% house classification не пройдены. Перед закрытием нужны решения по MVP house system и ограничению высоких широт; special points больше не блокируют MVP по точности, но JPL data-rights gate остаётся открытым.
+Статус остаётся **«На проверке»**, не «Готово»: исходные Placidus gates точности всех cusps и 100% house classification не пройдены. Product decisions по Whole Sign default и high-latitude fail-closed limitation уже приняты; они больше не ожидают решения. Special points не блокируют MVP по engineering accuracy, но JPL data-rights gate требует legal review, а AST‑30 downstream consumers остаются **NOT VERIFIED**.
 
 ## Зафиксированная среда
 
@@ -178,7 +178,8 @@ Default conventions:
 - tropical;
 - geocentric apparent longitude;
 - true ecliptic of date;
-- Placidus requested by default, Whole Sign только явной опцией;
+- Whole Sign (`W`) requested by default;
+- Placidus (`P`) — явная selectable option, fail-closed с `HOUSES_DISABLED_ACCURACY_GAP` до отдельной валидации;
 - True Node requested by default, Mean Node только явной опцией;
 - `western-v0`: conjunction/opposition/trine 8°, square 7°, sextile 6°.
 - для Chiron/True Node/Mean Node отдельные настраиваемые defaults: conjunction/opposition 5°, trine/square 4°, sextile 3°; применённые значения сохраняются в `settings.special_point_orbs`.
@@ -206,7 +207,7 @@ Accuracy gates:
 
 Performance gate: 100 warm engine-only runs, P95 ≤ `200 ms`. Reference CLI, file I/O, geocoding и network исключены.
 
-Negative gates покрывают invalid zone/coordinates, DST gap, overlap без disambiguation, отсутствующий Swiss reference, отсутствие True Node у Circular, Chiron вне pinned range, high-latitude Placidus failure и engine exception.
+Negative gates покрывают invalid zone/coordinates, DST gap, overlap без disambiguation, отсутствующий Swiss reference, отсутствие True Node у Circular, Chiron вне pinned range, explicit Placidus fail-closed, high-latitude Whole Sign без неверных ASC/MC/houses, отсутствие silent fallback и engine exception.
 
 ## Результаты текущего frozen run
 
@@ -217,9 +218,9 @@ Negative gates покрывают invalid zone/coordinates, DST gap, overlap б�
 - Union across True/Mean runs: `208` unique body/fixture checks (`192 + 192 - 176` shared planet+Chiron checks).
 - Dedicated AST‑29: `114/114` across 38 fixtures. True Node max diff `0.003367°`; Mean Node `0.004976°`; Chiron `0.000175°`; sign and retrograde classification `38/38` for each.
 - Determinism: `100` runs, `1` canonical hash.
-- Warm P95: `24.0934 ms` на текущем frozen run (gate `≤200 ms`).
+- Warm P95: `19.6466 ms` на текущем frozen run (gate `≤200 ms`).
 - Dependency audit: `73` packages, `0` review, `0` prohibited.
-- Tests: `33/33`.
+- Tests: `35/35`.
 
 Почему встречаются `160` и `192`, а не `200`: point-longitude golden AST‑9 применяется к 16 из 20 natal fixtures. Два DST-gap fixture намеренно не имеют валидного UTC instant, ещё два unknown-time fixture дают диапазоны за сутки, а не единственную longitude. Поэтому Astronomy planet-only denominator — `16 × 10 = 160`, а один production run — `16 × 12 = 192`, потому что контракт выбирает ровно один Node. True и Mean запускаются отдельно; их объединение даёт 13 уникальных bodies и `208` уникальных checks: `192 + 192 - (16 × 11 общих planets+Chiron)`. Все 20 natal fixtures при этом проходят schema/edge-case suite.
 
@@ -239,11 +240,13 @@ Negative gates покрывают invalid zone/coordinates, DST gap, overlap б�
 
 ## Почему не Go
 
-- Circular Placidus cusps расходятся до `2.4702079°`;
-- Circular ASC для Tromsø расходится примерно на `180°`;
+- selectable Placidus пока отключён: Circular cusps расходятся до `2.4702079°`, а отдельная permissive реализация ещё не прошла gate;
+- принятое MVP-ограничение высоких широт остаётся fail-closed: Circular ASC для Tromsø расходится примерно на `180°`, поэтому при `|latitude| >= 66°` ASC/MC/houses не публикуются;
+- Chiron anchors не имеют подтверждённого dataset-specific commercial release clearance и требуют финального legal review или письменного подтверждения прав;
+- AST‑30 Ask, Forecast, Match, aspects и Birth Chart consumers остаются **NOT VERIFIED** end to end;
 - Circular имеет отдельный maintenance-риск: версия `1.1.0` использует legacy stack `moment`, `moment-timezone` и `tz-lookup`; permissive license не доказывает активную поддержку.
 
-Production adapter публикует только прошедшие accuracy gates факты. True/Mean Node и Chiron этот gate теперь прошли. Для перехода к `Go` остаются permissive implementation Placidus houses/полярных angles, data-rights clearance Chiron anchors и end-to-end AST‑30 review в основном приложении. Hosted astrology API не считается fallback без доказательств coverage, privacy, cost, version pinning, reproducibility и licensing.
+Production adapter публикует только прошедшие accuracy gates факты. True/Mean Node и Chiron прошли engineering gate; это не является commercial rights clearance для Chiron data. Whole Sign — рабочий default MVP, Placidus — последующий переключаемый режим. Для перехода к `Go` остаются отдельная permissive Placidus validation, Chiron data-rights clearance и end-to-end AST‑30 review в основном приложении. Hosted astrology API не считается fallback без доказательств coverage, privacy, cost, version pinning, reproducibility и licensing.
 
 JPL здесь не hosted runtime fallback: Horizons использован только как источник закреплённых Chiron state vectors. Расчёты выполняются локально и воспроизводимо.
 

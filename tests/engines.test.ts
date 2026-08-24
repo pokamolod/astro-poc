@@ -35,17 +35,53 @@ describe("engine adapters", () => {
     assertAstroFacts(facts);
   });
 
-  it("enables Whole Sign only when explicitly requested", async () => {
+  it("uses Whole Sign houses for a normal exact fixture by default", async () => {
+    const fixtures = await loadNatalFixtures();
+    const normal = fixtures.fixtures.find((fixture) => fixture.id === "normal-kyiv");
+    expect(normal).toBeDefined();
+    const facts = await new AstrologyService(new MoonboundProductionAdapter()).calculateNatal(normal!.input);
+    expect(DEFAULT_SETTINGS.house_system).toBe("W");
+    expect(facts.settings.house_system).toBe("W");
+    expect(facts.status).toBe("complete");
+    expect(facts.houses).toHaveLength(12);
+    expect(facts.positions.every((position) => position.house !== null)).toBe(true);
+    expect(facts.missing_facts).not.toContain("houses");
+    expect(facts.warnings.map((warning) => warning.code)).not.toContain("HOUSES_DISABLED_ACCURACY_GAP");
+    assertAstroFacts(facts);
+  });
+
+  it("keeps explicit Placidus selectable but partial and fail-closed", async () => {
     const fixtures = await loadNatalFixtures();
     const normal = fixtures.fixtures.find((fixture) => fixture.id === "normal-kyiv");
     expect(normal).toBeDefined();
     const facts = await new AstrologyService(new MoonboundProductionAdapter()).calculateNatal(normal!.input, {
       ...DEFAULT_SETTINGS,
-      house_system: "W",
-      node_mode: "mean"
+      house_system: "P"
     });
-    expect(facts.houses).toHaveLength(12);
-    expect(facts.missing_facts).not.toContain("houses");
+    expect(facts.settings.house_system).toBe("P");
+    expect(facts.status).toBe("partial");
+    expect(facts.houses).toBeUndefined();
+    expect(facts.positions.every((position) => position.house === null)).toBe(true);
+    expect(facts.missing_facts).toContain("houses");
+    expect(facts.warnings.map((warning) => warning.code)).toContain("HOUSES_DISABLED_ACCURACY_GAP");
+    expect(facts.warnings.map((warning) => warning.code)).not.toContain("WHOLE_SIGN_UNAVAILABLE");
+    assertAstroFacts(facts);
+  });
+
+  it("fails high-latitude Whole Sign closed without publishing polar angles or houses", async () => {
+    const fixtures = await loadNatalFixtures();
+    const polar = fixtures.fixtures.find((fixture) => fixture.id === "high-latitude-longyearbyen");
+    expect(polar).toBeDefined();
+    const facts = await new AstrologyService(new MoonboundProductionAdapter()).calculateNatal(polar!.input);
+    expect(facts.settings.house_system).toBe("W");
+    expect(facts.status).toBe("partial");
+    expect(facts.angles).toBeUndefined();
+    expect(facts.houses).toBeUndefined();
+    expect(facts.positions.every((position) => position.house === null)).toBe(true);
+    expect(facts.missing_facts).toEqual(expect.arrayContaining(["angles", "houses"]));
+    expect(facts.warnings.map((warning) => warning.code)).toEqual(
+      expect.arrayContaining(["ANGLES_DISABLED_ACCURACY_GAP", "WHOLE_SIGN_UNAVAILABLE"])
+    );
     expect(facts.warnings.map((warning) => warning.code)).not.toContain("HOUSES_DISABLED_ACCURACY_GAP");
     assertAstroFacts(facts);
   });
