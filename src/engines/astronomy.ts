@@ -49,6 +49,10 @@ export class AstronomyAdapter implements AstroEngineAdapter {
   readonly id = "astronomy-engine";
   readonly version = "2.1.19";
   readonly ephemerisSource = "Astronomy Engine VSOP/ELP model";
+  readonly dataVersions = {
+    astronomy_engine: "2.1.19",
+    planetary_model: "VSOP/ELP bundled with astronomy-engine@2.1.19"
+  } as const;
   readonly capabilities: EngineCapabilities = {
     positions: BODY_MAP.map(([id]) => id),
     angles: false,

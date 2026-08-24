@@ -163,6 +163,7 @@ export interface EngineMetadata {
   name: string;
   version: string;
   ephemeris_source: string;
+  data_versions: Record<string, string>;
   runtime: {
     node: string;
     icu: string;
@@ -224,6 +225,7 @@ export interface AstroEngineAdapter {
   readonly id: string;
   readonly version: string;
   readonly ephemerisSource: string;
+  readonly dataVersions: Readonly<Record<string, string>>;
   readonly capabilities: EngineCapabilities;
   calculate(request: EngineRequest): Promise<RawChart>;
 }

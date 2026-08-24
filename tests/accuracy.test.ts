@@ -20,10 +20,12 @@ describe("Swiss golden accuracy gates", () => {
     expect(report.summary.available_accuracy_gate_pass).toBe(true);
   });
 
-  it("accepts only available composite facts and keeps full coverage conditional", async () => {
+  it("accepts all required point positions while house coverage stays conditional", async () => {
     const report = await evaluateAdapterAccuracy(new MoonboundProductionAdapter());
     expect(report.summary.available_accuracy_gate_pass).toBe(true);
-    expect(report.summary.required_coverage_gate_pass).toBe(false);
+    expect(report.summary.available_position_checks).toBe(16 * 12);
+    expect(report.summary.available_position_passed).toBe(16 * 12);
+    expect(report.summary.required_coverage_gate_pass).toBe(true);
     expect(report.summary.angle_coverage_pass).toBe(false);
   });
 });

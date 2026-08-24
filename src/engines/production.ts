@@ -5,9 +5,12 @@ import type {
   RawChart,
   StructuredWarning
 } from "../domain/types.js";
+import { CHIRON_DATA_PROVENANCE } from "../data/chiron-jpl171.js";
 import { wholeSignHouses } from "../domain/math.js";
 import { AstronomyAdapter } from "./astronomy.js";
+import { ChironEphemerisRangeError, chironPosition } from "./chiron.js";
 import { CircularAdapter } from "./circular.js";
+import { meanNodePosition, trueNodePosition } from "./lunar-node.js";
 
 function warning(
   code: string,
@@ -20,14 +23,22 @@ function warning(
 
 /**
  * Evaluated Conditional-Go path. Swiss reference data is never read here:
- * Astronomy Engine owns the ten validated planetary positions; Circular is
- * limited to its validated ASC/MC and optional Mean Node capabilities.
+ * Astronomy Engine owns the ten validated planetary positions. Moonbound adds
+ * independently validated lunar nodes and a pinned offline JPL Chiron model;
+ * Circular is restricted to its validated ASC/MC capability.
  */
 export class MoonboundProductionAdapter implements AstroEngineAdapter {
-  readonly id = "moonbound-conditional-v0.1";
-  readonly version = "0.1.0";
+  readonly id = "moonbound-conditional-v0.2";
+  readonly version = "0.2.0";
   readonly ephemerisSource =
-    "Astronomy Engine 2.1.19 (planets) + CircularNatalHoroscopeJS 1.1.0 (ASC/MC, Mean Node)";
+    "Astronomy Engine 2.1.19 (planets, lunar state, gravity) + pinned NASA/JPL Horizons JPL#171 Chiron anchors + CircularNatalHoroscopeJS 1.1.0 (ASC/MC only)";
+  readonly dataVersions = {
+    astronomy_engine: "2.1.19",
+    lunar_nodes: "moonbound-lunar-nodes-v0.1",
+    chiron_orbit: `${CHIRON_DATA_PROVENANCE.target_solution}/${CHIRON_DATA_PROVENANCE.planetary_ephemeris}/${CHIRON_DATA_PROVENANCE.small_perturbers}`,
+    chiron_anchors_sha256: CHIRON_DATA_PROVENANCE.canonical_anchors_sha256,
+    circular_angles: "circular-natal-horoscope-js@1.1.0"
+  } as const;
   readonly capabilities: EngineCapabilities = {
     positions: [
       "sun",
@@ -40,13 +51,15 @@ export class MoonboundProductionAdapter implements AstroEngineAdapter {
       "uranus",
       "neptune",
       "pluto",
+      "chiron",
+      "true_node",
       "mean_node"
     ],
     angles: true,
     houses: ["W"],
-    true_node: false,
+    true_node: true,
     mean_node: true,
-    chiron: false
+    chiron: true
   };
 
   readonly #astronomy = new AstronomyAdapter();
@@ -61,7 +74,7 @@ export class MoonboundProductionAdapter implements AstroEngineAdapter {
       return {
         status: "failed",
         positions: [],
-        missing_facts: ["positions", "angles", "houses", "chiron", "true_node"],
+        missing_facts: ["positions", "angles", "houses", "chiron", request.settings.node_mode === "true" ? "true_node" : "mean_node"],
         warnings: [
           warning(
             "PRODUCTION_PATH_CONDITIONAL",
@@ -74,39 +87,32 @@ export class MoonboundProductionAdapter implements AstroEngineAdapter {
       };
     }
 
-    const positions = [...astronomy.positions];
-    const missingFacts = ["chiron"];
+    const date = new Date(request.instant_utc);
+    const positions = [
+      ...astronomy.positions,
+      request.settings.node_mode === "true" ? trueNodePosition(date) : meanNodePosition(date)
+    ];
+    const missingFacts: string[] = [];
     const warnings: StructuredWarning[] = [
       warning(
         "PRODUCTION_PATH_CONDITIONAL",
-        "Astronomy Engine owns planets; Circular is restricted to validated ASC/MC and optional Mean Node.",
+        "Astronomy Engine owns planets and lunar state; Moonbound owns node classification and offline JPL-seeded Chiron propagation; Circular is restricted to validated ASC/MC.",
         ["engine"],
         "info"
-      ),
-      warning(
-        "CHIRON_DISABLED_ACCURACY_GAP",
-        "Circular Chiron exceeded the 0.01° gate; Chiron is omitted and no Swiss value is used in production.",
-        ["positions.chiron"]
       )
     ];
 
-    if (request.settings.node_mode === "mean") {
-      const meanNode = circular.positions.find((position) => position.id === "mean_node");
-      if (meanNode === undefined) {
-        missingFacts.push("mean_node");
-        warnings.push(
-          warning("MEAN_NODE_UNAVAILABLE", "Circular did not return Mean Node.", ["positions.mean_node"])
-        );
-      } else {
-        positions.push(meanNode);
-      }
-    } else {
-      missingFacts.push("true_node");
+    try {
+      positions.push(chironPosition(date));
+    } catch (error) {
+      missingFacts.push("chiron");
       warnings.push(
         warning(
-          "TRUE_NODE_UNSUPPORTED",
-          "No accuracy-validated permissive True Node implementation is available.",
-          ["positions.true_node"]
+          error instanceof ChironEphemerisRangeError
+            ? error.code
+            : "CHIRON_CALCULATION_ERROR",
+          error instanceof Error ? error.message : String(error),
+          ["positions.chiron"]
         )
       );
     }

@@ -15,6 +15,7 @@
     "test:watch": "vitest",
     "setup:reference": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-swetest.ps1",
     "generate:golden": "tsx src/reference/generate-golden.ts",
+    "verify:chiron-source": "tsx src/reference/verify-chiron-horizons.ts",
     "diagnose:accuracy": "tsx src/evaluation/diagnose-accuracy.ts",
     "poc": "tsx src/cli.ts poc",
     "facts": "tsx src/cli.ts facts",

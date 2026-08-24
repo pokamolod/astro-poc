@@ -168,6 +168,7 @@ export class AstrologyService {
       name: this.engine.id,
       version: this.engine.version,
       ephemeris_source: this.engine.ephemerisSource,
+      data_versions: { ...this.engine.dataVersions },
       runtime: runtimeMetadata()
     };
   }

@@ -32,6 +32,17 @@ export interface LicenseAuditReport {
     production_use: false;
     isolated_under_ignored_local_directory: true;
   };
+  external_data: Array<{
+    name: string;
+    version: string;
+    provider: string;
+    scope: "production-data";
+    assessment: "allowed-with-attribution";
+    runtime_network_use: false;
+    basis: string;
+    attribution: string;
+    source_urls: string[];
+  }>;
   production_gate_pass: boolean;
 }
 
@@ -147,6 +158,25 @@ export async function runLicenseAudit(): Promise<LicenseAuditReport> {
     review: inventory.filter((item) => item.assessment === "review").length,
     prohibited: inventory.filter((item) => item.assessment === "prohibited").length
   };
+  const externalData: LicenseAuditReport["external_data"] = [
+    {
+      name: "2060 Chiron state-vector anchors",
+      version: "Horizons API 1.2 / JPL#171 / DE441 / SB441-N16",
+      provider: "NASA/JPL Solar System Dynamics",
+      scope: "production-data",
+      assessment: "allowed-with-attribution",
+      runtime_network_use: false,
+      basis:
+        "Pinned numeric scientific data returned without a restrictive notice. NASA's scientific-data guidance defaults unrestricted NASA-led data to CC0; the JPL API fair-use requirements (sequential requests and version checks) were followed.",
+      attribution: "Chiron state vectors computed by NASA/JPL Horizons; target solution JPL#171, DE441.",
+      source_urls: [
+        "https://ssd.jpl.nasa.gov/api/horizons.api",
+        "https://ssd-api.jpl.nasa.gov/doc/horizons.html",
+        "https://ssd-api.jpl.nasa.gov/",
+        "https://science.data.nasa.gov/about/license"
+      ]
+    }
+  ];
   return {
     packages: inventory,
     summary,
@@ -156,6 +186,7 @@ export async function runLicenseAudit(): Promise<LicenseAuditReport> {
       production_use: false,
       isolated_under_ignored_local_directory: true
     },
+    external_data: externalData,
     production_gate_pass: summary.review === 0 && summary.prohibited === 0
   };
 }

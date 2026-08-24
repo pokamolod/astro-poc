@@ -6,6 +6,7 @@ import { normalizeBirthInput } from "../src/domain/time.js";
 import { DEFAULT_SETTINGS } from "../src/domain/types.js";
 import type { AstroEngineAdapter, BirthInput, EngineCapabilities } from "../src/domain/types.js";
 import { CircularAdapter } from "../src/engines/circular.js";
+import { MoonboundProductionAdapter } from "../src/engines/production.js";
 import { SwetestReference } from "../src/reference/swetest.js";
 import { AstrologyService } from "../src/service.js";
 
@@ -47,6 +48,21 @@ describe("negative gates", () => {
     expect(result.warnings.map((warning) => warning.code)).toContain("TRUE_NODE_UNSUPPORTED");
   });
 
+  it("fails Chiron closed outside the pinned JPL ephemeris range", async () => {
+    const result = await new MoonboundProductionAdapter().calculate({
+      instant_utc: "1890-01-01T12:00:00Z",
+      timezone: "UTC",
+      latitude: 0,
+      longitude: 0,
+      settings: DEFAULT_SETTINGS
+    });
+    expect(result.positions.some((position) => position.id === "chiron")).toBe(false);
+    expect(result.missing_facts).toContain("chiron");
+    expect(result.warnings.map((warning) => warning.code)).toContain(
+      "CHIRON_EPHEMERIS_RANGE_UNAVAILABLE"
+    );
+  });
+
   it("returns HOUSE_SYSTEM_UNAVAILABLE without a high-latitude fallback", async () => {
     const result = await new CircularAdapter().calculate({
       instant_utc: "2024-06-21T12:00:00Z",
@@ -64,6 +80,7 @@ describe("negative gates", () => {
       readonly id = "throwing-test-adapter";
       readonly version = "0";
       readonly ephemerisSource = "none";
+      readonly dataVersions = { synthetic: "0" } as const;
       readonly capabilities: EngineCapabilities = {
         positions: [],
         angles: false,

@@ -1,6 +1,6 @@
 {
   "decision": "Conditional Go",
-  "selected_production_path": "Astronomy Engine 2.1.19 for ten planets; Circular 1.1.0 only for validated ASC/MC and explicit Mean Node; Whole Sign is explicit opt-in only, not the AST-9 default",
+  "selected_production_path": "Astronomy Engine 2.1.19 for ten planets/lunar state/gravity; Moonbound True/Mean Node; offline NASA/JPL Horizons JPL#171 Chiron anchors (1900–2105); Circular 1.1.0 only for validated ASC/MC; Whole Sign remains explicit opt-in",
   "gates": [
     {
       "name": "Pinned runtime",
@@ -21,10 +21,22 @@
       "detail": "v2.10.3final; SHA-256 c44d29554927ad1ba44196b5b274904f012dacaa3b4797f7f4ae6a48618fc1c5"
     },
     {
+      "name": "Pinned Chiron data integrity",
+      "hard": true,
+      "pass": true,
+      "detail": "42 sorted anchors; SHA-256 456c46dfbb47bfd0eeddc636e134708d17c6c9484ac32e79f4d668b2da078c44"
+    },
+    {
       "name": "Selected-path available accuracy",
       "hard": true,
       "pass": true,
-      "detail": "160/160 positions (16 exact-point fixtures × 10 bodies); max 0.004792°"
+      "detail": "192/192 positions (16 exact-point fixtures × 12 bodies); max 0.004792°"
+    },
+    {
+      "name": "Alternate Mean Node accuracy",
+      "hard": true,
+      "pass": true,
+      "detail": "16/16 Mean Node checks; max 0.004754°"
     },
     {
       "name": "Silent fallback",
@@ -42,26 +54,25 @@
       "name": "Warm performance",
       "hard": true,
       "pass": true,
-      "detail": "P95 16.8423 ms ≤ 200 ms"
+      "detail": "P95 29.0756 ms ≤ 200 ms"
     },
     {
       "name": "Production dependency licenses",
       "hard": true,
       "pass": true,
-      "detail": "73 allowed; 0 review; 0 prohibited"
+      "detail": "73 allowed packages; 0 review; 0 prohibited; 1 attributed external dataset"
     },
     {
       "name": "Full required capability coverage",
       "hard": false,
       "pass": false,
-      "detail": "True Node, Chiron, Placidus houses and polar angles remain incomplete"
+      "detail": "Placidus houses and polar angles remain incomplete; True/Mean Node and Chiron now pass"
     }
   ],
   "capability_gaps": [
-    "True Node: no permissive accuracy-validated implementation; Mean Node is not substituted.",
-    "Chiron: Circular differed from Swiss by up to 2.4741025° and is disabled.",
     "Placidus cusps: Circular exceeded the 0.05° gate (up to 2.4702079°) and houses are disabled.",
-    "Polar angles: the Tromsø Circular ASC differed by about 180°; ASC/MC are omitted at |latitude| >= 66°."
+    "Polar angles: the Tromsø Circular ASC differed by about 180°; ASC/MC are omitted at |latitude| >= 66°.",
+    "Chiron range: the pinned offline state-vector set covers 1900-01-01 through 2105-01-01 TDB; dates outside fail closed with CHIRON_EPHEMERIS_RANGE_UNAVAILABLE."
   ],
   "runtime": {
     "expected": {
@@ -124,7 +135,10 @@
     ],
     "astronomy_bodies_per_fixture": 10,
     "expected_astronomy_position_checks": 160,
-    "actual_astronomy_position_checks": 160
+    "actual_astronomy_position_checks": 160,
+    "production_bodies_per_fixture": 12,
+    "expected_production_position_checks": 192,
+    "actual_production_position_checks": 192
   },
   "product_decisions": [
     {
@@ -136,10 +150,10 @@
     },
     {
       "id": "mvp-true-node-chiron",
-      "status": "pending",
+      "status": "implemented",
       "question": "Are True Node and Chiron excluded from MVP or moved to a follow-up task?",
-      "current_behavior": "Both are omitted with warnings and missing_facts; Mean Node is never substituted for True Node.",
-      "team_lead_recommendation": "Exclude both from the first version and create follow-up scope if needed."
+      "current_behavior": "True Node, Mean Node and Chiron now have separate offline production implementations and pass every applicable golden check; node mode is always explicit.",
+      "team_lead_recommendation": "The earlier exclusion recommendation can be revisited after code/data-provenance review; no paid engine is required."
     },
     {
       "id": "mvp-high-latitude",
@@ -154,13 +168,13 @@
       "dependency": "circular-natal-horoscope-js@1.1.0",
       "severity": "high",
       "evidence": "The package declares a legacy CommonJS-era stack (moment ^2.24.0, moment-timezone ^0.5.26, tz-lookup ^6.1.24; the lockfile resolves 2.30.1, 0.5.48 and 6.1.25). A permissive Unlicense result is not evidence of active maintenance.",
-      "mitigation": "Keep Circular isolated behind a narrow adapter, do not use it for planets/houses, and replace or revalidate it before broad production use."
+      "mitigation": "Keep Circular isolated behind a narrow ASC/MC adapter, do not use it for planets/nodes/Chiron/houses, and replace or revalidate it before broad production use."
     }
   ],
   "determinism": {
     "runs": 100,
     "unique_hashes": 1,
-    "canonical_sha256": "9f2985ad952b50c199848cce9ca4843209c734e82d74a9319e132e9089eb983c",
+    "canonical_sha256": "5deed05388c7b0f2b471622a471a6df6c1320fa4ce5fb878984e99531ffac440",
     "pass": true
   },
   "reference": {
@@ -168,5 +182,12 @@
     "binary_sha256": "c44d29554927ad1ba44196b5b274904f012dacaa3b4797f7f4ae6a48618fc1c5",
     "verified": true,
     "production_use": false
+  },
+  "chiron_data": {
+    "anchors": 42,
+    "sorted": true,
+    "expected_sha256": "456c46dfbb47bfd0eeddc636e134708d17c6c9484ac32e79f4d668b2da078c44",
+    "actual_sha256": "456c46dfbb47bfd0eeddc636e134708d17c6c9484ac32e79f4d668b2da078c44",
+    "pass": true
   }
 }

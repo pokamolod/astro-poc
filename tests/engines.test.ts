@@ -49,4 +49,29 @@ describe("engine adapters", () => {
     expect(facts.warnings.map((warning) => warning.code)).not.toContain("HOUSES_DISABLED_ACCURACY_GAP");
     assertAstroFacts(facts);
   });
+
+  it("returns Chiron and only the explicitly selected lunar node", async () => {
+    const adapter = new MoonboundProductionAdapter();
+    const baseRequest = {
+      instant_utc: "1990-05-17T10:35:00Z",
+      timezone: "UTC",
+      latitude: 50.4501,
+      longitude: 30.5234,
+      settings: DEFAULT_SETTINGS
+    } as const;
+
+    const trueNode = await adapter.calculate(baseRequest);
+    expect(trueNode.positions.map((position) => position.id)).toContain("chiron");
+    expect(trueNode.positions.map((position) => position.id)).toContain("true_node");
+    expect(trueNode.positions.map((position) => position.id)).not.toContain("mean_node");
+    expect(trueNode.missing_facts).not.toContain("chiron");
+    expect(trueNode.missing_facts).not.toContain("true_node");
+
+    const meanNode = await adapter.calculate({
+      ...baseRequest,
+      settings: { ...DEFAULT_SETTINGS, node_mode: "mean" }
+    });
+    expect(meanNode.positions.map((position) => position.id)).toContain("mean_node");
+    expect(meanNode.positions.map((position) => position.id)).not.toContain("true_node");
+  });
 });

@@ -8,6 +8,7 @@ import type {
   Angles,
   AstroEngineAdapter,
   BodyId,
+  CalculationSettings,
   ExactPosition,
   HouseCusp,
   RawPosition
@@ -16,7 +17,7 @@ import type {
 export const POSITION_THRESHOLD_DEG = 0.01;
 export const ANGLE_HOUSE_THRESHOLD_DEG = 0.05;
 
-const REQUIRED_DEFAULT_BODIES: readonly BodyId[] = [
+const REQUIRED_BASE_BODIES: readonly BodyId[] = [
   "sun",
   "moon",
   "mercury",
@@ -27,8 +28,7 @@ const REQUIRED_DEFAULT_BODIES: readonly BodyId[] = [
   "uranus",
   "neptune",
   "pluto",
-  "chiron",
-  "true_node"
+  "chiron"
 ];
 
 export interface GoldenFixture {
@@ -108,8 +108,10 @@ export interface AdapterAccuracyReport {
     id: string;
     version: string;
     ephemeris_source: string;
+    data_versions: Readonly<Record<string, string>>;
     capabilities: AstroEngineAdapter["capabilities"];
   };
+  settings: CalculationSettings;
   reference: GoldenDataset["reference"];
   thresholds: {
     positions_deg: number;
@@ -163,9 +165,14 @@ function maxOrNull(values: number[]): number | null {
 
 export async function evaluateAdapterAccuracy(
   adapter: AstroEngineAdapter,
-  golden?: GoldenDataset
+  golden?: GoldenDataset,
+  settings: CalculationSettings = DEFAULT_SETTINGS
 ): Promise<AdapterAccuracyReport> {
   const dataset = golden ?? (await loadGoldenDataset());
+  const requiredBodies: readonly BodyId[] = [
+    ...REQUIRED_BASE_BODIES,
+    settings.node_mode === "true" ? "true_node" : "mean_node"
+  ];
   const fixtures: FixtureAccuracy[] = [];
 
   for (const expected of dataset.fixtures) {
@@ -174,11 +181,11 @@ export async function evaluateAdapterAccuracy(
       timezone: "UTC",
       latitude: expected.latitude,
       longitude: expected.longitude,
-      settings: DEFAULT_SETTINGS
+      settings
     });
     const actualByBody = new Map(actual.positions.map((position) => [position.id, position]));
     const expectedByBody = new Map(expected.positions.map((position) => [position.id, position]));
-    const positionChecks: PositionAccuracyCheck[] = REQUIRED_DEFAULT_BODIES.map((body) => {
+    const positionChecks: PositionAccuracyCheck[] = requiredBodies.map((body) => {
       const actualPosition = actualByBody.get(body);
       const expectedPosition = expectedByBody.get(body);
       const available = actualPosition !== undefined && expectedPosition !== undefined;
@@ -203,7 +210,7 @@ export async function evaluateAdapterAccuracy(
     const commonActual = actual.positions.filter((position) => expectedByBody.has(position.id));
     const commonExpected = expected.positions.filter((position) => commonBodies.has(position.id));
     const extraChecks: PositionAccuracyCheck[] = commonActual
-      .filter((position) => !REQUIRED_DEFAULT_BODIES.includes(position.id))
+      .filter((position) => !requiredBodies.includes(position.id))
       .map((actualPosition) => {
         const expectedPosition = expectedByBody.get(actualPosition.id);
         const diff =
@@ -271,7 +278,7 @@ export async function evaluateAdapterAccuracy(
       high_latitude_no_fallback:
         expected.houses !== undefined ||
         (actual.houses === undefined &&
-          (!adapter.capabilities.houses.includes(DEFAULT_SETTINGS.house_system) ||
+          (!adapter.capabilities.houses.includes(settings.house_system) ||
             actual.warnings.some((warning) => warning.code === "HOUSE_SYSTEM_UNAVAILABLE"))),
       warnings: actual.warnings.map((warning) => warning.code),
       errors: actual.errors.map((error) => error.code)
@@ -282,7 +289,7 @@ export async function evaluateAdapterAccuracy(
   const availableChecks = allChecks.filter((check) => check.available);
   const requiredChecks = allChecks.filter((check) => check.required);
   const anglesClaimed = adapter.capabilities.angles;
-  const housesClaimed = adapter.capabilities.houses.includes(DEFAULT_SETTINGS.house_system);
+  const housesClaimed = adapter.capabilities.houses.includes(settings.house_system);
   const angleHouseClaimed = anglesClaimed || housesClaimed;
   const angleHousePass =
     !angleHouseClaimed
@@ -323,8 +330,10 @@ export async function evaluateAdapterAccuracy(
       id: adapter.id,
       version: adapter.version,
       ephemeris_source: adapter.ephemerisSource,
+      data_versions: adapter.dataVersions,
       capabilities: adapter.capabilities
     },
+    settings,
     reference: dataset.reference,
     thresholds: {
       positions_deg: POSITION_THRESHOLD_DEG,

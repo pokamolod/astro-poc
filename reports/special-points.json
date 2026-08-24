@@ -1,0 +1,64 @@
+{
+  "reference": {
+    "version": "v2.10.3final",
+    "binary_sha256": "c44d29554927ad1ba44196b5b274904f012dacaa3b4797f7f4ae6a48618fc1c5",
+    "verified": true,
+    "production_use": false
+  },
+  "threshold_deg": 0.01,
+  "true_node": {
+    "definition": "Osculating ascending node of the instantaneous geocentric lunar orbit on the true ecliptic of date.",
+    "implementation": "Cross product of Astronomy Engine GeoMoonState position/velocity after EQJ→ECT rotation.",
+    "checks": 16,
+    "passed": 16,
+    "max_longitude_diff_deg": 0.0024021428981768622,
+    "sign_matches": 16,
+    "retrograde_matches": 16
+  },
+  "mean_node": {
+    "definition": "Mean longitude of the lunar ascending node; short-period oscillations are intentionally averaged out.",
+    "implementation": "Independent TT/J2000 polynomial; never substituted for True Node.",
+    "checks": 16,
+    "passed": 16,
+    "max_longitude_diff_deg": 0.004754311365104513,
+    "sign_matches": 16,
+    "retrograde_matches": 16
+  },
+  "chiron": {
+    "definition": "Geocentric apparent longitude on the true ecliptic of date.",
+    "implementation": "Nearest pinned heliocentric JPL anchor + Astronomy Engine GravitySimulator in ≤5-day steps + light-time/aberration correction.",
+    "runtime_network_use": false,
+    "supported_jd_tdb": {
+      "start": 2415020.5,
+      "end": 2489895.5
+    },
+    "provenance": {
+      "provider": "NASA/JPL Horizons API",
+      "api_version": "1.2",
+      "target": "2060 Chiron (1977 UB)",
+      "target_solution": "JPL#171",
+      "center": "Sun (500@10)",
+      "planetary_ephemeris": "DE441",
+      "small_perturbers": "SB441-N16",
+      "frame": "ICRF",
+      "units": "AU-D",
+      "vector_correction": "NONE",
+      "anchors": 42,
+      "canonical_anchors_sha256": "456c46dfbb47bfd0eeddc636e134708d17c6c9484ac32e79f4d668b2da078c44",
+      "generated_date": "2026-08-24",
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api"
+    },
+    "integrity": {
+      "anchors": 42,
+      "sorted": true,
+      "expected_sha256": "456c46dfbb47bfd0eeddc636e134708d17c6c9484ac32e79f4d668b2da078c44",
+      "actual_sha256": "456c46dfbb47bfd0eeddc636e134708d17c6c9484ac32e79f4d668b2da078c44",
+      "pass": true
+    },
+    "checks": 16,
+    "passed": 16,
+    "max_longitude_diff_deg": 0.00007985553440903459,
+    "sign_matches": 16,
+    "retrograde_matches": 16
+  }
+}

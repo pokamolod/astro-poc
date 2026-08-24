@@ -29,6 +29,7 @@ const includedEntries = [
   "pnpm-lock.yaml",
   "pnpm-workspace.yaml",
   "README.md",
+  "THIRD_PARTY_DATA.md",
   "tsconfig.json",
   "vitest.config.ts",
   ".node-version",

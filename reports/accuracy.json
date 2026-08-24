@@ -22,13 +22,20 @@
     ],
     "astronomy_bodies_per_fixture": 10,
     "expected_astronomy_position_checks": 160,
-    "actual_astronomy_position_checks": 160
+    "actual_astronomy_position_checks": 160,
+    "production_bodies_per_fixture": 12,
+    "expected_production_position_checks": 192,
+    "actual_production_position_checks": 192
   },
   "circular": {
     "adapter": {
       "id": "circular-natal-horoscope-js",
       "version": "1.1.0",
       "ephemeris_source": "bundled ephemeris-1.2.1 / Moshier",
+      "data_versions": {
+        "circular_natal_horoscope_js": "1.1.0",
+        "ephemeris": "ephemeris-1.2.1/Moshier"
+      },
       "capabilities": {
         "positions": [
           "sun",
@@ -53,6 +60,13 @@
         "mean_node": true,
         "chiron": true
       }
+    },
+    "settings": {
+      "zodiac": "tropical",
+      "coordinate_frame": "geocentric_apparent_ecliptic_of_date",
+      "house_system": "P",
+      "node_mode": "true",
+      "aspect_profile": "western-v0"
     },
     "reference": {
       "id": "swetest",
@@ -2485,6 +2499,10 @@
       "id": "astronomy-engine",
       "version": "2.1.19",
       "ephemeris_source": "Astronomy Engine VSOP/ELP model",
+      "data_versions": {
+        "astronomy_engine": "2.1.19",
+        "planetary_model": "VSOP/ELP bundled with astronomy-engine@2.1.19"
+      },
       "capabilities": {
         "positions": [
           "sun",
@@ -2504,6 +2522,13 @@
         "mean_node": false,
         "chiron": false
       }
+    },
+    "settings": {
+      "zodiac": "tropical",
+      "coordinate_frame": "geocentric_apparent_ecliptic_of_date",
+      "house_system": "P",
+      "node_mode": "true",
+      "aspect_profile": "western-v0"
     },
     "reference": {
       "id": "swetest",
@@ -4605,9 +4630,16 @@
   },
   "production": {
     "adapter": {
-      "id": "moonbound-conditional-v0.1",
-      "version": "0.1.0",
-      "ephemeris_source": "Astronomy Engine 2.1.19 (planets) + CircularNatalHoroscopeJS 1.1.0 (ASC/MC, Mean Node)",
+      "id": "moonbound-conditional-v0.2",
+      "version": "0.2.0",
+      "ephemeris_source": "Astronomy Engine 2.1.19 (planets, lunar state, gravity) + pinned NASA/JPL Horizons JPL#171 Chiron anchors + CircularNatalHoroscopeJS 1.1.0 (ASC/MC only)",
+      "data_versions": {
+        "astronomy_engine": "2.1.19",
+        "lunar_nodes": "moonbound-lunar-nodes-v0.1",
+        "chiron_orbit": "JPL#171/DE441/SB441-N16",
+        "chiron_anchors_sha256": "456c46dfbb47bfd0eeddc636e134708d17c6c9484ac32e79f4d668b2da078c44",
+        "circular_angles": "circular-natal-horoscope-js@1.1.0"
+      },
       "capabilities": {
         "positions": [
           "sun",
@@ -4620,16 +4652,25 @@
           "uranus",
           "neptune",
           "pluto",
+          "chiron",
+          "true_node",
           "mean_node"
         ],
         "angles": true,
         "houses": [
           "W"
         ],
-        "true_node": false,
+        "true_node": true,
         "mean_node": true,
-        "chiron": false
+        "chiron": true
       }
+    },
+    "settings": {
+      "zodiac": "tropical",
+      "coordinate_frame": "geocentric_apparent_ecliptic_of_date",
+      "house_system": "P",
+      "node_mode": "true",
+      "aspect_profile": "western-v0"
     },
     "reference": {
       "id": "swetest",
@@ -4646,9 +4687,9 @@
     "summary": {
       "fixtures": 16,
       "required_position_checks": 192,
-      "required_position_available": 160,
-      "available_position_checks": 160,
-      "available_position_passed": 160,
+      "required_position_available": 192,
+      "available_position_checks": 192,
+      "available_position_passed": 192,
       "max_position_diff_deg": 0.004792196237872304,
       "signs_match": true,
       "retrograde_match": true,
@@ -4660,7 +4701,7 @@
       "house_assignment_match": null,
       "high_latitude_no_fallback": true,
       "available_accuracy_gate_pass": true,
-      "required_coverage_gate_pass": false
+      "required_coverage_gate_pass": true
     },
     "fixtures": [
       {
@@ -4760,23 +4801,23 @@
           {
             "body": "chiron",
             "required": true,
-            "available": false,
-            "longitude_diff_deg": null,
-            "longitude_pass": false,
-            "sign_match": false,
-            "retrograde_match": false
+            "available": true,
+            "longitude_diff_deg": 0.00001732483690375375,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
           },
           {
             "body": "true_node",
             "required": true,
-            "available": false,
-            "longitude_diff_deg": null,
-            "longitude_pass": false,
-            "sign_match": false,
-            "retrograde_match": false
+            "available": true,
+            "longitude_diff_deg": 0.0013623692507280794,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
           }
         ],
-        "max_available_position_diff_deg": 0.0012585677691276942,
+        "max_available_position_diff_deg": 0.0013623692507280794,
         "angles_expected": true,
         "angles_available": true,
         "houses_expected": true,
@@ -4789,8 +4830,6 @@
         "high_latitude_no_fallback": true,
         "warnings": [
           "PRODUCTION_PATH_CONDITIONAL",
-          "CHIRON_DISABLED_ACCURACY_GAP",
-          "TRUE_NODE_UNSUPPORTED",
           "HOUSES_DISABLED_ACCURACY_GAP"
         ],
         "errors": []
@@ -4892,20 +4931,20 @@
           {
             "body": "chiron",
             "required": true,
-            "available": false,
-            "longitude_diff_deg": null,
-            "longitude_pass": false,
-            "sign_match": false,
-            "retrograde_match": false
+            "available": true,
+            "longitude_diff_deg": 0.00006179390538818552,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
           },
           {
             "body": "true_node",
             "required": true,
-            "available": false,
-            "longitude_diff_deg": null,
-            "longitude_pass": false,
-            "sign_match": false,
-            "retrograde_match": false
+            "available": true,
+            "longitude_diff_deg": 0.00006363362024330854,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
           }
         ],
         "max_available_position_diff_deg": 0.002242693617972691,
@@ -4921,8 +4960,6 @@
         "high_latitude_no_fallback": true,
         "warnings": [
           "PRODUCTION_PATH_CONDITIONAL",
-          "CHIRON_DISABLED_ACCURACY_GAP",
-          "TRUE_NODE_UNSUPPORTED",
           "HOUSES_DISABLED_ACCURACY_GAP"
         ],
         "errors": []
@@ -5024,20 +5061,20 @@
           {
             "body": "chiron",
             "required": true,
-            "available": false,
-            "longitude_diff_deg": null,
-            "longitude_pass": false,
-            "sign_match": false,
-            "retrograde_match": false
+            "available": true,
+            "longitude_diff_deg": 0.00004841964369006746,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
           },
           {
             "body": "true_node",
             "required": true,
-            "available": false,
-            "longitude_diff_deg": null,
-            "longitude_pass": false,
-            "sign_match": false,
-            "retrograde_match": false
+            "available": true,
+            "longitude_diff_deg": 0.00010814829886385269,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
           }
         ],
         "max_available_position_diff_deg": 0.004313323907922495,
@@ -5053,8 +5090,6 @@
         "high_latitude_no_fallback": true,
         "warnings": [
           "PRODUCTION_PATH_CONDITIONAL",
-          "CHIRON_DISABLED_ACCURACY_GAP",
-          "TRUE_NODE_UNSUPPORTED",
           "HOUSES_DISABLED_ACCURACY_GAP"
         ],
         "errors": []
@@ -5156,20 +5191,20 @@
           {
             "body": "chiron",
             "required": true,
-            "available": false,
-            "longitude_diff_deg": null,
-            "longitude_pass": false,
-            "sign_match": false,
-            "retrograde_match": false
+            "available": true,
+            "longitude_diff_deg": 0.00007985553440903459,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
           },
           {
             "body": "true_node",
             "required": true,
-            "available": false,
-            "longitude_diff_deg": null,
-            "longitude_pass": false,
-            "sign_match": false,
-            "retrograde_match": false
+            "available": true,
+            "longitude_diff_deg": 0.0012589979070298796,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
           }
         ],
         "max_available_position_diff_deg": 0.0030838050930697136,
@@ -5185,8 +5220,6 @@
         "high_latitude_no_fallback": true,
         "warnings": [
           "PRODUCTION_PATH_CONDITIONAL",
-          "CHIRON_DISABLED_ACCURACY_GAP",
-          "TRUE_NODE_UNSUPPORTED",
           "HOUSES_DISABLED_ACCURACY_GAP"
         ],
         "errors": []
@@ -5288,20 +5321,20 @@
           {
             "body": "chiron",
             "required": true,
-            "available": false,
-            "longitude_diff_deg": null,
-            "longitude_pass": false,
-            "sign_match": false,
-            "retrograde_match": false
+            "available": true,
+            "longitude_diff_deg": 0.000013921321851739776,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
           },
           {
             "body": "true_node",
             "required": true,
-            "available": false,
-            "longitude_diff_deg": null,
-            "longitude_pass": false,
-            "sign_match": false,
-            "retrograde_match": false
+            "available": true,
+            "longitude_diff_deg": 0.0013477268777251084,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
           }
         ],
         "max_available_position_diff_deg": 0.0033590275166943684,
@@ -5317,8 +5350,6 @@
         "high_latitude_no_fallback": true,
         "warnings": [
           "PRODUCTION_PATH_CONDITIONAL",
-          "CHIRON_DISABLED_ACCURACY_GAP",
-          "TRUE_NODE_UNSUPPORTED",
           "HOUSES_DISABLED_ACCURACY_GAP"
         ],
         "errors": []
@@ -5420,20 +5451,20 @@
           {
             "body": "chiron",
             "required": true,
-            "available": false,
-            "longitude_diff_deg": null,
-            "longitude_pass": false,
-            "sign_match": false,
-            "retrograde_match": false
+            "available": true,
+            "longitude_diff_deg": 0.00002786610730254324,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
           },
           {
             "body": "true_node",
             "required": true,
-            "available": false,
-            "longitude_diff_deg": null,
-            "longitude_pass": false,
-            "sign_match": false,
-            "retrograde_match": false
+            "available": true,
+            "longitude_diff_deg": 0.0017942459653568221,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
           }
         ],
         "max_available_position_diff_deg": 0.004435305152355795,
@@ -5449,8 +5480,6 @@
         "high_latitude_no_fallback": true,
         "warnings": [
           "PRODUCTION_PATH_CONDITIONAL",
-          "CHIRON_DISABLED_ACCURACY_GAP",
-          "TRUE_NODE_UNSUPPORTED",
           "HOUSES_DISABLED_ACCURACY_GAP"
         ],
         "errors": []
@@ -5552,20 +5581,20 @@
           {
             "body": "chiron",
             "required": true,
-            "available": false,
-            "longitude_diff_deg": null,
-            "longitude_pass": false,
-            "sign_match": false,
-            "retrograde_match": false
+            "available": true,
+            "longitude_diff_deg": 0.00005907962724904792,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
           },
           {
             "body": "true_node",
             "required": true,
-            "available": false,
-            "longitude_diff_deg": null,
-            "longitude_pass": false,
-            "sign_match": false,
-            "retrograde_match": false
+            "available": true,
+            "longitude_diff_deg": 0.0013457196375838976,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
           }
         ],
         "max_available_position_diff_deg": 0.004792196237872304,
@@ -5581,8 +5610,6 @@
         "high_latitude_no_fallback": true,
         "warnings": [
           "PRODUCTION_PATH_CONDITIONAL",
-          "CHIRON_DISABLED_ACCURACY_GAP",
-          "TRUE_NODE_UNSUPPORTED",
           "HOUSES_DISABLED_ACCURACY_GAP"
         ],
         "errors": []
@@ -5684,20 +5711,20 @@
           {
             "body": "chiron",
             "required": true,
-            "available": false,
-            "longitude_diff_deg": null,
-            "longitude_pass": false,
-            "sign_match": false,
-            "retrograde_match": false
+            "available": true,
+            "longitude_diff_deg": 0.000037071119322718005,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
           },
           {
             "body": "true_node",
             "required": true,
-            "available": false,
-            "longitude_diff_deg": null,
-            "longitude_pass": false,
-            "sign_match": false,
-            "retrograde_match": false
+            "available": true,
+            "longitude_diff_deg": 0.0003691659010200965,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
           }
         ],
         "max_available_position_diff_deg": 0.004124390949755252,
@@ -5713,8 +5740,6 @@
         "high_latitude_no_fallback": true,
         "warnings": [
           "PRODUCTION_PATH_CONDITIONAL",
-          "CHIRON_DISABLED_ACCURACY_GAP",
-          "TRUE_NODE_UNSUPPORTED",
           "HOUSES_DISABLED_ACCURACY_GAP"
         ],
         "errors": []
@@ -5816,20 +5841,20 @@
           {
             "body": "chiron",
             "required": true,
-            "available": false,
-            "longitude_diff_deg": null,
-            "longitude_pass": false,
-            "sign_match": false,
-            "retrograde_match": false
+            "available": true,
+            "longitude_diff_deg": 0.00002602469851353817,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
           },
           {
             "body": "true_node",
             "required": true,
-            "available": false,
-            "longitude_diff_deg": null,
-            "longitude_pass": false,
-            "sign_match": false,
-            "retrograde_match": false
+            "available": true,
+            "longitude_diff_deg": 0.0020937669655722857,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
           }
         ],
         "max_available_position_diff_deg": 0.0033368528700066236,
@@ -5845,8 +5870,6 @@
         "high_latitude_no_fallback": true,
         "warnings": [
           "PRODUCTION_PATH_CONDITIONAL",
-          "CHIRON_DISABLED_ACCURACY_GAP",
-          "TRUE_NODE_UNSUPPORTED",
           "HOUSES_DISABLED_ACCURACY_GAP"
         ],
         "errors": []
@@ -5948,20 +5971,20 @@
           {
             "body": "chiron",
             "required": true,
-            "available": false,
-            "longitude_diff_deg": null,
-            "longitude_pass": false,
-            "sign_match": false,
-            "retrograde_match": false
+            "available": true,
+            "longitude_diff_deg": 0.000019742938093259,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
           },
           {
             "body": "true_node",
             "required": true,
-            "available": false,
-            "longitude_diff_deg": null,
-            "longitude_pass": false,
-            "sign_match": false,
-            "retrograde_match": false
+            "available": true,
+            "longitude_diff_deg": 0.0014144197048153728,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
           }
         ],
         "max_available_position_diff_deg": 0.003295699959835474,
@@ -5977,8 +6000,6 @@
         "high_latitude_no_fallback": true,
         "warnings": [
           "PRODUCTION_PATH_CONDITIONAL",
-          "CHIRON_DISABLED_ACCURACY_GAP",
-          "TRUE_NODE_UNSUPPORTED",
           "HOUSES_DISABLED_ACCURACY_GAP"
         ],
         "errors": []
@@ -6080,20 +6101,20 @@
           {
             "body": "chiron",
             "required": true,
-            "available": false,
-            "longitude_diff_deg": null,
-            "longitude_pass": false,
-            "sign_match": false,
-            "retrograde_match": false
+            "available": true,
+            "longitude_diff_deg": 0.000042360425140941516,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
           },
           {
             "body": "true_node",
             "required": true,
-            "available": false,
-            "longitude_diff_deg": null,
-            "longitude_pass": false,
-            "sign_match": false,
-            "retrograde_match": false
+            "available": true,
+            "longitude_diff_deg": 0.0009956867451137441,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
           }
         ],
         "max_available_position_diff_deg": 0.003013339908420676,
@@ -6109,8 +6130,6 @@
         "high_latitude_no_fallback": true,
         "warnings": [
           "PRODUCTION_PATH_CONDITIONAL",
-          "CHIRON_DISABLED_ACCURACY_GAP",
-          "TRUE_NODE_UNSUPPORTED",
           "HOUSES_DISABLED_ACCURACY_GAP"
         ],
         "errors": []
@@ -6212,20 +6231,20 @@
           {
             "body": "chiron",
             "required": true,
-            "available": false,
-            "longitude_diff_deg": null,
-            "longitude_pass": false,
-            "sign_match": false,
-            "retrograde_match": false
+            "available": true,
+            "longitude_diff_deg": 0.000027860815862368327,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
           },
           {
             "body": "true_node",
             "required": true,
-            "available": false,
-            "longitude_diff_deg": null,
-            "longitude_pass": false,
-            "sign_match": false,
-            "retrograde_match": false
+            "available": true,
+            "longitude_diff_deg": 0.0024021428981768622,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
           }
         ],
         "max_available_position_diff_deg": 0.00433588506086835,
@@ -6241,8 +6260,6 @@
         "high_latitude_no_fallback": true,
         "warnings": [
           "PRODUCTION_PATH_CONDITIONAL",
-          "CHIRON_DISABLED_ACCURACY_GAP",
-          "TRUE_NODE_UNSUPPORTED",
           "HOUSES_DISABLED_ACCURACY_GAP"
         ],
         "errors": []
@@ -6344,20 +6361,20 @@
           {
             "body": "chiron",
             "required": true,
-            "available": false,
-            "longitude_diff_deg": null,
-            "longitude_pass": false,
-            "sign_match": false,
-            "retrograde_match": false
+            "available": true,
+            "longitude_diff_deg": 0.000028759311135218013,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
           },
           {
             "body": "true_node",
             "required": true,
-            "available": false,
-            "longitude_diff_deg": null,
-            "longitude_pass": false,
-            "sign_match": false,
-            "retrograde_match": false
+            "available": true,
+            "longitude_diff_deg": 0.0000616967822679726,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
           }
         ],
         "max_available_position_diff_deg": 0.0031974756491308653,
@@ -6373,8 +6390,6 @@
         "high_latitude_no_fallback": true,
         "warnings": [
           "PRODUCTION_PATH_CONDITIONAL",
-          "CHIRON_DISABLED_ACCURACY_GAP",
-          "TRUE_NODE_UNSUPPORTED",
           "ANGLES_DISABLED_ACCURACY_GAP",
           "HOUSES_DISABLED_ACCURACY_GAP"
         ],
@@ -6477,20 +6492,20 @@
           {
             "body": "chiron",
             "required": true,
-            "available": false,
-            "longitude_diff_deg": null,
-            "longitude_pass": false,
-            "sign_match": false,
-            "retrograde_match": false
+            "available": true,
+            "longitude_diff_deg": 0.000011096944263044861,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
           },
           {
             "body": "true_node",
             "required": true,
-            "available": false,
-            "longitude_diff_deg": null,
-            "longitude_pass": false,
-            "sign_match": false,
-            "retrograde_match": false
+            "available": true,
+            "longitude_diff_deg": 0.0010954739170756511,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
           }
         ],
         "max_available_position_diff_deg": 0.003222266551347275,
@@ -6506,8 +6521,6 @@
         "high_latitude_no_fallback": true,
         "warnings": [
           "PRODUCTION_PATH_CONDITIONAL",
-          "CHIRON_DISABLED_ACCURACY_GAP",
-          "TRUE_NODE_UNSUPPORTED",
           "ANGLES_DISABLED_ACCURACY_GAP",
           "HOUSES_DISABLED_ACCURACY_GAP"
         ],
@@ -6610,20 +6623,20 @@
           {
             "body": "chiron",
             "required": true,
-            "available": false,
-            "longitude_diff_deg": null,
-            "longitude_pass": false,
-            "sign_match": false,
-            "retrograde_match": false
+            "available": true,
+            "longitude_diff_deg": 0.00005390827573137358,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
           },
           {
             "body": "true_node",
             "required": true,
-            "available": false,
-            "longitude_diff_deg": null,
-            "longitude_pass": false,
-            "sign_match": false,
-            "retrograde_match": false
+            "available": true,
+            "longitude_diff_deg": 0.0010299313112227537,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
           }
         ],
         "max_available_position_diff_deg": 0.001182682407716129,
@@ -6639,8 +6652,6 @@
         "high_latitude_no_fallback": true,
         "warnings": [
           "PRODUCTION_PATH_CONDITIONAL",
-          "CHIRON_DISABLED_ACCURACY_GAP",
-          "TRUE_NODE_UNSUPPORTED",
           "HOUSES_DISABLED_ACCURACY_GAP"
         ],
         "errors": []
@@ -6742,23 +6753,23 @@
           {
             "body": "chiron",
             "required": true,
-            "available": false,
-            "longitude_diff_deg": null,
-            "longitude_pass": false,
-            "sign_match": false,
-            "retrograde_match": false
+            "available": true,
+            "longitude_diff_deg": 0.00007012147557361459,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
           },
           {
             "body": "true_node",
             "required": true,
-            "available": false,
-            "longitude_diff_deg": null,
-            "longitude_pass": false,
-            "sign_match": false,
-            "retrograde_match": false
+            "available": true,
+            "longitude_diff_deg": 0.0011693917759885153,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
           }
         ],
-        "max_available_position_diff_deg": 0.0008064845055741898,
+        "max_available_position_diff_deg": 0.0011693917759885153,
         "angles_expected": true,
         "angles_available": true,
         "houses_expected": true,
@@ -6771,8 +6782,2166 @@
         "high_latitude_no_fallback": true,
         "warnings": [
           "PRODUCTION_PATH_CONDITIONAL",
-          "CHIRON_DISABLED_ACCURACY_GAP",
-          "TRUE_NODE_UNSUPPORTED",
+          "HOUSES_DISABLED_ACCURACY_GAP"
+        ],
+        "errors": []
+      }
+    ]
+  },
+  "production_mean_node": {
+    "adapter": {
+      "id": "moonbound-conditional-v0.2",
+      "version": "0.2.0",
+      "ephemeris_source": "Astronomy Engine 2.1.19 (planets, lunar state, gravity) + pinned NASA/JPL Horizons JPL#171 Chiron anchors + CircularNatalHoroscopeJS 1.1.0 (ASC/MC only)",
+      "data_versions": {
+        "astronomy_engine": "2.1.19",
+        "lunar_nodes": "moonbound-lunar-nodes-v0.1",
+        "chiron_orbit": "JPL#171/DE441/SB441-N16",
+        "chiron_anchors_sha256": "456c46dfbb47bfd0eeddc636e134708d17c6c9484ac32e79f4d668b2da078c44",
+        "circular_angles": "circular-natal-horoscope-js@1.1.0"
+      },
+      "capabilities": {
+        "positions": [
+          "sun",
+          "moon",
+          "mercury",
+          "venus",
+          "mars",
+          "jupiter",
+          "saturn",
+          "uranus",
+          "neptune",
+          "pluto",
+          "chiron",
+          "true_node",
+          "mean_node"
+        ],
+        "angles": true,
+        "houses": [
+          "W"
+        ],
+        "true_node": true,
+        "mean_node": true,
+        "chiron": true
+      }
+    },
+    "settings": {
+      "zodiac": "tropical",
+      "coordinate_frame": "geocentric_apparent_ecliptic_of_date",
+      "house_system": "P",
+      "node_mode": "mean",
+      "aspect_profile": "western-v0"
+    },
+    "reference": {
+      "id": "swetest",
+      "version": "v2.10.3final",
+      "binary_sha256": "c44d29554927ad1ba44196b5b274904f012dacaa3b4797f7f4ae6a48618fc1c5",
+      "license": "AGPL-3.0-or-later OR Swiss Ephemeris Professional License",
+      "production_use": false
+    },
+    "thresholds": {
+      "positions_deg": 0.01,
+      "angles_and_cusps_deg": 0.05,
+      "classifications": "100%"
+    },
+    "summary": {
+      "fixtures": 16,
+      "required_position_checks": 192,
+      "required_position_available": 192,
+      "available_position_checks": 192,
+      "available_position_passed": 192,
+      "max_position_diff_deg": 0.004792196237872304,
+      "signs_match": true,
+      "retrograde_match": true,
+      "aspect_classification_match": true,
+      "angle_house_claimed": true,
+      "angle_house_accuracy_pass": true,
+      "angle_coverage_pass": false,
+      "house_coverage_pass": null,
+      "house_assignment_match": null,
+      "high_latitude_no_fallback": true,
+      "available_accuracy_gate_pass": true,
+      "required_coverage_gate_pass": true
+    },
+    "fixtures": [
+      {
+        "fixture_id": "normal-kyiv",
+        "engine_status": "partial",
+        "position_checks": [
+          {
+            "body": "sun",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0002122808323292702,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "moon",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0005440557608835661,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mercury",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0007129527383540335,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "venus",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00008942109661802533,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mars",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00020429331061677658,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "jupiter",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00006679489274574735,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "saturn",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.000029375327130765072,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "uranus",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0012585677691276942,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "neptune",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00024377565068789409,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "pluto",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.000688395403017239,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "chiron",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00001732483690375375,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mean_node",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.003283627297378189,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          }
+        ],
+        "max_available_position_diff_deg": 0.003283627297378189,
+        "angles_expected": true,
+        "angles_available": true,
+        "houses_expected": true,
+        "houses_available": false,
+        "asc_diff_deg": 0.0032804999999598294,
+        "mc_diff_deg": 0.0040406000000530184,
+        "cusp_diffs_deg": [],
+        "house_assignment_match": false,
+        "aspect_classification_match": true,
+        "high_latitude_no_fallback": true,
+        "warnings": [
+          "PRODUCTION_PATH_CONDITIONAL",
+          "HOUSES_DISABLED_ACCURACY_GAP"
+        ],
+        "errors": []
+      },
+      {
+        "fixture_id": "normal-los-angeles",
+        "engine_status": "partial",
+        "position_checks": [
+          {
+            "body": "sun",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0001314558971898805,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "moon",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00015910052968592936,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mercury",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00016614193759778573,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "venus",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.000025385495064256247,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mars",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00031300978571380256,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "jupiter",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0004056125762872398,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "saturn",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0010157205706491368,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "uranus",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0014250831295612443,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "neptune",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.002242693617972691,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "pluto",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0008353576157560383,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "chiron",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00006179390538818552,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mean_node",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0030693596528408307,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          }
+        ],
+        "max_available_position_diff_deg": 0.0030693596528408307,
+        "angles_expected": true,
+        "angles_available": true,
+        "houses_expected": true,
+        "houses_available": false,
+        "asc_diff_deg": 0.005977600000051098,
+        "mc_diff_deg": 0.0006326000000171916,
+        "cusp_diffs_deg": [],
+        "house_assignment_match": false,
+        "aspect_classification_match": true,
+        "high_latitude_no_fallback": true,
+        "warnings": [
+          "PRODUCTION_PATH_CONDITIONAL",
+          "HOUSES_DISABLED_ACCURACY_GAP"
+        ],
+        "errors": []
+      },
+      {
+        "fixture_id": "normal-sydney",
+        "engine_status": "partial",
+        "position_checks": [
+          {
+            "body": "sun",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.000027878429818883887,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "moon",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00015388268354854517,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mercury",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0006624920875992757,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "venus",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0009590594050905565,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mars",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00028884558048503095,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "jupiter",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0012295615647417435,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "saturn",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0025376133155532443,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "uranus",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.000996445500277332,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "neptune",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.004313323907922495,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "pluto",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0007441906923304487,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "chiron",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00004841964369006746,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mean_node",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.004221006365241919,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          }
+        ],
+        "max_available_position_diff_deg": 0.004313323907922495,
+        "angles_expected": true,
+        "angles_available": true,
+        "houses_expected": true,
+        "houses_available": false,
+        "asc_diff_deg": 0.0040742999999565654,
+        "mc_diff_deg": 0.00458770000000186,
+        "cusp_diffs_deg": [],
+        "house_assignment_match": false,
+        "aspect_classification_match": true,
+        "high_latitude_no_fallback": true,
+        "warnings": [
+          "PRODUCTION_PATH_CONDITIONAL",
+          "HOUSES_DISABLED_ACCURACY_GAP"
+        ],
+        "errors": []
+      },
+      {
+        "fixture_id": "normal-tokyo",
+        "engine_status": "partial",
+        "position_checks": [
+          {
+            "body": "sun",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00017790320282529137,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "moon",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.000029796820513183775,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mercury",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00036775497414964775,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "venus",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0005577530761229355,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mars",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0005913578677336773,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "jupiter",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.001118750247655953,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "saturn",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0004567146856970794,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "uranus",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0030838050930697136,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "neptune",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.002429200726169256,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "pluto",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.000043115852918163,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "chiron",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00007985553440903459,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mean_node",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0038613406698004837,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          }
+        ],
+        "max_available_position_diff_deg": 0.0038613406698004837,
+        "angles_expected": true,
+        "angles_available": true,
+        "houses_expected": true,
+        "houses_available": false,
+        "asc_diff_deg": 0.0017738000000235843,
+        "mc_diff_deg": 0.0020044999999981883,
+        "cusp_diffs_deg": [],
+        "house_assignment_match": false,
+        "aspect_classification_match": true,
+        "high_latitude_no_fallback": true,
+        "warnings": [
+          "PRODUCTION_PATH_CONDITIONAL",
+          "HOUSES_DISABLED_ACCURACY_GAP"
+        ],
+        "errors": []
+      },
+      {
+        "fixture_id": "normal-buenos-aires",
+        "engine_status": "partial",
+        "position_checks": [
+          {
+            "body": "sun",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00019641666608549713,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "moon",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0000029864220323361224,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mercury",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00025919123152107204,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "venus",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0005331498538225787,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mars",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0004068819397389234,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "jupiter",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0012782330991285562,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "saturn",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00010928141841759498,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "uranus",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0033590275166943684,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "neptune",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0024613765748426886,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "pluto",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.000014744057921234344,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "chiron",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.000013921321851739776,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mean_node",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00347417654813853,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          }
+        ],
+        "max_available_position_diff_deg": 0.00347417654813853,
+        "angles_expected": true,
+        "angles_available": true,
+        "houses_expected": true,
+        "houses_available": false,
+        "asc_diff_deg": 0.0009437999999590829,
+        "mc_diff_deg": 0.001374100000020917,
+        "cusp_diffs_deg": [],
+        "house_assignment_match": false,
+        "aspect_classification_match": true,
+        "high_latitude_no_fallback": true,
+        "warnings": [
+          "PRODUCTION_PATH_CONDITIONAL",
+          "HOUSES_DISABLED_ACCURACY_GAP"
+        ],
+        "errors": []
+      },
+      {
+        "fixture_id": "normal-cape-town",
+        "engine_status": "partial",
+        "position_checks": [
+          {
+            "body": "sun",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0002087344031451721,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "moon",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0001927212157397662,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mercury",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0012240733192356856,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "venus",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00045473460545508715,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mars",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0006869787368941616,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "jupiter",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00023663252852657024,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "saturn",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0003647596499831707,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "uranus",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0006590529856111971,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "neptune",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.004435305152355795,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "pluto",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00010647885665093781,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "chiron",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00002786610730254324,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mean_node",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.004754311365104513,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          }
+        ],
+        "max_available_position_diff_deg": 0.004754311365104513,
+        "angles_expected": true,
+        "angles_available": true,
+        "houses_expected": true,
+        "houses_available": false,
+        "asc_diff_deg": 0.0018721999999797845,
+        "mc_diff_deg": 0.0024848000000474713,
+        "cusp_diffs_deg": [],
+        "house_assignment_match": false,
+        "aspect_classification_match": true,
+        "high_latitude_no_fallback": true,
+        "warnings": [
+          "PRODUCTION_PATH_CONDITIONAL",
+          "HOUSES_DISABLED_ACCURACY_GAP"
+        ],
+        "errors": []
+      },
+      {
+        "fixture_id": "normal-reykjavik",
+        "engine_status": "partial",
+        "position_checks": [
+          {
+            "body": "sun",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.000052906023370269395,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "moon",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0001746828148725399,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mercury",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0007501794129893824,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "venus",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0006927317225517982,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mars",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0010281480749654293,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "jupiter",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.000618012722156891,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "saturn",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0004645826716114243,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "uranus",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0014213502216762208,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "neptune",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.004792196237872304,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "pluto",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0006424989197739706,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "chiron",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00005907962724904792,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mean_node",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0007384030667481056,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          }
+        ],
+        "max_available_position_diff_deg": 0.004792196237872304,
+        "angles_expected": true,
+        "angles_available": true,
+        "houses_expected": true,
+        "houses_available": false,
+        "asc_diff_deg": 0.0231747999999925,
+        "mc_diff_deg": 0.0026338999999779844,
+        "cusp_diffs_deg": [],
+        "house_assignment_match": false,
+        "aspect_classification_match": true,
+        "high_latitude_no_fallback": true,
+        "warnings": [
+          "PRODUCTION_PATH_CONDITIONAL",
+          "HOUSES_DISABLED_ACCURACY_GAP"
+        ],
+        "errors": []
+      },
+      {
+        "fixture_id": "normal-singapore",
+        "engine_status": "partial",
+        "position_checks": [
+          {
+            "body": "sun",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00016195504736060684,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "moon",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0002034342608112638,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mercury",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0002749542081801337,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "venus",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00006885969116865454,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mars",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00006591966189262166,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "jupiter",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.000275790874525228,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "saturn",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00016047672693275672,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "uranus",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0010290596433151222,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "neptune",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.004124390949755252,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "pluto",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00025850386850834184,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "chiron",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.000037071119322718005,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mean_node",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0046370542190743436,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          }
+        ],
+        "max_available_position_diff_deg": 0.0046370542190743436,
+        "angles_expected": true,
+        "angles_available": true,
+        "houses_expected": true,
+        "houses_available": false,
+        "asc_diff_deg": 0.00461459999996805,
+        "mc_diff_deg": 0.005369799999925817,
+        "cusp_diffs_deg": [],
+        "house_assignment_match": false,
+        "aspect_classification_match": true,
+        "high_latitude_no_fallback": true,
+        "warnings": [
+          "PRODUCTION_PATH_CONDITIONAL",
+          "HOUSES_DISABLED_ACCURACY_GAP"
+        ],
+        "errors": []
+      },
+      {
+        "fixture_id": "dst-overlap-new-york-earlier",
+        "engine_status": "partial",
+        "position_checks": [
+          {
+            "body": "sun",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00011966545298491837,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "moon",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0005757122009981686,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mercury",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0000273311397904763,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "venus",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0007177843867793854,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mars",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0009461283020755218,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "jupiter",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0007739379261693102,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "saturn",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0016966355402701083,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "uranus",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.000298323123956834,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "neptune",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0033368528700066236,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "pluto",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0002790519228028643,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "chiron",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00002602469851353817,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mean_node",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0008448374194358621,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          }
+        ],
+        "max_available_position_diff_deg": 0.0033368528700066236,
+        "angles_expected": true,
+        "angles_available": true,
+        "houses_expected": true,
+        "houses_available": false,
+        "asc_diff_deg": 0.0003375000000005457,
+        "mc_diff_deg": 0.0002716999999847758,
+        "cusp_diffs_deg": [],
+        "house_assignment_match": false,
+        "aspect_classification_match": true,
+        "high_latitude_no_fallback": true,
+        "warnings": [
+          "PRODUCTION_PATH_CONDITIONAL",
+          "HOUSES_DISABLED_ACCURACY_GAP"
+        ],
+        "errors": []
+      },
+      {
+        "fixture_id": "dst-overlap-berlin-later",
+        "engine_status": "partial",
+        "position_checks": [
+          {
+            "body": "sun",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00005621150774004491,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "moon",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0006704109617885479,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mercury",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00033113456140654307,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "venus",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0005925546711296192,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mars",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0010777917656241698,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "jupiter",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0008188836433191682,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "saturn",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0017616941736378067,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "uranus",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00033266240905049926,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "neptune",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.003295699959835474,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "pluto",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0003268663560902496,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "chiron",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.000019742938093259,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mean_node",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0007066292339459324,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          }
+        ],
+        "max_available_position_diff_deg": 0.003295699959835474,
+        "angles_expected": true,
+        "angles_available": true,
+        "houses_expected": true,
+        "houses_available": false,
+        "asc_diff_deg": 0.000265599999920596,
+        "mc_diff_deg": 0.0002927000000454427,
+        "cusp_diffs_deg": [],
+        "house_assignment_match": false,
+        "aspect_classification_match": true,
+        "high_latitude_no_fallback": true,
+        "warnings": [
+          "PRODUCTION_PATH_CONDITIONAL",
+          "HOUSES_DISABLED_ACCURACY_GAP"
+        ],
+        "errors": []
+      },
+      {
+        "fixture_id": "boundary-kiritimati-leap-day",
+        "engine_status": "partial",
+        "position_checks": [
+          {
+            "body": "sun",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00008223263512263657,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "moon",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00027427898476162227,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mercury",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00031806756578589557,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "venus",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00021149569306544436,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mars",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0007158190070413184,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "jupiter",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0006272334032928484,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "saturn",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0007596396206963618,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "uranus",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.003013339908420676,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "neptune",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0025347024431994214,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "pluto",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00001408868763519422,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "chiron",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.000042360425140941516,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mean_node",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0038348482771652925,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          }
+        ],
+        "max_available_position_diff_deg": 0.0038348482771652925,
+        "angles_expected": true,
+        "angles_available": true,
+        "houses_expected": true,
+        "houses_available": false,
+        "asc_diff_deg": 0.0019743999999946027,
+        "mc_diff_deg": 0.002583599999979924,
+        "cusp_diffs_deg": [],
+        "house_assignment_match": false,
+        "aspect_classification_match": true,
+        "high_latitude_no_fallback": true,
+        "warnings": [
+          "PRODUCTION_PATH_CONDITIONAL",
+          "HOUSES_DISABLED_ACCURACY_GAP"
+        ],
+        "errors": []
+      },
+      {
+        "fixture_id": "boundary-adak-new-year",
+        "engine_status": "partial",
+        "position_checks": [
+          {
+            "body": "sun",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00001726767163745535,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "moon",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00008692743040228379,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mercury",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0014698870529628039,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "venus",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00023277183731806872,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mars",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0004839296886984812,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "jupiter",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0014137782458192305,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "saturn",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0003500713501125574,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "uranus",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0006890950378419802,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "neptune",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00433588506086835,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "pluto",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0001674606592132477,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "chiron",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.000027860815862368327,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mean_node",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0017867481402618068,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          }
+        ],
+        "max_available_position_diff_deg": 0.00433588506086835,
+        "angles_expected": true,
+        "angles_available": true,
+        "houses_expected": true,
+        "houses_available": false,
+        "asc_diff_deg": 0.0002580999999963751,
+        "mc_diff_deg": 0.00048470000001543667,
+        "cusp_diffs_deg": [],
+        "house_assignment_match": false,
+        "aspect_classification_match": true,
+        "high_latitude_no_fallback": true,
+        "warnings": [
+          "PRODUCTION_PATH_CONDITIONAL",
+          "HOUSES_DISABLED_ACCURACY_GAP"
+        ],
+        "errors": []
+      },
+      {
+        "fixture_id": "high-latitude-longyearbyen",
+        "engine_status": "partial",
+        "position_checks": [
+          {
+            "body": "sun",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00007759508957860817,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "moon",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0008951873362548213,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mercury",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0004670390327419227,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "venus",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00018737545906333253,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mars",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00023871735811553663,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "jupiter",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0007579962042427724,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "saturn",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.001874345301757785,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "uranus",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0001231256578648754,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "neptune",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0031974756491308653,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "pluto",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0003445573186127149,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "chiron",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.000028759311135218013,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mean_node",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0009680208369218235,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          }
+        ],
+        "max_available_position_diff_deg": 0.0031974756491308653,
+        "angles_expected": true,
+        "angles_available": false,
+        "houses_expected": false,
+        "houses_available": false,
+        "asc_diff_deg": null,
+        "mc_diff_deg": null,
+        "cusp_diffs_deg": [],
+        "house_assignment_match": true,
+        "aspect_classification_match": true,
+        "high_latitude_no_fallback": true,
+        "warnings": [
+          "PRODUCTION_PATH_CONDITIONAL",
+          "ANGLES_DISABLED_ACCURACY_GAP",
+          "HOUSES_DISABLED_ACCURACY_GAP"
+        ],
+        "errors": []
+      },
+      {
+        "fixture_id": "high-latitude-tromso",
+        "engine_status": "partial",
+        "position_checks": [
+          {
+            "body": "sun",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0002780514862479322,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "moon",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0008118921869026963,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mercury",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0003726202533016476,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "venus",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0004353603487743385,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mars",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.000575214407376734,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "jupiter",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0007244766330813945,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "saturn",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0016720139132075929,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "uranus",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00040808115329582506,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "neptune",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.003222266551347275,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "pluto",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0003400643058739661,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "chiron",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.000011096944263044861,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mean_node",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00011426694470628718,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          }
+        ],
+        "max_available_position_diff_deg": 0.003222266551347275,
+        "angles_expected": true,
+        "angles_available": false,
+        "houses_expected": false,
+        "houses_available": false,
+        "asc_diff_deg": null,
+        "mc_diff_deg": null,
+        "cusp_diffs_deg": [],
+        "house_assignment_match": true,
+        "aspect_classification_match": true,
+        "high_latitude_no_fallback": true,
+        "warnings": [
+          "PRODUCTION_PATH_CONDITIONAL",
+          "ANGLES_DISABLED_ACCURACY_GAP",
+          "HOUSES_DISABLED_ACCURACY_GAP"
+        ],
+        "errors": []
+      },
+      {
+        "fixture_id": "historical-paris-1940",
+        "engine_status": "partial",
+        "position_checks": [
+          {
+            "body": "sun",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.000004586519366966968,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "moon",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0001232344574191302,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mercury",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0004437578669467257,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "venus",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00012854294607222982,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mars",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00030315792230339866,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "jupiter",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00018421159381887264,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "saturn",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.001182682407716129,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "uranus",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0007621938065085487,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "neptune",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0006172753575128809,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "pluto",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0002869134866614331,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "chiron",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00005390827573137358,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mean_node",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0013340183282934959,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          }
+        ],
+        "max_available_position_diff_deg": 0.0013340183282934959,
+        "angles_expected": true,
+        "angles_available": true,
+        "houses_expected": true,
+        "houses_available": false,
+        "asc_diff_deg": 0.001878199999964636,
+        "mc_diff_deg": 0.0021850000000540604,
+        "cusp_diffs_deg": [],
+        "house_assignment_match": false,
+        "aspect_classification_match": true,
+        "high_latitude_no_fallback": true,
+        "warnings": [
+          "PRODUCTION_PATH_CONDITIONAL",
+          "HOUSES_DISABLED_ACCURACY_GAP"
+        ],
+        "errors": []
+      },
+      {
+        "fixture_id": "historical-delhi-1942",
+        "engine_status": "partial",
+        "position_checks": [
+          {
+            "body": "sun",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.000023427218707183783,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "moon",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00019950634123233613,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mercury",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0008064845055741898,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "venus",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0002802931056749003,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mars",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00016959688662154804,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "jupiter",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0006802932683740437,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "saturn",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00007890594849868648,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "uranus",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00019242246617068304,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "neptune",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0001412320168583392,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "pluto",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.0002565827090847961,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "chiron",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.00007012147557361459,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          },
+          {
+            "body": "mean_node",
+            "required": true,
+            "available": true,
+            "longitude_diff_deg": 0.001945977294781187,
+            "longitude_pass": true,
+            "sign_match": true,
+            "retrograde_match": true
+          }
+        ],
+        "max_available_position_diff_deg": 0.001945977294781187,
+        "angles_expected": true,
+        "angles_available": true,
+        "houses_expected": true,
+        "houses_available": false,
+        "asc_diff_deg": 0.0026262000000087937,
+        "mc_diff_deg": 0.003437800000028801,
+        "cusp_diffs_deg": [],
+        "house_assignment_match": false,
+        "aspect_classification_match": true,
+        "high_latitude_no_fallback": true,
+        "warnings": [
+          "PRODUCTION_PATH_CONDITIONAL",
           "HOUSES_DISABLED_ACCURACY_GAP"
         ],
         "errors": []

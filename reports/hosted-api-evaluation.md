@@ -1,6 +1,6 @@
 # Hosted Astrology API Evaluation
 
-No provider account was created and no free or paid API request was made during AST-9.
+No hosted astrology-provider account was created and no free or paid natal API request was made. NASA/JPL Horizons was used only to acquire pinned Chiron scientific state-vector anchors; it is not called by the runtime calculation path.
 
 | Criterion | Required evidence before adoption | AST-9 status |
 |---|---|---|

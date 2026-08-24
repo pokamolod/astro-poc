@@ -81,3 +81,9 @@ Production dependency gate: **PASS**.
 ## Swiss Ephemeris isolation
 
 Swiss Ephemeris v2.10.3final is licensed under AGPL-3.0-or-later OR Swiss Ephemeris Professional License. It is kept under ignored `.local/`, is used only as a local reference, and is not linked, bundled, imported or queried by the production adapter.
+
+## Pinned external scientific data
+
+- **2060 Chiron state-vector anchors** — Horizons API 1.2 / JPL#171 / DE441 / SB441-N16; allowed-with-attribution. Pinned numeric scientific data returned without a restrictive notice. NASA's scientific-data guidance defaults unrestricted NASA-led data to CC0; the JPL API fair-use requirements (sequential requests and version checks) were followed. Required credit: “Chiron state vectors computed by NASA/JPL Horizons; target solution JPL#171, DE441.” Runtime network use: no. Sources: [official](https://ssd.jpl.nasa.gov/api/horizons.api), [official](https://ssd-api.jpl.nasa.gov/doc/horizons.html), [official](https://ssd-api.jpl.nasa.gov/), [official](https://science.data.nasa.gov/about/license).
+
+This is an engineering license/data-rights inventory, not a substitute for final product counsel review.

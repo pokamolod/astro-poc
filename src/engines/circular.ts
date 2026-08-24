@@ -194,6 +194,10 @@ export class CircularAdapter implements AstroEngineAdapter {
   readonly id = "circular-natal-horoscope-js";
   readonly version = "1.1.0";
   readonly ephemerisSource = "bundled ephemeris-1.2.1 / Moshier";
+  readonly dataVersions = {
+    circular_natal_horoscope_js: "1.1.0",
+    ephemeris: "ephemeris-1.2.1/Moshier"
+  } as const;
   readonly capabilities: EngineCapabilities = {
     positions: [
       "sun",

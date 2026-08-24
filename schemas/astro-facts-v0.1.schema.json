@@ -24,11 +24,16 @@
     "engine": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["name", "version", "ephemeris_source", "runtime"],
+      "required": ["name", "version", "ephemeris_source", "data_versions", "runtime"],
       "properties": {
         "name": { "type": "string", "minLength": 1 },
         "version": { "type": "string", "minLength": 1 },
         "ephemeris_source": { "type": "string", "minLength": 1 },
+        "data_versions": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": { "type": "string", "minLength": 1 }
+        },
         "runtime": {
           "type": "object",
           "additionalProperties": false,
